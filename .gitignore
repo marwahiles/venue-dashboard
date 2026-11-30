@@ -1,0 +1,4 @@
+build/
+data/incoming/*.csv
+__pycache__/
+*.pyc

@@ -1,0 +1,4 @@
+# Netlify publishes ONLY the site/ folder. data/ holds client CSVs and must never be served.
+[build]
+  publish = "site"
+  command = ""

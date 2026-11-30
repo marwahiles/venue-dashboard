@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Venue Executive Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+.page { max-width: 1140px; margin: 0 auto; padding: 1.5rem; }
+
+header { margin-bottom: 1.5rem; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+header h1 { font-size: 21px; font-weight: 500; color: #1a1a18; }
+header p  { font-size: 12px; color: #73726c; margin-top: 3px; }
+
+.nav-row { display: flex; gap: 6px; margin-top: 1rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); padding-bottom: 0; }
+.nav-btn { padding: 8px 20px; font-size: 13px; border: none; background: transparent; color: #73726c; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: all 0.15s; }
+.nav-btn.active { color: #1a1a18; border-bottom-color: #1a1a18; font-weight: 500; }
+.nav-btn:hover:not(.active) { color: #1a1a18; }
+
+.section { display: none; padding-top: 1.25rem; }
+.section.active { display: block; }
+
+.top-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.venue-btn, .yr-btn {
+  padding: 6px 16px; font-size: 13px; border-radius: 8px;
+  border: 0.5px solid #bbb; background: #fff; color: #73726c;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.venue-btn.active { background: #dbeafe; color: #1e40af; border-color: transparent; font-weight: 500; }
+.yr-btn.active    { background: #f0efe9; color: #1a1a18; border-color: #888; font-weight: 500; }
+button:hover:not(.active) { background: #f0efe9; }
+
+.note-bar { background: #edecea; border-radius: 8px; padding: 9px 14px; margin-bottom: 1.25rem; font-size: 12px; color: #73726c; line-height: 1.6; }
+.note-bar strong { color: #1a1a18; font-weight: 500; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-card { background: #edecea; border-radius: 8px; padding: 1rem; }
+.kpi-label { font-size: 12px; color: #73726c; margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: #1a1a18; line-height: 1.2; }
+.kpi-sub   { font-size: 12px; color: #b4b2a9; margin-top: 3px; }
+
+.card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.card-pad { padding: 14px 16px 0; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+@media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+.card-sm { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #73726c; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.chart-h { position: relative; width: 100%; height: 210px; }
+.chart-sm { position: relative; width: 100%; height: 155px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th { font-size: 11px; font-weight: 500; color: #73726c; text-align: left; padding: 8px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.1); white-space: nowrap; }
+td { font-size: 13px; color: #1a1a18; padding: 9px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.dr:hover td { background: #f5f4f0; }
+tr.tot td { font-weight: 500; background: #f5f4f0; border-top: 0.5px solid rgba(0,0,0,0.12); }
+
+.pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 1px; white-space: nowrap; }
+.pc { background:#dcfce7;color:#14532d; } .pd { background:#dbeafe;color:#1e3a5f; }
+.pp { background:#fef3c7;color:#78350f; } .pt { background:#ede9fe;color:#3b0764; }
+.pl { background:#f0efe9;color:#444441; }
+
+.bar-bg   { background: #edecea; border-radius: 3px; height: 8px; width: 100%; min-width: 60px; }
+.bar-fill { height: 8px; border-radius: 3px; }
+
+.up   { color:#0f6e56;font-size:12px;font-weight:500; }
+.down { color:#993c1d;font-size:12px;font-weight:500; }
+.flat { color:#b4b2a9;font-size:12px; }
+.muted { color:#b4b2a9; }
+.stage-lbl { font-size:11px;font-weight:500;color:#73726c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px; }
+
+footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center; }
+
+#f-table { min-width: unset; }
+#f-table th, #f-table td { padding: 7px 8px; font-size: 12px; }
+#f-table th { font-size: 10.5px; white-space: normal; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Venue executive dashboard</h1>
+      <p>The Astorian &amp; Le Tesserae &middot; Data snapshot November 29, 2026 &middot; Tentative ×90% &middot; Prospect ×12.5%</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn active" onclick="setSection('sales',this)">Sales summary</button>
+    <button class="nav-btn" onclick="setSection('forecast',this)">Forecast</button>
+    <button class="nav-btn" onclick="setSection('team',this)">Closing ratios</button>
+    <button class="nav-btn" onclick="setSection('catering',this)">Catering</button>
+    <button class="nav-btn" onclick="setSection('av',this)">AV</button>
+    <button class="nav-btn" onclick="setSection('tulen',this)">Tulen leads</button>
+    <button class="nav-btn" onclick="setSection('quotes',this)">Lead conversion</button>
+  </div>
+</header>
+
+<!-- ===================== SALES SUMMARY ===================== -->
+<div id="sec-sales" class="section active">
+  <div class="top-controls">
+    <div class="btn-group" id="s-venue-btns">
+      <button class="venue-btn active" onclick="setSalesVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setSalesVenue('lt',this)">Le Tesserae</button>
+      <button class="venue-btn" onclick="setSalesVenue('aperitivo',this)">Aperitivo</button>
+      <button class="venue-btn" onclick="setSalesVenue('all',this)">All</button>
+    </div>
+    <div class="btn-group" id="s-yr-btns">
+      <button class="yr-btn active" onclick="setSalesYr('2025','2024',this)">2025 vs 2024</button>
+      <button class="yr-btn" onclick="setSalesYr('2026','2025',this)">2026 vs 2025</button>
+      <button class="yr-btn" onclick="setSalesYr('2027','2026',this)">2027 vs 2026</button>
+      <button class="yr-btn" onclick="setSalesYr('2028','2027',this)">2028 vs 2027</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>Pipeline weighting:</strong>
+    &nbsp;Confirmed = Closed + Definite (100%) &middot;
+    Tentative = 90% of face value &middot;
+    Prospect = 12.5% of face value &middot;
+    Lost events excluded from all revenue figures. &middot; <strong>Jackson catering and Premier AV excluded</strong>, each shown on its own tab. Aperitivo food stays in these figures.
+  </div>
+
+  <div class="kpi-grid" id="s-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="legend" id="s-legend"></div>
+      <div class="chart-h"><canvas id="s-chart"></canvas></div>
+    </div>
+    <div class="table-scroll" style="margin-top:8px;">
+      <table>
+        <thead id="s-thead"></thead>
+        <tbody id="s-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FORECAST ===================== -->
+<div id="sec-forecast" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="f-venue-btns">
+      <button class="venue-btn active" onclick="setForecastVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setForecastVenue('lt',this)">Le Tesserae</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>How this works:</strong>
+    &nbsp;Confirmed revenue = Closed + Definite. Tentative weighted at 90%. Prospect weighted at 12.5%.
+    Rolling 12-month avg. revenue per event is calculated from the trailing 12 months of Closed + Definite events.
+    Forecast revenue = goal event count &times; rolling avg. revenue per event. &middot; <strong>Jackson catering and Premier AV excluded</strong>, each shown on its own tab. Aperitivo food stays in these figures.
+    Jan &ndash; Oct 2026 goals are actuals; Nov &ndash; Dec are forecasted goals.
+  </div>
+
+  <div class="kpi-grid" id="f-kpis"></div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table id="f-table">
+        <thead id="f-thead"></thead>
+        <tbody id="f-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TEAM PERFORMANCE ===================== -->
+<div id="sec-team" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="t-venue-btns">
+      <button class="venue-btn active" onclick="setTeamVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setTeamVenue('lt',this)">Le Tesserae</button>
+      <button class="venue-btn" onclick="setTeamVenue('both',this)">Both venues</button>
+    </div>
+    <div class="btn-group" id="t-yr-btns">
+      <button class="yr-btn active" onclick="setTeamYr(2024,this)">2024</button>
+      <button class="yr-btn" onclick="setTeamYr(2025,this)">2025</button>
+      <button class="yr-btn" onclick="setTeamYr(2026,this)">2026</button>
+      <button class="yr-btn" onclick="setTeamYr(2027,this)">2027</button>
+      <button class="yr-btn" onclick="setTeamYr(2028,this)">2028</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>Note on revenue figures:</strong>
+    &nbsp;Revenue here reflects Closed and Definite events only, attributed to the assigned salesperson.
+    This will differ slightly from the Sales Summary, which also includes weighted Prospect and Tentative pipeline revenue not yet assigned to a specific person. &middot; <strong>Jackson catering and Premier AV excluded</strong>, each shown on its own tab. Aperitivo food stays in these figures.
+  </div>
+
+  <div class="kpi-grid" id="t-kpis"></div>
+
+  <div class="two-col">
+    <div class="card-sm">
+      <div class="stage-lbl">Stage 1 — Lead intake</div>
+      <div class="chart-sm"><canvas id="t-s1-chart"></canvas></div>
+      <p style="font-size:12px;color:#b4b2a9;margin-top:10px;" id="t-s1-note"></p>
+    </div>
+    <div class="card-sm">
+      <div class="stage-lbl">Stage 2 — Salesperson closing rate</div>
+      <div class="chart-sm"><canvas id="t-s2-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr id="t-thead"></tr></thead>
+        <tbody id="t-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== CATERING ===================== -->
+<div id="sec-catering" class="section">
+
+  <div class="top-controls">
+    <div class="btn-group" id="c-venue-btns">
+      <button class="venue-btn active" onclick="setCatVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setCatVenue('lt',this)">Le Tesserae</button>
+      <button class="venue-btn" onclick="setCatVenue('aperitivo',this)">Aperitivo</button>
+      <button class="venue-btn" onclick="setCatVenue('all',this)">All</button>
+    </div>
+    <div class="btn-group" id="c-yr-btns">
+      <button class="yr-btn" onclick="setCatYr('2024',this)">2024</button>
+      <button class="yr-btn" onclick="setCatYr('2025',this)">2025</button>
+      <button class="yr-btn active" onclick="setCatYr('2026',this)">2026</button>
+      <button class="yr-btn" onclick="setCatYr('2027',this)">2027</button>
+      <button class="yr-btn" onclick="setCatYr('2028',this)">2028</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>This is Jackson &amp; Company's catering, held on venue proposals.</strong>
+    &nbsp;Since August 2026 the venue writes one proposal covering both venue and catering, so the
+    client sees a single document, and the catering cash is sent to Jackson the day before the event.
+    That catering is therefore excluded from Sales summary, Forecast and Closing ratios. Because these
+    proposals live in the venue portal, they never create a Jackson portal record, so
+    <strong>the figures below need adding to the Jackson &amp; Company dashboard</strong> &mdash; they are
+    currently counted in neither place.
+    <br><br>
+    Aperitivo food is <strong>not</strong> Jackson catering and never moves to them, so Aperitivo stays at zero
+    here and keeps its food in Sales summary. Catering quoted before August 2026, under the old
+    two-proposal process, also stays with the venue, because Jackson billed that separately on its own
+    records. Figures include each event's share of service charge and tax, allocated pro rata.
+    Weighting matches the rest of the dashboard: confirmed 100%, tentative &times;90%, prospect &times;12.5%.
+  </div>
+
+  <div class="kpi-grid" id="c-kpis"></div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table id="c-table">
+        <thead>
+          <tr>
+            <th rowspan="2">Month</th>
+            <th colspan="3">Events</th>
+            <th colspan="4">Catering revenue</th>
+          </tr>
+          <tr>
+            <th>Total</th><th>With catering</th><th>Attach rate</th>
+            <th>Confirmed</th><th>Tentative &times;90%</th><th>Prospect &times;12.5%</th><th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="c-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== AV ===================== -->
+<div id="sec-av" class="section">
+
+  <div class="top-controls">
+    <div class="btn-group" id="a-venue-btns">
+      <button class="venue-btn active" onclick="setAvVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setAvVenue('lt',this)">Le Tesserae</button>
+      <button class="venue-btn" onclick="setAvVenue('aperitivo',this)">Aperitivo</button>
+      <button class="venue-btn" onclick="setAvVenue('all',this)">All</button>
+    </div>
+    <div class="btn-group" id="a-yr-btns">
+      <button class="yr-btn" onclick="setAvYr('2024',this)">2024</button>
+      <button class="yr-btn" onclick="setAvYr('2025',this)">2025</button>
+      <button class="yr-btn active" onclick="setAvYr('2026',this)">2026</button>
+      <button class="yr-btn" onclick="setAvYr('2027',this)">2027</button>
+      <button class="yr-btn" onclick="setAvYr('2028',this)">2028</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>This is Premier Sound and Lighting's AV, held on venue proposals.</strong>
+    &nbsp;Premier is the in-house AV company, so audio visual charges quoted on a venue proposal are
+    theirs. That revenue is excluded from Sales summary, Forecast and Closing ratios and shown here
+    instead. Unlike catering there is no quote-date cutoff and no Aperitivo exemption: AV is Premier's
+    wherever and whenever it appears. AV was $0 across 2024 and 2025 and only three records predate
+    September 2026, so every year before 2026 reads zero.
+    <br><br>
+    <strong>Definite and Closed rows are what Premier needs to know about</strong> &mdash; those events are
+    signed. They are listed separately in the AV report that ships with each refresh. Figures include
+    each event's share of service charge and tax, allocated pro rata. Weighting matches the rest of the
+    dashboard: confirmed 100%, tentative &times;90%, prospect &times;12.5%.
+  </div>
+
+  <div class="kpi-grid" id="a-kpis"></div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table id="a-table">
+        <thead>
+          <tr>
+            <th rowspan="2">Month</th>
+            <th colspan="3">Events</th>
+            <th colspan="4">AV revenue</th>
+          </tr>
+          <tr>
+            <th>Total</th><th>With AV</th><th>Attach rate</th>
+            <th>Confirmed</th><th>Tentative &times;90%</th><th>Prospect &times;12.5%</th><th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="a-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TULEN LEADS ===================== -->
+<!-- ===================== LEAD CONVERSION ===================== -->
+<div id="sec-quotes" class="section">
+
+  <div class="top-controls">
+    <div class="btn-group" id="q-venue-btns">
+      <button class="venue-btn active" onclick="setQVenue('both',this)">Both venues</button>
+      <button class="venue-btn" onclick="setQVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setQVenue('lt',this)">Le Tesserae</button>
+    </div>
+    <div class="btn-group" id="q-yr-btns">
+      <button class="venue-btn" onclick="setQYr('2024',this)">2024</button>
+      <button class="venue-btn" onclick="setQYr('2025',this)">2025</button>
+      <button class="venue-btn active" onclick="setQYr('2026',this)">2026</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>This is the lead-to-proposal step, the one no other tab shows.</strong>
+    &nbsp;Leads are counted by the month they were submitted; proposals by the month the estimate went out.
+    Quote rate is proposals divided by leads, so it answers how much of what arrives we actually quote.
+    It is not a closing rate: what happens after the estimate goes out is on the Closing ratios tab.
+    <strong>The most recent month or two always reads low</strong>, because leads that arrived
+    recently have not had time to be quoted yet. Read the trend, not the last bar.
+    Paid leads convert to a quote at a far lower rate than organic ones by nature, so a falling
+    blended rate can simply mean paid volume grew. The source table below separates them.
+  </div>
+
+  <div class="kpi-grid" id="q-kpis"></div>
+
+  <table id="q-table">
+    <thead>
+      <tr>
+        <th rowspan="2">Month</th>
+        <th colspan="3">Lead funnel</th>
+      </tr>
+      <tr>
+        <th style="text-align:center;">Leads in</th>
+        <th style="text-align:center;">Proposals out</th>
+        <th style="text-align:center;">Quote rate</th>
+      </tr>
+    </thead>
+    <tbody id="q-tbody"></tbody>
+  </table>
+
+  <h3 style="font-size:15px;font-weight:600;margin:1.6rem 0 0.6rem;color:#1a1a18;">By lead source</h3>
+  <table id="q-src-table">
+    <thead>
+      <tr>
+        <th>Source</th>
+        <th style="text-align:center;">Leads</th>
+        <th style="text-align:center;">Quoted</th>
+        <th style="text-align:center;">Quote rate</th>
+      </tr>
+    </thead>
+    <tbody id="q-src-tbody"></tbody>
+  </table>
+  <p style="font-size:12px;color:#73726c;margin-top:0.7rem;line-height:1.6;">
+    Source tracking began in December 2025, so 2024 and 2025 show everything as untracked.
+    Untagged covers The Astorian's leads from before Campaign Medium was populated; its form was
+    never routed through Tulen, so those are counted as paid elsewhere in this dashboard.
+  </p>
+</div>
+
+<div id="sec-tulen" class="section">
+
+  <div class="top-controls">
+    <div class="btn-group" id="u-venue-btns">
+      <button class="venue-btn active" onclick="setTulenVenue('both',this)">Both venues</button>
+      <button class="venue-btn" onclick="setTulenVenue('astorian',this)">The Astorian</button>
+      <button class="venue-btn" onclick="setTulenVenue('lt',this)">Le Tesserae</button>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    <strong>About Tulen leads:</strong>
+    &nbsp;Leads are split three ways using the Campaign Source and Campaign Medium fields in Triple Seat.
+    <strong>Paid</strong> means Campaign Source is Tulen Agency and Campaign Medium is a Google or Meta ads value,
+    which is what Tulen reports against. <strong>Organic, dual response</strong> means the lead came to us through a venue website form but was also routed
+    into Tulen's automated flow, so it carries their Campaign Source with an organic medium. Both Tulen and the venue
+    sales team responded to these, so the source is ours but the conversion credit is not cleanly attributable. Tulen's
+    agreement covers lead generation, so these do not count toward their sourced volume.
+    <strong>Pre-tracking</strong> covers the 46 Le Tesserae leads from June 23 to 29, the week the integration was
+    reconfigured, where paid and organic cannot be separated. The Astorian's leads from before Campaign Medium was
+    populated are counted as paid: its website form was never routed through Tulen, and every Tulen-tagged Astorian
+    lead since Medium began populating in July 2026 has been paid. Status columns and quoted value reflect paid leads only. Counts are based on lead submission date,
+    not event date.
+  </div>
+
+  <div class="kpi-grid" id="u-kpis"></div>
+
+  <div class="two-col">
+    <div class="card-sm">
+      <div class="stage-lbl">Status breakdown — Tulen leads</div>
+      <div id="u-status-cards" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+    </div>
+    <div class="card-sm">
+      <div class="stage-lbl">Tulen leads received per month</div>
+      <div class="chart-sm"><canvas id="u-trend-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th style="text-align:center;">Paid leads</th>
+            <th style="text-align:center;">Organic,<br>dual response</th>
+            <th style="text-align:center;">Pre-tracking</th>
+            <th style="text-align:center;"><span class="pill pl" style="font-size:11px;">No status</span></th>
+            <th style="text-align:center;"><span class="pill pp" style="font-size:11px;">Prospect</span></th>
+            <th style="text-align:center;"><span class="pill pt" style="font-size:11px;">Tent.</span></th>
+            <th style="text-align:center;"><span class="pill pd" style="font-size:11px;">Definite</span></th>
+            <th style="text-align:center;"><span class="pill pc" style="font-size:11px;">Closed</span></th>
+            <th style="text-align:center;"><span class="pill pl" style="font-size:11px;">Lost</span></th>
+            <th style="text-align:right;">Quoted value</th>
+          </tr>
+        </thead>
+        <tbody id="u-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>The Astorian &amp; Le Tesserae &middot; Executive dashboard &middot; Powered by Claude</footer>
+</div>
+
+<script>
+/* ─── DATA ─────────────────────────────────────────────────── */
+const EMPTY_R = {closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0};
+const ML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const PW = 0.125, TW = 0.90;
+
+const SALES = {
+  astorian: {
+      "2024":[{closed:11,closed_rev:412679.83,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19},{closed:9,closed_rev:286716.29,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19},{closed:9,closed_rev:300456.15,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33},{closed:4,closed_rev:173387.13,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18},{closed:9,closed_rev:328988.04,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22},{closed:5,closed_rev:205554.36,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21},{closed:1,closed_rev:53796.4,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:7},{closed:4,closed_rev:108361.69,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20},{closed:6,closed_rev:249698.14,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:10,closed_rev:304587.17,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22},{closed:3,closed_rev:104002.49,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32},{closed:9,closed_rev:459653.26,definite:1,definite_rev:52268.41,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24}],
+      "2025":[{closed:5,closed_rev:173050.18,definite:1,definite_rev:15626.74,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16},{closed:7,closed_rev:189633.76,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:9,closed_rev:290701.28,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19},{closed:6,closed_rev:175809.79,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23},{closed:6,closed_rev:219908.66,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28},{closed:2,closed_rev:61803.66,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:10},{closed:3,closed_rev:64538.8,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11},{closed:4,closed_rev:172774.25,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22},{closed:9,closed_rev:295350.46,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18},{closed:10,closed_rev:314392.89,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32},{closed:8,closed_rev:320479.89,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33},{closed:11,closed_rev:504094.43,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23}],
+      "2026":[{closed:4,closed_rev:144363.62,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:7,closed_rev:146325.42,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28},{closed:6,closed_rev:192516.74,definite:1,definite_rev:33283.1,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24},{closed:11,closed_rev:341907.85,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33},{closed:8,closed_rev:280765.27,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32},{closed:5,closed_rev:160899.61,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16},{closed:2,closed_rev:59103.34,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8},{closed:3,closed_rev:96659.69,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24},{closed:8,closed_rev:257982.77,definite:1,definite_rev:23560.59,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:41},{closed:8,closed_rev:324225.55,definite:2,definite_rev:48737.87,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:30},{closed:0,closed_rev:0,definite:9,definite_rev:567326.54,prospect:1,prospect_rev:20081.27,tentative:1,tentative_rev:22927.32,lost:29}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:159329.66,prospect:2,prospect_rev:44654.03,tentative:1,tentative_rev:11068.36,lost:13},{closed:0,closed_rev:0,definite:2,definite_rev:80007.15,prospect:4,prospect_rev:112028.43,tentative:0,tentative_rev:0,lost:17},{closed:0,closed_rev:0,definite:3,definite_rev:114476.57,prospect:2,prospect_rev:93023.6,tentative:2,tentative_rev:59313.83,lost:25},{closed:0,closed_rev:0,definite:5,definite_rev:162082.92,prospect:2,prospect_rev:51432.45,tentative:0,tentative_rev:0,lost:28},{closed:0,closed_rev:0,definite:3,definite_rev:104185.15,prospect:4,prospect_rev:180447.4,tentative:1,tentative_rev:29167.6,lost:14},{closed:0,closed_rev:0,definite:2,definite_rev:76664.04,prospect:1,prospect_rev:59844.61,tentative:0,tentative_rev:0,lost:9},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:5,prospect_rev:219795.96,tentative:0,tentative_rev:0,lost:7},{closed:0,closed_rev:0,definite:1,definite_rev:44018.18,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:2,definite_rev:95046.95,prospect:5,prospect_rev:287510.37,tentative:1,tentative_rev:37233.73,lost:10},{closed:0,closed_rev:0,definite:2,definite_rev:60648.42,prospect:5,prospect_rev:223314.09,tentative:0,tentative_rev:0,lost:21},{closed:0,closed_rev:0,definite:5,definite_rev:229156.32,prospect:5,prospect_rev:246222.52,tentative:0,tentative_rev:0,lost:12},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:65217.21,tentative:0,tentative_rev:0,lost:3}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:29224.05,prospect:1,prospect_rev:81631.38,tentative:1,tentative_rev:34301.43,lost:3},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:42534.98,tentative:1,tentative_rev:35631.74,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:112154.13,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:29445.77,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:56253.62,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:52372.99,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0}]
+  },
+  lt: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:2,closed_rev:41732.18,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:3,closed_rev:97276.1,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4},{closed:2,closed_rev:106151.26,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5},{closed:3,closed_rev:95979.78,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5},{closed:2,closed_rev:58761.87,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4},{closed:4,closed_rev:143519.28,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9},{closed:10,closed_rev:313952.67,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9},{closed:6,closed_rev:267193.02,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:17},{closed:6,closed_rev:243450.77,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22}],
+      "2025":[{closed:2,closed_rev:96803.15,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14},{closed:6,closed_rev:203252.43,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:8,closed_rev:254997.77,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19},{closed:4,closed_rev:143521.28,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14},{closed:4,closed_rev:239529.7,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12},{closed:3,closed_rev:73862.01,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5},{closed:3,closed_rev:90178.91,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12},{closed:7,closed_rev:205390.2,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:10,closed_rev:305074.39,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32},{closed:7,closed_rev:310762.46,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:35},{closed:11,closed_rev:593289.88,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31}],
+      "2026":[{closed:3,closed_rev:127081.26,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16},{closed:4,closed_rev:153193.56,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21},{closed:4,closed_rev:111761,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:26},{closed:5,closed_rev:191455.91,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:37},{closed:10,closed_rev:351184.41,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20},{closed:7,closed_rev:278851.56,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12},{closed:3,closed_rev:96605.1,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:15},{closed:4,closed_rev:98431.56,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11},{closed:6,closed_rev:223598.66,definite:1,definite_rev:17500,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25},{closed:11,closed_rev:498081.16,definite:1,definite_rev:73327.38,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18},{closed:1,closed_rev:42637.72,definite:4,definite_rev:152008.54,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31},{closed:0,closed_rev:0,definite:10,definite_rev:535813.12,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21}],
+      "2027":[{closed:0,closed_rev:0,definite:3,definite_rev:156978.94,prospect:3,prospect_rev:113605.35,tentative:0,tentative_rev:0,lost:15},{closed:0,closed_rev:0,definite:4,definite_rev:168364.14,prospect:1,prospect_rev:11804.15,tentative:0,tentative_rev:0,lost:20},{closed:1,closed_rev:15000,definite:5,definite_rev:190817.9,prospect:4,prospect_rev:103573.32,tentative:0,tentative_rev:0,lost:23},{closed:0,closed_rev:0,definite:8,definite_rev:323571.23,prospect:4,prospect_rev:189016.33,tentative:0,tentative_rev:0,lost:22},{closed:0,closed_rev:0,definite:3,definite_rev:100958.54,prospect:3,prospect_rev:157733.92,tentative:0,tentative_rev:0,lost:23},{closed:0,closed_rev:0,definite:2,definite_rev:79732.35,prospect:1,prospect_rev:74655.78,tentative:0,tentative_rev:0,lost:10},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:142921.23,tentative:0,tentative_rev:0,lost:6},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:4,prospect_rev:210220.3,tentative:0,tentative_rev:0,lost:3},{closed:0,closed_rev:0,definite:4,definite_rev:227862.14,prospect:5,prospect_rev:282212.53,tentative:0,tentative_rev:0,lost:14},{closed:0,closed_rev:0,definite:5,definite_rev:228276.66,prospect:2,prospect_rev:93577.34,tentative:0,tentative_rev:0,lost:12},{closed:0,closed_rev:0,definite:4,definite_rev:176615.93,prospect:3,prospect_rev:202511.13,tentative:1,tentative_rev:37516.69,lost:12},{closed:0,closed_rev:0,definite:2,definite_rev:67506.59,prospect:2,prospect_rev:171524.49,tentative:0,tentative_rev:0,lost:0}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:46588.84,prospect:1,prospect_rev:109550.26,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:0,closed_rev:0,definite:1,definite_rev:43625.93,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:63487.46,tentative:0,tentative_rev:0,lost:4},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:50026.8,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:65609.79,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:180102.85,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0}]
+  },
+  aperitivo: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:1,closed_rev:8021.24,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0}],
+      "2025":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:1,closed_rev:7452,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:2,closed_rev:6913.53,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:4,closed_rev:9099.31,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:2,closed_rev:38995,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:4,closed_rev:10906.25,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4},{closed:2,closed_rev:20526.99,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4},{closed:4,closed_rev:52022.93,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1},{closed:2,closed_rev:36624.64,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2}],
+      "2026":[{closed:2,closed_rev:10413.99,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:1,closed_rev:5183.33,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:5,closed_rev:76009.92,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:2,closed_rev:16696.3,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:2,closed_rev:10713,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:3,closed_rev:61332.13,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:1,closed_rev:6696.29,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:2,closed_rev:4460,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:4,closed_rev:41264.31,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3},{closed:2,closed_rev:17379.5,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6},{closed:5,closed_rev:61783.15,definite:1,definite_rev:4950.75,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2},{closed:0,closed_rev:0,definite:6,definite_rev:46867.39,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:24156.45,prospect:2,prospect_rev:48895.13,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:1,definite_rev:6567.53,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:3,prospect_rev:93929.87,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:25755,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:1,definite_rev:3888,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:30327.75,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:19316.25,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:19316.25,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0}],
+      "2028":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:19316.25,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0}]
+  }
+};
+const LEADS = {
+  astorian:{2024:{total:1855,converted:157},2025:{total:2454,converted:233},2026:{total:2823,converted:198}},
+  lt:      {2024:{total:1593,converted:110},2025:{total:2699,converted:206},2026:{total:3128,converted:198}}
+};
+
+const TEAM = {
+  astorian:{
+    2024:[{name:'Addie Ford',total:109,closed:30,definite:0,lost:79,rev:1112113.5},{name:'Courtney McCormack',total:101,closed:21,definite:0,lost:80,rev:762338.38},{name:'Dani Collins',total:59,closed:14,definite:0,lost:45,rev:567323.02},{name:'Rebecca  Marek',total:44,closed:2,definite:0,lost:42,rev:48756.78},{name:'Deborah Walker-Rizzo',total:30,closed:13,definite:1,lost:16,rev:549617.68}],
+    2025:[{name:'Courtney McCormack',total:106,closed:26,definite:0,lost:80,rev:911700.61},{name:'Addie Ford',total:96,closed:31,definite:1,lost:64,rev:1228479.57},{name:'Dani Collins',total:65,closed:15,definite:0,lost:50,rev:468014.82},{name:'Rebecca  Marek',total:51,closed:0,definite:0,lost:51,rev:0},{name:'Deborah Walker-Rizzo',total:19,closed:8,definite:0,lost:11,rev:189969.79},{name:'Emily McDonald',total:4,closed:0,definite:0,lost:4,rev:0}],
+    2026:[{name:'Addie Ford',total:120,closed:31,definite:6,lost:83,rev:1507799.67},{name:'Courtney McCormack',total:99,closed:22,definite:5,lost:70,rev:949826.41},{name:'Dani Collins',total:62,closed:2,definite:0,lost:60,rev:67496.86},{name:'Rebecca  Marek',total:47,closed:0,definite:0,lost:47,rev:0},{name:'Deborah Walker-Rizzo',total:22,closed:6,definite:1,lost:15,rev:179826.23},{name:'Emily McDonald',total:21,closed:1,definite:0,lost:20,rev:3000},{name:'*Emily McDonald',total:2,closed:0,definite:0,lost:2,rev:0},{name:'Mallory McNeill',total:2,closed:0,definite:1,lost:1,rev:12717.39}],
+    2027:[{name:'Courtney McCormack',total:80,closed:0,definite:15,lost:59,rev:841756.64},{name:'Addie Ford',total:79,closed:0,definite:13,lost:46,rev:1335331},{name:'Mallory McNeill',total:26,closed:0,definite:1,lost:12,rev:511533.53},{name:'Rebecca  Marek',total:19,closed:0,definite:0,lost:17,rev:46592.28},{name:'Deborah Walker-Rizzo',total:12,closed:0,definite:0,lost:12,rev:0},{name:'Emily McDonald',total:9,closed:0,definite:0,lost:8,rev:110676.1},{name:'Dani Collins',total:7,closed:0,definite:0,lost:7,rev:0}],
+    2028:[{name:'Mallory McNeill',total:10,closed:0,definite:0,lost:6,rev:198632.97},{name:'Addie Ford',total:8,closed:0,definite:0,lost:4,rev:151332.96},{name:'Courtney McCormack',total:6,closed:0,definite:1,lost:4,rev:81049.18},{name:'Rebecca  Marek',total:1,closed:0,definite:0,lost:1,rev:0},{name:'Emily McDonald',total:1,closed:0,definite:0,lost:0,rev:42534.98}]
+  },
+  lt:{
+    2024:[{name:'Rebecca Marek',total:42,closed:10,definite:0,lost:32,rev:412918.11},{name:'Courtney McCormack',total:34,closed:13,definite:0,lost:21,rev:527687.17},{name:'Addie Ford',total:30,closed:11,definite:0,lost:19,rev:305306.58},{name:'Deborah Walker Rizzo',total:14,closed:5,definite:0,lost:9,rev:130126.31},{name:'Erick Ramirez',total:1,closed:0,definite:0,lost:1,rev:0}],
+    2025:[{name:'Courtney McCormack',total:98,closed:29,definite:0,lost:69,rev:1019795.38},{name:'Addie Ford',total:92,closed:26,definite:0,lost:66,rev:1028367.14},{name:'Rebecca Marek',total:77,closed:9,definite:0,lost:68,rev:312709.97},{name:'Emily McDonald',total:53,closed:6,definite:0,lost:47,rev:34067.08},{name:'Deborah Walker Rizzo',total:24,closed:14,definite:0,lost:10,rev:304263.26},{name:'Sebastien Laval',total:2,closed:2,definite:0,lost:0,rev:0},{name:'*Emily McDonald',total:1,closed:0,definite:0,lost:1,rev:0}],
+    2026:[{name:'Courtney McCormack',total:123,closed:37,definite:5,lost:81,rev:1579602.72},{name:'Emily McDonald',total:118,closed:20,definite:7,lost:91,rev:240724.53},{name:'Addie Ford',total:108,closed:26,definite:11,lost:71,rev:1386875.77},{name:'Rebecca Marek',total:35,closed:0,definite:0,lost:35,rev:0},{name:'Deborah Walker Rizzo',total:9,closed:4,definite:0,lost:5,rev:108077.98},{name:'Rebekah Wesley',total:1,closed:0,definite:0,lost:1,rev:0},{name:'NO - Emily McDonald',total:1,closed:0,definite:0,lost:1,rev:0},{name:'Mallory McNeill',total:1,closed:0,definite:0,lost:1,rev:0}],
+    2027:[{name:'Addie Ford',total:92,closed:1,definite:27,lost:48,rev:1863445.54},{name:'Courtney McCormack',total:84,closed:0,definite:14,lost:60,rev:1164725.56},{name:'Emily McDonald',total:41,closed:0,definite:5,lost:26,rev:448757.55},{name:'Mallory McNeill',total:16,closed:0,definite:0,lost:7,rev:321780.56},{name:'Rebecca Marek',total:12,closed:0,definite:0,lost:12,rev:0},{name:'Deborah Walker Rizzo',total:7,closed:0,definite:0,lost:7,rev:0}],
+    2028:[{name:'Courtney McCormack',total:9,closed:0,definite:1,lost:7,rev:156139.1},{name:'Addie Ford',total:8,closed:0,definite:1,lost:1,rev:389831.7},{name:'Mallory McNeill',total:5,closed:0,definite:0,lost:4,rev:32337.38},{name:'Rebecca  Marek',total:1,closed:0,definite:0,lost:1,rev:0}]
+  }
+};
+
+const CORE = ['Addie Ford','Courtney McCormack','Dani Collins','Deborah Walker Rizzo','Emily McDonald'];
+const COLORS = ['#185FA5','#1D9E75','#EF9F27','#D4537E','#7F77DD','#888780'];
+
+/* ─── HELPERS ───────────────────────────────────────────────── */
+const fmt  = n => '$'+Math.round(n).toLocaleString();
+const fmtK = n => n>=1000?'$'+(n/1000).toFixed(0)+'k':'$'+Math.round(n);
+const pct  = (a,b) => b>0?Math.round(a/b*100):0;
+
+function deltaHtml(cur,prev){
+  if(!prev)return'<span class="flat">—</span>';
+  const p=Math.round((cur-prev)/prev*100);
+  if(p>0)return`<span class="up">+${p}%</span>`;
+  if(p<0)return`<span class="down">${p}%</span>`;
+  return'<span class="flat">0%</span>';
+}
+
+function mergeAll(yr){
+  const a=SALES.astorian[yr]||Array(12).fill(EMPTY_R);
+  const l=SALES.lt[yr]||Array(12).fill(EMPTY_R);
+  const p=SALES.aperitivo[yr]||Array(12).fill(EMPTY_R);
+  return ML.map((_,i)=>{
+    const ra=a[i]||EMPTY_R,rb=l[i]||EMPTY_R,rc=p[i]||EMPTY_R;
+    return{closed:ra.closed+rb.closed+rc.closed,closed_rev:ra.closed_rev+rb.closed_rev+rc.closed_rev,definite:ra.definite+rb.definite+rc.definite,definite_rev:ra.definite_rev+rb.definite_rev+rc.definite_rev,prospect:ra.prospect+rb.prospect+rc.prospect,prospect_rev:ra.prospect_rev+rb.prospect_rev+rc.prospect_rev,tentative:ra.tentative+rb.tentative+rc.tentative,tentative_rev:ra.tentative_rev+rb.tentative_rev+rc.tentative_rev,lost:ra.lost+rb.lost+rc.lost};
+  });
+}
+
+function getSalesData(venue,yr){
+  if(venue==='astorian')  return SALES.astorian[yr]||Array(12).fill(EMPTY_R);
+  if(venue==='lt')        return SALES.lt[yr]||Array(12).fill(EMPTY_R);
+  if(venue==='aperitivo') return SALES.aperitivo[yr]||Array(12).fill(EMPTY_R);
+  return mergeAll(yr);
+}
+
+function mergeLeads(yr){
+  const a=LEADS.astorian[yr]||{},l=LEADS.lt[yr]||{};
+  if(!a.total&&!l.total)return{total:null,converted:null};
+  return{total:(a.total||0)+(l.total||0),converted:(a.converted||0)+(l.converted||0)};
+}
+
+function mergeTeam(yr){
+  const a=TEAM.astorian[yr]||[],l=TEAM.lt[yr]||[];
+  const names=[...new Set([...a.map(x=>x.name),...l.map(x=>x.name)])];
+  return names.map(name=>{
+    const pa=a.find(x=>x.name===name)||{total:0,closed:0,definite:0,lost:0,rev:0};
+    const pl=l.find(x=>x.name===name)||{total:0,closed:0,definite:0,lost:0,rev:0};
+    return{name,total:pa.total+pl.total,closed:pa.closed+pl.closed,definite:(pa.definite||0)+(pl.definite||0),lost:pa.lost+pl.lost,rev:pa.rev+pl.rev};
+  });
+}
+
+const confRev  = r=>r.closed_rev+r.definite_rev;
+const wtdTent  = r=>Math.round(r.tentative_rev*TW);
+const wtdPros  = r=>Math.round(r.prospect_rev*PW);
+const wtdPipe  = r=>wtdTent(r)+wtdPros(r);
+const totWtd   = r=>confRev(r)+wtdPipe(r);
+const activeEv = r=>r.closed+r.definite+r.tentative;
+const allEv    = r=>r.closed+r.definite+r.prospect+r.tentative+r.lost;
+
+function pillsHtml(r){
+  return[
+    r.closed   ?`<span class="pill pc">${r.closed} cl.</span>`:'',
+    r.definite ?`<span class="pill pd">${r.definite} def.</span>`:'',
+    r.prospect ?`<span class="pill pp">${r.prospect} pr.</span>`:'',
+    r.tentative?`<span class="pill pt">${r.tentative} tent.</span>`:'',
+    r.lost     ?`<span class="pill pl">${r.lost} lost</span>`:'',
+  ].filter(Boolean).join('');
+}
+
+/* ─── STATE ─────────────────────────────────────────────────── */
+let sVenue='astorian', sCur='2025', sPrev='2024';
+let tVenue='astorian', tYear=2024;
+let charts={};
+
+/* ─── SECTION NAV ───────────────────────────────────────────── */
+function setSection(id,btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+}
+
+/* ─── SALES SUMMARY ─────────────────────────────────────────── */
+function setSalesVenue(v,btn){document.querySelectorAll('#s-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');sVenue=v;renderSales();}
+function setSalesYr(cur,prev,btn){document.querySelectorAll('#s-yr-btns .yr-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');sCur=cur;sPrev=prev;renderSales();}
+
+function renderSales(){
+  const cur =getSalesData(sVenue,sCur);
+  const prev=getSalesData(sVenue,sPrev);
+  const yr=sCur,prevYr=sPrev;
+
+  const tConf =cur.reduce((s,r)=>s+confRev(r),0);
+  const tPipe =cur.reduce((s,r)=>s+wtdPipe(r),0);
+  const tTotal=cur.reduce((s,r)=>s+totWtd(r),0);
+  const tAct  =cur.reduce((s,r)=>s+activeEv(r),0);
+  const tAll  =cur.reduce((s,r)=>s+allEv(r),0);
+  const pConf =prev.reduce((s,r)=>s+confRev(r),0);
+  const pTotal=prev.reduce((s,r)=>s+totWtd(r),0);
+  const pAct  =prev.reduce((s,r)=>s+activeEv(r),0);
+  const pAll  =prev.reduce((s,r)=>s+allEv(r),0);
+
+  document.getElementById('s-kpis').innerHTML=[
+    {label:'Booked events',               cur:`${tAct} <span style="font-size:13px;color:#b4b2a9;">(${tAll} incl. prospect &amp; lost)</span>`,sub:`${pAct} (${pAll}) last yr &middot; closed + definite + tentative`,pct:null},
+    {label:'Confirmed revenue',           cur:fmt(tConf), sub:`${fmt(pConf)} last yr`,pct:deltaHtml(tConf,pConf)},
+    {label:'Weighted pipeline',           cur:fmt(tPipe), sub:'Tentative ×90% + Prospect ×12.5%',pct:null},
+    {label:'Total (confirmed + weighted)',cur:fmt(tTotal),sub:`${fmt(pTotal)} last yr`,pct:deltaHtml(tTotal,pTotal)},
+  ].map(({label,cur,sub,pct})=>`<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${cur}</div><div class="kpi-sub">${sub}${pct?' &nbsp;'+pct:''}</div></div>`).join('');
+
+  document.getElementById('s-legend').innerHTML=`
+    <span><span class="ldot" style="background:#185FA5;"></span>${yr} closed</span>
+    <span><span class="ldot" style="background:#378ADD;"></span>${yr} definite</span>
+    <span><span class="ldot" style="background:#EF9F27;"></span>${yr} wtd. pipeline</span>
+    <span><span class="ldot" style="background:#D3D1C7;"></span>${prevYr} actual</span>`;
+
+  if(charts.s)charts.s.destroy();
+  charts.s=new Chart(document.getElementById('s-chart'),{
+    type:'bar',
+    data:{labels:ML,datasets:[
+      {label:prevYr+' actual', data:prev.map(r=>Math.round(totWtd(r))),    backgroundColor:'#D3D1C7',borderRadius:3,barPercentage:0.4,order:2},
+      {label:yr+' closed',     data:cur.map(r=>Math.round(r.closed_rev)),  backgroundColor:'#185FA5',borderRadius:3,stack:'c',barPercentage:0.4,order:1},
+      {label:yr+' definite',   data:cur.map(r=>Math.round(r.definite_rev)),backgroundColor:'#378ADD',borderRadius:3,stack:'c',barPercentage:0.4,order:1},
+      {label:yr+' wtd.pipe',   data:cur.map(r=>Math.round(wtdPipe(r))),    backgroundColor:'#EF9F27',borderRadius:3,stack:'c',barPercentage:0.4,order:1},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+fmtK(ctx.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:11},autoSkip:false,maxRotation:0}},y:{grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{size:11},callback:v=>fmtK(v)}}}}
+  });
+
+  document.getElementById('s-thead').innerHTML=`
+    <tr>
+      <th rowspan="2" style="vertical-align:bottom;border-right:0.5px solid rgba(0,0,0,0.08);">Month</th>
+      <th colspan="5" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;color:#1a1a18;font-weight:500;">${yr} event counts</th>
+      <th colspan="4" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;color:#1a1a18;font-weight:500;">${yr} revenue</th>
+      <th colspan="2" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;color:#1a1a18;font-weight:500;">vs ${prevYr}</th>
+    </tr>
+    <tr>
+      <th style="text-align:center;"><span class="pill pc" style="font-size:11px;">Closed</span></th>
+      <th style="text-align:center;"><span class="pill pd" style="font-size:11px;">Definite</span></th>
+      <th style="text-align:center;"><span class="pill pt" style="font-size:11px;">Tent.</span></th>
+      <th style="text-align:center;"><span class="pill pp" style="font-size:11px;">Prospect</span></th>
+      <th style="text-align:center;border-right:0.5px solid rgba(0,0,0,0.08);"><span class="pill pl" style="font-size:11px;">Lost</span></th>
+      <th style="text-align:right;">Confirmed</th>
+      <th style="text-align:right;">Tent. ×90%</th>
+      <th style="text-align:right;">Prospect (12.5%)</th>
+      <th style="text-align:right;border-right:0.5px solid rgba(0,0,0,0.08);">Total</th>
+      <th style="text-align:right;">${prevYr} actual</th>
+      <th style="text-align:right;">vs last yr</th>
+    </tr>`;
+
+  let sc=0,sp=0,sPr=0,st=0,sv=0,sCl=0,sDef=0,sTen=0,sPro=0,sLos=0;
+  const m='<span class="muted">—</span>';
+  const n0 = v => v > 0 ? v : '<span class="muted">—</span>';
+  document.getElementById('s-tbody').innerHTML=cur.map((r,i)=>{
+    const pr=prev[i],cC=confRev(r),cTe=wtdTent(r),cPr=wtdPros(r),cT=totWtd(r),pT=totWtd(pr);
+    sc+=cC;sp+=cTe;sPr+=cPr;st+=cT;sv+=pT;
+    sCl+=r.closed;sDef+=r.definite;sTen+=r.tentative;sPro+=r.prospect;sLos+=r.lost;
+    return`<tr class="dr">
+      <td style="font-weight:500;">${ML[i]}</td>
+      <td style="text-align:center;">${n0(r.closed)}</td>
+      <td style="text-align:center;">${n0(r.definite)}</td>
+      <td style="text-align:center;">${n0(r.tentative)}</td>
+      <td style="text-align:center;">${n0(r.prospect)}</td>
+      <td style="text-align:center;">${n0(r.lost)}</td>
+      <td style="text-align:right;">${cC>0?fmt(cC):m}</td>
+      <td style="text-align:right;">${cTe>0?fmt(cTe):m}</td>
+      <td style="text-align:right;">${cPr>0?fmt(cPr):m}</td>
+      <td style="text-align:right;font-weight:500;">${cT>0?fmt(cT):m}</td>
+      <td style="text-align:right;">${pT>0?fmt(pT):m}</td>
+      <td style="text-align:right;">${(cT>0||pT>0)?deltaHtml(cT,pT):m}</td>
+    </tr>`;
+  }).join('')+`<tr class="tot">
+    <td>Total</td>
+    <td style="text-align:center;">${sCl}</td>
+    <td style="text-align:center;">${sDef||'—'}</td>
+    <td style="text-align:center;">${sTen||'—'}</td>
+    <td style="text-align:center;">${sPro||'—'}</td>
+    <td style="text-align:center;">${sLos||'—'}</td>
+    <td style="text-align:right;">${fmt(sc)}</td>
+    <td style="text-align:right;">${sp>0?fmt(sp):'—'}</td>
+    <td style="text-align:right;">${sPr>0?fmt(sPr):'—'}</td>
+    <td style="text-align:right;">${fmt(st)}</td>
+    <td style="text-align:right;">${fmt(sv)}</td>
+    <td style="text-align:right;">${deltaHtml(st,sv)}</td>
+  </tr>`;
+}
+
+/* ─── TEAM PERFORMANCE ──────────────────────────────────────── */
+function setTeamVenue(v,btn){document.querySelectorAll('#t-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');tVenue=v;renderTeam();}
+function setTeamYr(yr,btn){document.querySelectorAll('#t-yr-btns .yr-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');tYear=yr;renderTeam();}
+
+function renderTeam(){
+  const people = tVenue==='both' ? mergeTeam(tYear) : TEAM[tVenue][tYear]||[];
+  const leads  = (tVenue==='both' ? mergeLeads(tYear) : (LEADS[tVenue]||{})[tYear]) || {total:null,converted:null};
+  const core   = people.filter(p=>CORE.includes(p.name));
+
+  const tEv  =core.reduce((s,p)=>s+p.total,0);
+  const tCl  =core.reduce((s,p)=>s+p.closed+(p.definite||0),0);
+  const tLo  =core.reduce((s,p)=>s+p.lost,0);
+  const tRev =core.reduce((s,p)=>s+p.rev,0);
+  const team =pct(tCl,tEv);
+
+  document.getElementById('t-kpis').innerHTML=[
+    {label:'Total leads in',     val:leads.total?leads.total.toLocaleString():'N/A',     sub:leads.total?'All inbound inquiries':'Lead data not available'},
+    {label:'Intake conversion',  val:leads.total?pct(leads.converted,leads.total)+'%':'N/A', sub:leads.total?`${leads.converted} became events`:''},
+    {label:'Team closing rate',  val:team+'%',   sub:`${tCl} closed+def of ${tEv} assigned`},
+    {label:'Revenue closed',     val:fmt(tRev),  sub:`avg. ${tCl>0?fmt(Math.round(tRev/tCl)):'—'} per event`},
+  ].map(({label,val,sub})=>`<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-sub">${sub}</div></div>`).join('');
+
+  document.getElementById('t-s1-note').textContent=leads.total
+    ?`${leads.total.toLocaleString()} leads in → ${leads.converted} became events (${pct(leads.converted,leads.total)}%). Note: intake conversions and closed events won't match exactly — leads often close in a later year than they were received.`
+    :'Lead data not available.';
+
+  if(charts.t1)charts.t1.destroy();
+  if(leads.total){
+    charts.t1=new Chart(document.getElementById('t-s1-chart'),{
+      type:'doughnut',
+      data:{labels:['Converted','Lost at intake'],datasets:[{data:[leads.converted,leads.total-leads.converted],backgroundColor:['#185FA5','#EDECEA'],borderWidth:0}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw.toLocaleString()}`}}}}
+    });
+  }
+
+  const sorted=[...core].sort((a,b)=>pct(b.closed+(b.definite||0),b.total)-pct(a.closed+(a.definite||0),a.total));
+  if(charts.t2)charts.t2.destroy();
+  charts.t2=new Chart(document.getElementById('t-s2-chart'),{
+    type:'bar',
+    data:{labels:sorted.map(p=>p.name.split(' ')[0]),datasets:[
+      {label:'Closed/Def',data:sorted.map(p=>p.closed+(p.definite||0)),backgroundColor:'#185FA5',borderRadius:3,stack:'e'},
+      {label:'Lost',      data:sorted.map(p=>p.lost),                  backgroundColor:'#EDECEA',borderRadius:3,stack:'e'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.dataset.label+': '+ctx.raw}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:11}}},y:{stacked:true,grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{size:11}}}}}
+  });
+
+  const maxR=Math.max(...core.map(p=>pct(p.closed+(p.definite||0),p.total)),1);
+  document.getElementById('t-thead').innerHTML=`
+    <th>Salesperson</th>
+    <th style="text-align:center;">Assigned</th>
+    <th style="text-align:center;">Closed / def.</th>
+    <th style="text-align:center;">Lost</th>
+    <th>Closing rate</th>
+    <th style="text-align:right;">Revenue closed</th>
+    <th style="text-align:right;">Avg. deal size</th>`;
+
+  // Separate core salespeople from intake coordinator
+  const rebecca = people.filter(p=>p.name==='Rebecca Marek');
+  const coreRows = [...core].sort((a,b)=>pct(b.closed+(b.definite||0),b.total)-pct(a.closed+(a.definite||0),a.total));
+
+  const renderRow = (p, i, muted) => {
+    const booked = p.closed+(p.definite||0);
+    const r=pct(booked,p.total), avg=booked>0?Math.round(p.rev/booked):0, bw=Math.round(r/maxR*100);
+    const style = muted ? 'color:#b4b2a9;' : 'font-weight:500;';
+    const nameStyle = muted ? 'color:#b4b2a9;font-style:italic;' : 'font-weight:500;';
+    return`<tr class="dr">
+      <td style="${nameStyle}">${p.name}${muted?' <span style="font-size:11px;">(intake)</span>':''}</td>
+      <td style="text-align:center;${style}">${p.total}</td>
+      <td style="text-align:center;${style}">${booked||'—'}</td>
+      <td style="text-align:center;${style}">${p.lost}</td>
+      <td>${muted?'<span class="muted">—</span>':`<div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:500;min-width:34px;">${r}%</span><div class="bar-bg"><div class="bar-fill" style="width:${bw}%;background:${COLORS[i]};"></div></div></div>`}</td>
+      <td style="text-align:right;${style}">${p.rev>0?fmt(p.rev):'<span class="muted">—</span>'}</td>
+      <td style="text-align:right;${style}">${avg>0?fmt(avg):'<span class="muted">—</span>'}</td>
+    </tr>`;
+  };
+
+  const coreHtml  = coreRows.map((p,i) => renderRow(p, i, false)).join('');
+  const rebeccaHtml = rebecca.map(p => renderRow(p, 0, true)).join('');
+
+  // Total row uses ALL people to match KPI cards
+  const allPpl = people;
+  const totTotal  = allPpl.reduce((s,p)=>s+p.total,0);
+  const totClosed = allPpl.reduce((s,p)=>s+p.closed+(p.definite||0),0);
+  const totLost   = allPpl.reduce((s,p)=>s+p.lost,0);
+  const totRev    = core.reduce((s,p)=>s+p.rev,0);
+  const totRate   = pct(totClosed, totTotal);
+
+  document.getElementById('t-tbody').innerHTML = coreHtml + rebeccaHtml + `<tr class="tot">
+    <td>Total</td>
+    <td style="text-align:center;">${totTotal}</td>
+    <td style="text-align:center;">${totClosed}</td>
+    <td style="text-align:center;">${totLost}</td>
+    <td><span style="font-weight:500;">${totRate}%</span></td>
+    <td style="text-align:right;">${fmt(totRev)}</td>
+    <td style="text-align:right;">${totClosed>0?fmt(Math.round(totRev/totClosed)):'—'}</td>
+  </tr>`;
+}
+
+/* ─── TULEN DATA ────────────────────────────────────────────── */
+const CATERING = {
+  astorian: {
+      "2024":[{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:11,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:9,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:9,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:4,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:9,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:5,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:7,events:1,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20,events:4,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:6,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:10,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:3,with_cat:0},{closed:9,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:10,with_cat:0}],
+      "2025":[{closed:5,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:6,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:9,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23,events:6,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28,events:6,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:10,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:4,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:9,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:10,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:8,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23,events:11,with_cat:0}],
+      "2026":[{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:4,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28,events:7,with_cat:0},{closed:6,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:7,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:11,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:8,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:5,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:0,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:3,with_cat:0},{closed:8,closed_rev:5702.33,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:41,events:9,with_cat:1},{closed:8,closed_rev:0,definite:2,definite_rev:4222.19,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:30,events:10,with_cat:1},{closed:0,closed_rev:0,definite:9,definite_rev:37139.13,prospect:1,prospect_rev:2825.64,tentative:1,tentative_rev:77797.02,lost:29,events:11,with_cat:3}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:24691.82,prospect:2,prospect_rev:33830.38,tentative:1,tentative_rev:10798.4,lost:13,events:7,with_cat:4},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:4,prospect_rev:54834.55,tentative:0,tentative_rev:0,lost:17,events:6,with_cat:3},{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:2,prospect_rev:12554.09,tentative:2,tentative_rev:95374.11,lost:25,events:7,with_cat:3},{closed:0,closed_rev:0,definite:5,definite_rev:49126.32,prospect:2,prospect_rev:37073.58,tentative:0,tentative_rev:0,lost:28,events:7,with_cat:3},{closed:0,closed_rev:0,definite:3,definite_rev:16915.94,prospect:4,prospect_rev:121620.57,tentative:1,tentative_rev:0,lost:14,events:8,with_cat:5},{closed:0,closed_rev:0,definite:2,definite_rev:16052.81,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:3,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:5,prospect_rev:129506.93,tentative:0,tentative_rev:0,lost:7,events:5,with_cat:5},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:0},{closed:0,closed_rev:0,definite:2,definite_rev:16173.31,prospect:5,prospect_rev:203138.24,tentative:1,tentative_rev:38175.85,lost:10,events:8,with_cat:7},{closed:0,closed_rev:0,definite:2,definite_rev:36292.84,prospect:5,prospect_rev:60289.96,tentative:0,tentative_rev:0,lost:21,events:7,with_cat:5},{closed:0,closed_rev:0,definite:5,definite_rev:39507.83,prospect:5,prospect_rev:224456.32,tentative:0,tentative_rev:0,lost:12,events:10,with_cat:6},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:12524.37,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:1}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:1,prospect_rev:58147.58,tentative:1,tentative_rev:28140.2,lost:3,events:3,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:1,tentative_rev:16585.04,lost:0,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:37032.87,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:15525.69,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:31012.86,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:24607.46,tentative:0,tentative_rev:0,lost:1,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  },
+  lt: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:3,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:3,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:4,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:10,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:17,events:6,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:6,with_cat:0}],
+      "2025":[{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14,events:0,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:6,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:8,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14,events:4,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:4,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:3,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:3,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:10,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:35,events:7,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31,events:11,with_cat:0}],
+      "2026":[{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:4,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:26,events:4,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:37,events:5,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20,events:10,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:7,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:15,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11,events:4,with_cat:0},{closed:6,closed_rev:20776.63,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:1},{closed:11,closed_rev:26289.09,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:12,with_cat:1},{closed:1,closed_rev:0,definite:4,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31,events:5,with_cat:0},{closed:0,closed_rev:0,definite:10,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:10,with_cat:0}],
+      "2027":[{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:3,prospect_rev:88099.56,tentative:0,tentative_rev:0,lost:15,events:6,with_cat:3},{closed:0,closed_rev:0,definite:4,definite_rev:0,prospect:1,prospect_rev:9196.03,tentative:0,tentative_rev:0,lost:20,events:5,with_cat:1},{closed:1,closed_rev:0,definite:5,definite_rev:40714.03,prospect:4,prospect_rev:69673.2,tentative:0,tentative_rev:0,lost:23,events:10,with_cat:5},{closed:0,closed_rev:0,definite:8,definite_rev:14994.46,prospect:4,prospect_rev:155553.93,tentative:0,tentative_rev:0,lost:22,events:12,with_cat:5},{closed:0,closed_rev:0,definite:3,definite_rev:23913.62,prospect:3,prospect_rev:28557.03,tentative:0,tentative_rev:0,lost:23,events:6,with_cat:3},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:1,prospect_rev:47640.34,tentative:0,tentative_rev:0,lost:10,events:3,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:59313.4,tentative:0,tentative_rev:0,lost:6,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:4,prospect_rev:74007.59,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:2},{closed:0,closed_rev:0,definite:4,definite_rev:86650.51,prospect:5,prospect_rev:131324.88,tentative:0,tentative_rev:0,lost:14,events:9,with_cat:6},{closed:0,closed_rev:0,definite:5,definite_rev:0,prospect:2,prospect_rev:46354.8,tentative:0,tentative_rev:0,lost:12,events:7,with_cat:2},{closed:0,closed_rev:0,definite:4,definite_rev:42740.42,prospect:3,prospect_rev:21366.02,tentative:1,tentative_rev:20782.63,lost:12,events:8,with_cat:4},{closed:0,closed_rev:0,definite:2,definite_rev:32925.36,prospect:2,prospect_rev:110364.14,tentative:0,tentative_rev:0,lost:0,events:4,with_cat:4}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:31021.53,prospect:1,prospect_rev:66731.68,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:10731.18,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:27324.9,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:74441.26,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  },
+  aperitivo: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}],
+      "2025":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:1,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0}],
+      "2026":[{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:2,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:5,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:3,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6,events:2,with_cat:0},{closed:5,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:6,with_cat:0},{closed:0,closed_rev:0,definite:6,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6,events:6,with_cat:0}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:0,prospect:2,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:6,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:3,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:3,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}],
+      "2028":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  }
+};
+
+const AVREV = {
+  astorian: {
+      "2024":[{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:11,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:9,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:9,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:4,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:9,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:5,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:7,events:1,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20,events:4,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:6,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:10,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:3,with_cat:0},{closed:9,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:10,with_cat:0}],
+      "2025":[{closed:5,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:6,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:9,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23,events:6,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28,events:6,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:10,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:4,with_cat:0},{closed:9,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:9,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:10,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:8,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:23,events:11,with_cat:0}],
+      "2026":[{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:4,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:28,events:7,with_cat:0},{closed:6,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:7,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:33,events:11,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:8,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:5,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:0,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:24,events:3,with_cat:0},{closed:8,closed_rev:2328.67,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:41,events:9,with_cat:1},{closed:8,closed_rev:0,definite:2,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:30,events:10,with_cat:0},{closed:0,closed_rev:0,definite:9,definite_rev:2434.55,prospect:1,prospect_rev:2260.51,tentative:1,tentative_rev:0,lost:29,events:11,with_cat:2}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:3087.25,prospect:2,prospect_rev:3635.58,tentative:1,tentative_rev:0,lost:13,events:7,with_cat:3},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:4,prospect_rev:9343.56,tentative:0,tentative_rev:0,lost:17,events:6,with_cat:3},{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:2,prospect_rev:4646.43,tentative:2,tentative_rev:3107.64,lost:25,events:7,with_cat:2},{closed:0,closed_rev:0,definite:5,definite_rev:0,prospect:2,prospect_rev:2923.62,tentative:0,tentative_rev:0,lost:28,events:7,with_cat:2},{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:4,prospect_rev:13242.25,tentative:1,tentative_rev:0,lost:14,events:8,with_cat:4},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:3,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:5,prospect_rev:9832.41,tentative:0,tentative_rev:0,lost:7,events:5,with_cat:4},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:0},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:5,prospect_rev:23006.48,tentative:1,tentative_rev:3107.26,lost:10,events:8,with_cat:6},{closed:0,closed_rev:0,definite:2,definite_rev:3188.73,prospect:5,prospect_rev:17000.78,tentative:0,tentative_rev:0,lost:21,events:7,with_cat:7},{closed:0,closed_rev:0,definite:5,definite_rev:2406.6,prospect:5,prospect_rev:10244.57,tentative:0,tentative_rev:0,lost:12,events:10,with_cat:4},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:2287.56,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:1}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:1,prospect_rev:6107.94,tentative:1,tentative_rev:3085.55,lost:3,events:3,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:1,tentative_rev:2999.1,lost:0,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:3071.74,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:2383.98,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:5275.4,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:3236.22,tentative:0,tentative_rev:0,lost:1,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  },
+  lt: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:3,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:3,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:4,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:9,events:10,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:17,events:6,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:22,events:6,with_cat:0}],
+      "2025":[{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:8,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14,events:0,with_cat:0},{closed:6,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:6,with_cat:0},{closed:8,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:19,events:8,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:14,events:4,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:4,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:5,events:3,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:3,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:32,events:10,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:35,events:7,with_cat:0},{closed:11,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31,events:11,with_cat:0}],
+      "2026":[{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:16,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:4,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:26,events:4,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:37,events:5,with_cat:0},{closed:10,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:20,events:10,with_cat:0},{closed:7,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:12,events:7,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:15,events:3,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:11,events:4,with_cat:0},{closed:6,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:25,events:7,with_cat:0},{closed:11,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:18,events:12,with_cat:0},{closed:1,closed_rev:0,definite:4,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:31,events:5,with_cat:0},{closed:0,closed_rev:0,definite:10,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:21,events:10,with_cat:0}],
+      "2027":[{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:3,prospect_rev:6140.95,tentative:0,tentative_rev:0,lost:15,events:6,with_cat:2},{closed:0,closed_rev:0,definite:4,definite_rev:0,prospect:1,prospect_rev:2291.85,tentative:0,tentative_rev:0,lost:20,events:5,with_cat:1},{closed:1,closed_rev:0,definite:5,definite_rev:3092.13,prospect:4,prospect_rev:8358.67,tentative:0,tentative_rev:0,lost:23,events:10,with_cat:4},{closed:0,closed_rev:0,definite:8,definite_rev:0,prospect:4,prospect_rev:16150.21,tentative:0,tentative_rev:0,lost:22,events:12,with_cat:4},{closed:0,closed_rev:0,definite:3,definite_rev:0,prospect:3,prospect_rev:4915.33,tentative:0,tentative_rev:0,lost:23,events:6,with_cat:2},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:1,prospect_rev:6015.19,tentative:0,tentative_rev:0,lost:10,events:3,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:0,tentative:0,tentative_rev:0,lost:6,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:4,prospect_rev:15390.39,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:4},{closed:0,closed_rev:0,definite:4,definite_rev:3886.98,prospect:5,prospect_rev:20567.67,tentative:0,tentative_rev:0,lost:14,events:9,with_cat:7},{closed:0,closed_rev:0,definite:5,definite_rev:0,prospect:2,prospect_rev:5898.67,tentative:0,tentative_rev:0,lost:12,events:7,with_cat:2},{closed:0,closed_rev:0,definite:4,definite_rev:5345.61,prospect:3,prospect_rev:0,tentative:1,tentative_rev:2998.94,lost:12,events:8,with_cat:3},{closed:0,closed_rev:0,definite:2,definite_rev:0,prospect:2,prospect_rev:2495.94,tentative:0,tentative_rev:0,lost:0,events:4,with_cat:1}],
+      "2028":[{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:1,prospect_rev:6127.79,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:0,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:565.39,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:5282.53,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:2},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:9122.7,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:1},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  },
+  aperitivo: {
+      "2024":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}],
+      "2025":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:1,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:1,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:4,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:0,with_cat:0}],
+      "2026":[{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:2,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:5,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:5,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:2,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:3,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:3,with_cat:0},{closed:1,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:1,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:2,with_cat:0},{closed:4,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:3,events:4,with_cat:0},{closed:2,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6,events:2,with_cat:0},{closed:5,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:2,events:6,with_cat:0},{closed:0,closed_rev:0,definite:6,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:6,events:6,with_cat:0}],
+      "2027":[{closed:0,closed_rev:0,definite:4,definite_rev:0,prospect:2,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:6,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:3,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:3,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:1,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:2,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:2,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}],
+      "2028":[{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:1,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:1,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0},{closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0}]
+  }
+};
+
+const QUOTES = {
+  astorian: {
+      "2024":{leads:[189,153,112,107,122,165,141,195,179,155,172,165],props:[37,29,33,36,20,33,16,26,23,31,17,15],by_src:{google:{leads:0,props:0},meta:{leads:0,props:0},untagged:{leads:0,props:0},other:{leads:1855,props:157}}},
+      "2025":{leads:[314,194,199,183,185,177,210,210,205,185,185,207],props:[44,31,33,30,27,44,37,38,27,37,18,24],by_src:{google:{leads:0,props:0},meta:{leads:0,props:0},untagged:{leads:4,props:0},other:{leads:2450,props:233}}},
+      "2026":{leads:[448,303,233,256,212,194,196,204,219,339,219,0],props:[43,30,24,34,23,31,19,32,41,45,31,0],by_src:{google:{leads:203,props:8},meta:{leads:141,props:1},untagged:{leads:517,props:17},other:{leads:1962,props:172}}}
+  },
+  lt: {
+      "2024":{leads:[131,71,70,68,97,142,144,200,163,175,156,176],props:[23,18,22,21,16,24,15,46,16,22,18,17],by_src:{google:{leads:0,props:0},meta:{leads:0,props:0},untagged:{leads:0,props:0},other:{leads:1593,props:110}}},
+      "2025":{leads:[349,172,248,272,228,209,190,193,220,218,150,250],props:[40,38,35,31,45,46,39,45,27,46,23,21],by_src:{google:{leads:4,props:0},meta:{leads:32,props:0},untagged:{leads:0,props:0},other:{leads:2663,props:206}}},
+      "2026":{leads:[425,320,278,266,223,225,259,273,241,337,281,0],props:[45,32,44,30,28,28,30,36,45,38,36,0],by_src:{google:{leads:557,props:26},meta:{leads:531,props:7},untagged:{leads:0,props:0},other:{leads:2040,props:165}}}
+  }
+};
+
+const TULEN = {
+  astorian: {
+    summary: {total:863,closed:0,definite:2,prospect:7,tentative:0,lost:15,no_status:839,rev:891484.81},
+    organic: {total:5,closed:0,definite:0,prospect:0,tentative:0,lost:0,no_status:5,rev:0},
+    unknown: {total:0,closed:0,definite:0,prospect:0,tentative:0,lost:0,no_status:0,rev:0},
+    other:   {total:6264,closed:72,definite:21,prospect:29,tentative:2,lost:433,no_status:5707,rev:26205852.43},
+    monthly: [{month:'2024-01',paid:0,organic:0,unknown:0,other:189,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-02',paid:0,organic:0,unknown:0,other:153,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-03',paid:0,organic:0,unknown:0,other:112,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-04',paid:0,organic:0,unknown:0,other:107,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-05',paid:0,organic:0,unknown:0,other:122,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-06',paid:0,organic:0,unknown:0,other:165,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-07',paid:0,organic:0,unknown:0,other:141,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-08',paid:0,organic:0,unknown:0,other:195,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-09',paid:0,organic:0,unknown:0,other:179,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-10',paid:0,organic:0,unknown:0,other:155,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-11',paid:0,organic:0,unknown:0,other:172,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-12',paid:0,organic:0,unknown:0,other:165,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-01',paid:0,organic:0,unknown:0,other:314,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-02',paid:0,organic:0,unknown:0,other:194,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-03',paid:0,organic:0,unknown:0,other:199,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-04',paid:0,organic:0,unknown:0,other:183,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-05',paid:0,organic:0,unknown:0,other:185,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-06',paid:0,organic:0,unknown:0,other:177,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-07',paid:0,organic:0,unknown:0,other:210,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-08',paid:0,organic:0,unknown:0,other:210,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-09',paid:0,organic:0,unknown:0,other:205,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-10',paid:0,organic:0,unknown:0,other:185,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-11',paid:0,organic:0,unknown:0,other:185,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-12',paid:4,organic:0,unknown:0,other:203,paid_no_status:4,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-01',paid:130,organic:0,unknown:0,other:318,paid_no_status:127,paid_prospect:1,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:2,paid_rev:130715.54,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-02',paid:102,organic:0,unknown:0,other:201,paid_no_status:101,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:39916.23,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-03',paid:79,organic:0,unknown:0,other:154,paid_no_status:74,paid_prospect:1,paid_tentative:0,paid_definite:1,paid_closed:0,paid_lost:3,paid_rev:143318.85,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-04',paid:88,organic:0,unknown:0,other:168,paid_no_status:87,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:34460.17,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-05',paid:60,organic:0,unknown:0,other:152,paid_no_status:56,paid_prospect:1,paid_tentative:0,paid_definite:1,paid_closed:0,paid_lost:2,paid_rev:96661.19,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-06',paid:56,organic:0,unknown:0,other:138,paid_no_status:55,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:19404.39,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-07',paid:71,organic:0,unknown:0,other:125,paid_no_status:70,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:22869.65,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-08',paid:64,organic:0,unknown:0,other:140,paid_no_status:63,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:36499.45,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-09',paid:63,organic:2,unknown:0,other:154,paid_no_status:61,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:2,paid_rev:187712.69,organic_no_status:2,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-10',paid:65,organic:2,unknown:0,other:272,paid_no_status:63,paid_prospect:1,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:74730.09,organic_no_status:2,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-11',paid:81,organic:1,unknown:0,other:137,paid_no_status:78,paid_prospect:3,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:105196.56,organic_no_status:1,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0}]
+  },
+  lt: {
+    summary: {total:1123,closed:3,definite:5,prospect:1,tentative:0,lost:23,no_status:1091,rev:1374462.55},
+    organic: {total:471,closed:4,definite:4,prospect:4,tentative:0,lost:25,no_status:434,rev:1819318.26},
+    unknown: {total:46,closed:0,definite:0,prospect:0,tentative:0,lost:4,no_status:42,rev:182582.73},
+    other:   {total:5780,closed:65,definite:23,prospect:27,tentative:1,lost:320,no_status:5344,rev:20654420.54},
+    monthly: [{month:'2024-01',paid:0,organic:0,unknown:0,other:131,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-02',paid:0,organic:0,unknown:0,other:71,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-03',paid:0,organic:0,unknown:0,other:70,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-04',paid:0,organic:0,unknown:0,other:68,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-05',paid:0,organic:0,unknown:0,other:97,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-06',paid:0,organic:0,unknown:0,other:142,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-07',paid:0,organic:0,unknown:0,other:144,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-08',paid:0,organic:0,unknown:0,other:200,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-09',paid:0,organic:0,unknown:0,other:163,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-10',paid:0,organic:0,unknown:0,other:175,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-11',paid:0,organic:0,unknown:0,other:156,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2024-12',paid:0,organic:0,unknown:0,other:176,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-01',paid:0,organic:0,unknown:0,other:349,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-02',paid:0,organic:0,unknown:0,other:172,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-03',paid:0,organic:0,unknown:0,other:248,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-04',paid:0,organic:0,unknown:0,other:272,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-05',paid:0,organic:0,unknown:0,other:228,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-06',paid:0,organic:0,unknown:0,other:209,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-07',paid:0,organic:0,unknown:0,other:190,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-08',paid:0,organic:0,unknown:0,other:193,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-09',paid:0,organic:0,unknown:0,other:220,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-10',paid:0,organic:0,unknown:0,other:218,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-11',paid:0,organic:0,unknown:0,other:150,paid_no_status:0,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2025-12',paid:36,organic:0,unknown:0,other:214,paid_no_status:36,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-01',paid:137,organic:0,unknown:0,other:288,paid_no_status:134,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:3,paid_rev:79938.83,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-02',paid:141,organic:0,unknown:0,other:179,paid_no_status:138,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:3,paid_rev:143612.06,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-03',paid:126,organic:95,unknown:0,other:57,paid_no_status:120,paid_prospect:1,paid_tentative:0,paid_definite:0,paid_closed:2,paid_lost:3,paid_rev:195371.38,organic_no_status:87,organic_prospect:0,organic_tentative:0,organic_definite:2,organic_closed:0,organic_lost:6,organic_rev:429996.92,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-04',paid:102,organic:86,unknown:0,other:78,paid_no_status:97,paid_prospect:0,paid_tentative:0,paid_definite:2,paid_closed:0,paid_lost:3,paid_rev:242303.96,organic_no_status:79,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:1,organic_lost:6,organic_rev:226993.1,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-05',paid:76,organic:0,unknown:0,other:147,paid_no_status:75,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:1,paid_rev:119350.57,organic_no_status:0,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-06',paid:60,organic:3,unknown:46,other:116,paid_no_status:55,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:1,paid_lost:4,paid_rev:153832.66,organic_no_status:3,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:42,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:4,unknown_rev:182582.73},{month:'2026-07',paid:84,organic:160,unknown:0,other:15,paid_no_status:81,paid_prospect:0,paid_tentative:0,paid_definite:1,paid_closed:0,paid_lost:2,paid_rev:122367.45,organic_no_status:150,organic_prospect:1,organic_tentative:0,organic_definite:1,organic_closed:2,organic_lost:6,organic_rev:419378.97,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-08',paid:106,organic:121,unknown:0,other:46,paid_no_status:103,paid_prospect:0,paid_tentative:0,paid_definite:2,paid_closed:0,paid_lost:1,paid_rev:138535.12,organic_no_status:109,organic_prospect:3,organic_tentative:0,organic_definite:1,organic_closed:1,organic_lost:7,organic_rev:742949.27,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-09',paid:96,organic:1,unknown:0,other:144,paid_no_status:93,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:3,paid_rev:179150.52,organic_no_status:1,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-10',paid:92,organic:1,unknown:0,other:244,paid_no_status:92,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:1,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0},{month:'2026-11',paid:67,organic:4,unknown:0,other:210,paid_no_status:67,paid_prospect:0,paid_tentative:0,paid_definite:0,paid_closed:0,paid_lost:0,paid_rev:0,organic_no_status:4,organic_prospect:0,organic_tentative:0,organic_definite:0,organic_closed:0,organic_lost:0,organic_rev:0,unknown_no_status:0,unknown_prospect:0,unknown_tentative:0,unknown_definite:0,unknown_closed:0,unknown_lost:0,unknown_rev:0}]
+  }
+};
+
+function mergeTulen() {
+  const a = TULEN.astorian, l = TULEN.lt;
+  const addS = (x,y) => ({
+    total:x.total+y.total, closed:x.closed+y.closed, definite:x.definite+y.definite,
+    prospect:x.prospect+y.prospect, tentative:x.tentative+y.tentative,
+    lost:x.lost+y.lost, no_status:x.no_status+y.no_status, rev:x.rev+y.rev
+  });
+  const MK = ['paid','organic','unknown','other'];
+  const SK = ['no_status','prospect','tentative','definite','closed','lost'];
+  const monthMap = {};
+  [...a.monthly,...l.monthly].forEach(m => {
+    if (!monthMap[m.month]) {
+      const z = {month:m.month};
+      MK.forEach(b => z[b] = 0);
+      ['paid','organic','unknown'].forEach(b => {
+        SK.forEach(k => z[b+'_'+k] = 0);
+        z[b+'_rev'] = 0;
+      });
+      monthMap[m.month] = z;
+    }
+    const t = monthMap[m.month];
+    MK.forEach(b => t[b] += m[b]||0);
+    ['paid','organic','unknown'].forEach(b => {
+      SK.forEach(k => t[b+'_'+k] += m[b+'_'+k]||0);
+      t[b+'_rev'] += m[b+'_rev']||0;
+    });
+  });
+  return {
+    summary: addS(a.summary, l.summary),
+    organic: addS(a.organic, l.organic),
+    unknown: addS(a.unknown, l.unknown),
+    other:   addS(a.other,   l.other),
+    monthly: Object.values(monthMap).sort((x,y)=>x.month.localeCompare(y.month))
+  };
+}
+
+let tulenVenue = 'both';
+function setTulenVenue(v,btn){document.querySelectorAll('#u-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');tulenVenue=v;renderTulen();}
+
+/* --- LEAD CONVERSION ------------------------------------------------ */
+let qVenue='both', qYear='2026';
+function setQVenue(v,btn){document.querySelectorAll('#q-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');qVenue=v;renderQuotes();}
+function setQYr(y,btn){document.querySelectorAll('#q-yr-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');qYear=y;renderQuotes();}
+
+function qData(){
+  const yr=qYear;
+  const pick=v=>(QUOTES[v]||{})[yr]||{leads:new Array(12).fill(0),props:new Array(12).fill(0),by_src:{}};
+  if(qVenue!=='both') return pick(qVenue);
+  const a=pick('astorian'), l=pick('lt');
+  const srcs={};
+  for(const s of ['google','meta','untagged','other']){
+    const x=(a.by_src||{})[s]||{leads:0,props:0}, y=(l.by_src||{})[s]||{leads:0,props:0};
+    srcs[s]={leads:x.leads+y.leads, props:x.props+y.props};
+  }
+  return {leads:a.leads.map((n,i)=>n+l.leads[i]),
+          props:a.props.map((n,i)=>n+l.props[i]), by_src:srcs};
+}
+
+function renderQuotes(){
+  const d=qData();
+  const dash='<span class="muted">\u2014</span>';
+  const tl=d.leads.reduce((a,b)=>a+b,0), tp=d.props.reduce((a,b)=>a+b,0);
+  const rate=(p,l)=>l>0?(p/l*100).toFixed(1)+'%':null;
+
+  // prior year, same venue selection, for the comparison card
+  const py=String(+qYear-1);
+  let prevRate=null;
+  if(QUOTES.astorian[py]){
+    const pk=v=>(QUOTES[v]||{})[py]||{leads:[],props:[]};
+    const pl=(qVenue==='both'?pk('astorian').leads.concat(pk('lt').leads):pk(qVenue).leads).reduce((a,b)=>a+b,0);
+    const pp=(qVenue==='both'?pk('astorian').props.concat(pk('lt').props):pk(qVenue).props).reduce((a,b)=>a+b,0);
+    prevRate=rate(pp,pl);
+  }
+  const best=d.leads.map((l,i)=>l>0?d.props[i]/l*100:-1);
+  const bi=best.indexOf(Math.max(...best));
+
+  document.getElementById('q-kpis').innerHTML=[
+    {label:'Leads in',      val:tl.toLocaleString(), sub:qYear+(qYear==='2026'?', year to date':'')},
+    {label:'Proposals out', val:tp.toLocaleString(), sub:'estimates sent'},
+    {label:'Quote rate',    val:rate(tp,tl)||'N/A',
+     sub:prevRate?(py+' was '+prevRate):'no prior year'},
+    {label:'Best month',    val:bi>=0&&best[bi]>=0?ML[bi]:'N/A',
+     sub:bi>=0&&best[bi]>=0?best[bi].toFixed(1)+'% quoted':''},
+  ].map(({label,val,sub})=>'<div class="kpi-card"><div class="kpi-label">'+label+
+    '</div><div class="kpi-value">'+val+'</div><div class="kpi-sub">'+sub+'</div></div>').join('');
+
+  document.getElementById('q-tbody').innerHTML=d.leads.map((l,i)=>{
+    const p=d.props[i], r=rate(p,l);
+    return '<tr class="dr"><td style="font-weight:500;">'+ML[i]+'</td>'+
+      '<td style="text-align:center;">'+(l||dash)+'</td>'+
+      '<td style="text-align:center;">'+(p||dash)+'</td>'+
+      '<td style="text-align:center;">'+(r||dash)+'</td></tr>';
+  }).join('')+'<tr class="tot"><td>Total</td>'+
+    '<td style="text-align:center;">'+tl.toLocaleString()+'</td>'+
+    '<td style="text-align:center;">'+tp.toLocaleString()+'</td>'+
+    '<td style="text-align:center;">'+(rate(tp,tl)||'\u2014')+'</td></tr>';
+
+  const LBL={google:'Tulen paid, Google',meta:'Tulen paid, Meta',
+             untagged:'Untagged (counted as paid)',other:'Organic and untracked'};
+  const rows=['google','meta','untagged','other'].map(s=>{
+    const a=(d.by_src||{})[s]||{leads:0,props:0};
+    if(!a.leads) return '';
+    return '<tr class="dr"><td style="font-weight:500;">'+LBL[s]+'</td>'+
+      '<td style="text-align:center;">'+a.leads.toLocaleString()+'</td>'+
+      '<td style="text-align:center;">'+a.props+'</td>'+
+      '<td style="text-align:center;">'+(rate(a.props,a.leads)||dash)+'</td></tr>';
+  }).join('');
+  const sl=Object.values(d.by_src||{}).reduce((a,b)=>a+b.leads,0);
+  const sp=Object.values(d.by_src||{}).reduce((a,b)=>a+b.props,0);
+  document.getElementById('q-src-tbody').innerHTML=rows+
+    '<tr class="tot"><td>Total</td><td style="text-align:center;">'+sl.toLocaleString()+
+    '</td><td style="text-align:center;">'+sp+'</td><td style="text-align:center;">'+
+    (rate(sp,sl)||'\u2014')+'</td></tr>';
+}
+
+function renderTulen() {
+  const d = tulenVenue==='both' ? mergeTulen() : TULEN[tulenVenue];
+  const t = d.summary, org = d.organic, unk = d.unknown, o = d.other;
+  const convRate  = t.total > 0 ? pct(t.closed+t.definite, t.total) : 0;
+  const otherConv = o.total > 0 ? pct(o.closed+o.definite, o.total) : 0;
+
+  document.getElementById('u-kpis').innerHTML = [
+    {label:'Tulen paid leads',      val:t.total.toLocaleString(),
+     sub:'Google Ads &amp; Meta Ads only'},
+    {label:'Organic, dual response', val:org.total.toLocaleString(),
+     sub:'Our website; both teams responded'},
+    {label:'Pre-tracking leads',    val:unk.total.toLocaleString(),
+     sub:'Before Campaign Medium was captured'},
+    {label:'Paid conversion rate',  val:convRate+'%',
+     sub:`vs ${otherConv}% all non-Tulen leads`},
+    {label:'Paid active in pipeline', val:t.prospect+t.tentative+t.definite,
+     sub:`${t.prospect} prospect · ${t.tentative} tent. · ${t.definite} def.`},
+  ].map(({label,val,sub})=>`<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-sub">${sub}</div></div>`).join('');
+
+  // Status breakdown — paid leads only
+  const statusDefs = [
+    {key:'no_status', label:'No status yet', barColor:'#D3D1C7'},
+    {key:'prospect',  label:'Prospect',      barColor:'#EF9F27'},
+    {key:'tentative', label:'Tentative',     barColor:'#AFA9EC'},
+    {key:'definite',  label:'Definite',      barColor:'#378ADD'},
+    {key:'closed',    label:'Closed',        barColor:'#1D9E75'},
+    {key:'lost',      label:'Lost',          barColor:'#888780'},
+  ];
+  const maxCount = Math.max(...statusDefs.map(s => t[s.key]||0), 1);
+  document.getElementById('u-status-cards').innerHTML = statusDefs.map(s => {
+    const count = t[s.key] || 0;
+    const pcnt  = t.total > 0 ? Math.round(count/t.total*100) : 0;
+    const barW  = Math.round(count/maxCount*100);
+    return `<div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:12px;color:#73726c;min-width:96px;">${s.label}</span>
+      <div style="flex:1;background:#f0efe9;border-radius:3px;height:8px;">
+        <div style="width:${barW}%;background:${s.barColor};height:8px;border-radius:3px;min-width:${count>0?'4px':'0'};"></div>
+      </div>
+      <span style="font-size:13px;font-weight:500;color:#1a1a18;min-width:28px;text-align:right;">${count}</span>
+      <span style="font-size:12px;color:#b4b2a9;min-width:34px;text-align:right;">${pcnt}%</span>
+    </div>`;
+  }).join('');
+
+  // Stacked monthly volume chart
+  const monthly = d.monthly;
+  const mLabels = monthly.map(m => { const [y,mo]=m.month.split('-'); return ML[parseInt(mo)-1]+' \u2019'+y.slice(2); });
+
+  if(charts.uTrend) charts.uTrend.destroy();
+  charts.uTrend = new Chart(document.getElementById('u-trend-chart'),{
+    type:'bar',
+    data:{labels:mLabels,datasets:[
+      {label:'Paid',         data:monthly.map(m=>m.paid),    backgroundColor:'#185FA5', borderRadius:3, barPercentage:0.7, stack:'s'},
+      {label:'Organic, dual response',data:monthly.map(m=>m.organic), backgroundColor:'#5FA8D3', borderRadius:3, barPercentage:0.7, stack:'s'},
+      {label:'Pre-tracking', data:monthly.map(m=>m.unknown), backgroundColor:'#C9C7BD', borderRadius:3, barPercentage:0.7, stack:'s'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:10,font:{size:11}}},
+               tooltip:{callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.raw}`}}},
+      scales:{
+        x:{stacked:true,grid:{display:false},ticks:{font:{size:11},maxRotation:0}},
+        y:{stacked:true,grid:{color:'rgba(0,0,0,0.06)'},ticks:{font:{size:11},stepSize:10},beginAtZero:true}
+      }
+    }
+  });
+
+  const m2 = '<span class="muted">—</span>';
+  let tPaid=0,tOrg=0,tUnk=0,tNoSt=0,tPros=0,tTent=0,tDef=0,tClos=0,tLost=0,tQrev=0;
+
+  document.getElementById('u-tbody').innerHTML = monthly.map(m => {
+    const [y,mo] = m.month.split('-');
+    const label = ML[parseInt(mo)-1] + ' ' + y;
+    tPaid+=m.paid; tOrg+=m.organic; tUnk+=m.unknown;
+    tNoSt+=m.paid_no_status; tPros+=m.paid_prospect; tTent+=m.paid_tentative;
+    tDef+=m.paid_definite; tClos+=m.paid_closed; tLost+=m.paid_lost; tQrev+=m.paid_rev;
+    return `<tr class="dr">
+      <td style="font-weight:500;">${label}</td>
+      <td style="text-align:center;font-weight:500;">${m.paid||m2}</td>
+      <td style="text-align:center;">${m.organic||m2}</td>
+      <td style="text-align:center;">${m.unknown||m2}</td>
+      <td style="text-align:center;">${m.paid_no_status||m2}</td>
+      <td style="text-align:center;">${m.paid_prospect||m2}</td>
+      <td style="text-align:center;">${m.paid_tentative||m2}</td>
+      <td style="text-align:center;">${m.paid_definite||m2}</td>
+      <td style="text-align:center;">${m.paid_closed||m2}</td>
+      <td style="text-align:center;">${m.paid_lost||m2}</td>
+      <td style="text-align:right;">${m.paid_rev>0?fmt(m.paid_rev):m2}</td>
+    </tr>`;
+  }).join('') + `<tr class="tot">
+    <td>Total</td>
+    <td style="text-align:center;">${tPaid}</td>
+    <td style="text-align:center;">${tOrg||'—'}</td>
+    <td style="text-align:center;">${tUnk||'—'}</td>
+    <td style="text-align:center;">${tNoSt||'—'}</td>
+    <td style="text-align:center;">${tPros||'—'}</td>
+    <td style="text-align:center;">${tTent||'—'}</td>
+    <td style="text-align:center;">${tDef||'—'}</td>
+    <td style="text-align:center;">${tClos||'—'}</td>
+    <td style="text-align:center;">${tLost||'—'}</td>
+    <td style="text-align:right;">${tQrev>0?fmt(tQrev):'—'}</td>
+  </tr>`;
+}
+
+/* ─── FORECAST DATA ─────────────────────────────────────────── */
+const TARGETS = {
+  astorian: [5,6,6,11,11,6,5,5,9,12,11,13],
+  lt:       [4,4,4,8,10,7,7,7,9,12,13,13]
+};
+
+// Real event counts from spreadsheet (Jan-Apr are past, May-Dec are currently on books)
+const ACTUAL_MONTHS_2026 = 11; // Jan-Oct actuals + November in progress
+const REAL_COUNTS = {
+  astorian: [4,5,6,10,8,3,1,0,0,6,6,5],
+  lt:       [3,4,4,5,7,5,2,3,5,5,5,5]
+};
+
+let fVenue = 'astorian';
+function setForecastVenue(v,btn){document.querySelectorAll('#f-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');fVenue=v;renderForecast();}
+
+// Rolling-avg exclusions for cancellation fees (not real event revenue, would skew per-event average)
+// Each entry: venue -> {year-month: {rev: amount, count: events_to_exclude}}
+// Revenue stays in SALES totals so confirmed revenue still shows it; only the avg calc skips it.
+const ROLLING_AVG_EXCLUSIONS = {
+  lt: { '2026-05': { rev: 15000, count: 1 } } // Jennifer Viana cancellation, retained $15k
+};
+
+function rollingAvgRev(venue, upToMonthIndex) {
+  // Rolling 12 months of ACTUAL closed+definite data ending at upToMonthIndex in 2026.
+  // Only uses real data — never forecasted future months.
+  // Uses the outer ACTUAL_MONTHS_2026 constant so the window auto-advances on each refresh.
+  const data2025 = SALES[venue]['2025'] || Array(12).fill(EMPTY_R);
+  const data2026 = SALES[venue]['2026'] || Array(12).fill(EMPTY_R);
+
+  // Cap at actual data only
+  const capIdx = Math.min(upToMonthIndex, ACTUAL_MONTHS_2026 - 1);
+
+  // Build window: pull from 2025 + actual 2026 months, then take last 12
+  const actual2026 = data2026.slice(0, ACTUAL_MONTHS_2026);
+  const allActual = [...data2025, ...actual2026];
+  const window = allActual.slice(-(12));
+
+  let totalRev = 0, totalEv = 0;
+  window.forEach(r => {
+    totalRev += (r.closed_rev||0) + (r.definite_rev||0);
+    totalEv  += (r.closed||0)    + (r.definite||0);
+  });
+
+  // Apply cancellation-fee exclusions if the window covers their month
+  // Window represents the last 12 months ending at min(upToMonthIndex, ACTUAL_MONTHS_2026-1) of 2026
+  const exclusions = ROLLING_AVG_EXCLUSIONS[venue] || {};
+  Object.entries(exclusions).forEach(([ym, adj]) => {
+    const [yr, mo] = ym.split('-').map(Number);
+    // Determine if this ym falls within the active window
+    // Window ends at 2026/(capIdx+1). Window starts 12 months before that.
+    const windowEndMonth = capIdx + 1; // 1-indexed month in 2026
+    // Convert ym to "months since Jan 2025"
+    const ymIdx = (yr - 2025) * 12 + (mo - 1);
+    const endIdx = (2026 - 2025) * 12 + capIdx; // 0-indexed
+    const startIdx = endIdx - 11;
+    if (ymIdx >= startIdx && ymIdx <= endIdx) {
+      totalRev -= adj.rev;
+      totalEv  -= adj.count;
+    }
+  });
+
+  return totalEv > 0 ? Math.round(totalRev / totalEv) : 0;
+}
+
+function renderForecast() {
+  const venue = fVenue;
+  const data2026 = SALES[venue]['2026'] || Array(12).fill(EMPTY_R);
+  const targets  = TARGETS[venue];
+
+  const avgRev    = rollingAvgRev(venue, 11);
+  const totalConf = data2026.reduce((s,r)=>s+r.closed_rev+r.definite_rev, 0);
+  const totalTent = data2026.reduce((s,r)=>s+Math.round(r.tentative_rev*TW), 0);
+  const totalPros = data2026.reduce((s,r)=>s+Math.round(r.prospect_rev*PW), 0);
+  const totalTarget = targets.reduce((s,v)=>s+v, 0);
+  const totalFcast  = targets.reduce((s,v)=>s+(v*avgRev), 0);
+
+  document.getElementById('f-kpis').innerHTML = [
+    {label:'Rolling avg. revenue/event', val:fmt(avgRev),    sub:'Trailing 12 months, closed + definite actual data only'},
+    {label:'2026 confirmed revenue',     val:fmt(totalConf), sub:'Closed + definite only'},
+    {label:'2026 tentative (×90%)',      val:fmt(totalTent), sub:'Likely to close'},
+    {label:'2026 prospect (×12.5%)',     val:fmt(totalPros), sub:'Early-stage pipeline'},
+    {label:'2026 forecast if on goal', val:fmt(totalFcast),sub:`Based on ${totalTarget} goal events × avg revenue`},
+  ].map(({label,val,sub})=>`<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${val}</div><div class="kpi-sub">${sub}</div></div>`).join('');
+
+  document.getElementById('f-thead').innerHTML = `
+    <tr>
+      <th rowspan="2" style="vertical-align:bottom;border-right:0.5px solid rgba(0,0,0,0.08);">Month</th>
+      <th colspan="3" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;font-weight:500;border-right:0.5px solid rgba(0,0,0,0.08);">Event count vs goal</th>
+      <th colspan="4" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;font-weight:500;border-right:0.5px solid rgba(0,0,0,0.08);">Event breakdown</th>
+      <th colspan="4" style="text-align:center;border-bottom:0.5px solid rgba(0,0,0,0.06);padding-bottom:3px;font-size:11px;font-weight:500;border-right:0.5px solid rgba(0,0,0,0.08);">Revenue</th>
+      <th rowspan="2" style="text-align:right;vertical-align:bottom;border-right:0.5px solid rgba(0,0,0,0.08);">Forecast rev.<br><span style="font-weight:400;color:#b4b2a9;font-size:10px;text-transform:none;letter-spacing:0;">goal × rolling avg.</span></th>
+      <th rowspan="2" style="text-align:right;vertical-align:bottom;">Monthly<br>shortfall</th>
+      <th rowspan="2" style="text-align:right;vertical-align:bottom;">Cumul.<br>shortfall</th>
+      <th rowspan="2" style="text-align:right;vertical-align:bottom;">Cumul. %<br>of goal</th>
+    </tr>
+    <tr>
+      <th style="text-align:center;">Goal</th>
+      <th style="text-align:center;">Triple<br>Seat</th>
+      <th style="text-align:center;border-right:0.5px solid rgba(0,0,0,0.08);">+/−</th>
+      <th style="text-align:center;padding-left:4px;padding-right:4px;"><span class="pill pc" style="font-size:11px;">Closed</span></th>
+      <th style="text-align:center;padding-left:4px;padding-right:4px;"><span class="pill pd" style="font-size:11px;">Definite</span></th>
+      <th style="text-align:center;padding-left:4px;padding-right:4px;"><span class="pill pt" style="font-size:11px;">Tent.</span></th>
+      <th style="text-align:center;border-right:0.5px solid rgba(0,0,0,0.08);padding-left:4px;padding-right:4px;"><span class="pill pp" style="font-size:11px;">Prospect</span></th>
+      <th style="text-align:right;">Confirmed</th>
+      <th style="text-align:right;">+Tent.<br>×90%</th>
+      <th style="text-align:right;">+Prospect<br>(12.5%)</th>
+      <th style="text-align:right;border-right:0.5px solid rgba(0,0,0,0.08);">Total<br>weighted</th>
+    </tr>`;
+
+  const m2 = '<span class="muted">—</span>';
+  let tCl=0,tDef=0,tTent=0,tPros=0,tConf=0,tTentRev=0,tProsRev=0,tTarget=0,tActual=0,tFcast=0;
+  let tActualMonths = 0;
+  let runningGap = 0;
+
+  document.getElementById('f-tbody').innerHTML = data2026.map((r,i) => {
+    const conf    = r.closed_rev + r.definite_rev;
+    const tentRev = Math.round(r.tentative_rev * TW);
+    const prosRev = Math.round(r.prospect_rev * PW);
+    const fcast   = targets[i] * avgRev;
+
+    const isActual = i < ACTUAL_MONTHS_2026;
+
+    // Triple Seat actual = closed + definite + tentative from events report
+    const tsCount   = r.closed + r.definite + r.tentative;
+    const tsHtml    = tsCount > 0
+      ? `<span title="Closed: ${r.closed} · Def: ${r.definite} · Tent: ${r.tentative}" style="cursor:default;">${tsCount}<span style="font-size:10px;color:#b4b2a9;margin-left:3px;">(${r.closed}+${r.definite}+${r.tentative})</span></span>`
+      : m2;
+
+    // Spreadsheet real count for comparison
+    const realCount = REAL_COUNTS[venue][i];
+    const realHtml  = (realCount !== null && realCount !== undefined)
+      ? `<span style="color:${tsCount===realCount?'#73726c':'#EF9F27'};font-size:12px;">${realCount}${tsCount!==realCount?'<span style="font-size:10px;margin-left:2px;">⚠</span>':''}</span>`
+      : m2;
+
+    // +/− compares Triple Seat to target
+    const variance = tsCount - targets[i];
+    const varHtml  = tsCount === 0 && !isActual ? m2
+      : variance > 0 ? `<span class="up">+${variance}</span>`
+      : variance < 0 ? `<span class="down">${variance}</span>`
+      : `<span class="flat">0</span>`;
+
+    const monthlyActual = conf + tentRev + prosRev;
+    const monthlyGap = monthlyActual - fcast;
+    const monthlyGapHtml = fcast === 0 && monthlyActual === 0 ? m2
+      : monthlyGap > 0 ? `<span class="up">+${fmt(Math.abs(monthlyGap))}</span>`
+      : monthlyGap < 0 ? `<span class="down">−${fmt(Math.abs(monthlyGap))}</span>`
+      : `<span class="flat">$0</span>`;
+
+    runningGap += monthlyActual - fcast;
+    const gapHtml = runningGap > 0
+      ? `<span class="up">+${fmt(Math.abs(runningGap))}</span>`
+      : runningGap < 0
+      ? `<span class="down">−${fmt(Math.abs(runningGap))}</span>`
+      : `<span class="flat">$0</span>`;
+
+    tCl+=r.closed; tDef+=r.definite; tTent+=r.tentative; tPros+=r.prospect;
+    tConf+=conf; tTentRev+=tentRev; tProsRev+=prosRev; tTarget+=targets[i];
+    tActual+=tsCount;
+    tFcast+=fcast;
+
+    // Cumulative % of goal = running actual / running forecast
+    const cumActual = tConf + tTentRev + tProsRev;
+    const cumFcast  = tFcast;
+
+    return `<tr class="dr">
+      <td style="font-weight:500;white-space:nowrap;">${ML[i]}${!isActual?'<span style="display:block;font-size:10px;color:#b4b2a9;font-weight:400;line-height:1;margin-top:2px;">fcst</span>':''}</td>
+      <td style="text-align:center;font-weight:500;">${targets[i]||m2}</td>
+      <td style="text-align:center;">${tsHtml}</td>
+      <td style="text-align:center;">${varHtml}</td>
+      <td style="text-align:center;padding-left:4px;padding-right:4px;">${r.closed||m2}</td>
+      <td style="text-align:center;padding-left:4px;padding-right:4px;">${r.definite||m2}</td>
+      <td style="text-align:center;padding-left:4px;padding-right:4px;">${r.tentative||m2}</td>
+      <td style="text-align:center;padding-left:4px;padding-right:4px;border-right:0.5px solid rgba(0,0,0,0.08);">${r.prospect||m2}</td>
+      <td style="text-align:right;">${conf>0?fmt(conf):m2}</td>
+      <td style="text-align:right;">${tentRev>0?fmt(tentRev):m2}</td>
+      <td style="text-align:right;">${prosRev>0?fmt(prosRev):m2}</td>
+      <td style="text-align:right;border-right:0.5px solid rgba(0,0,0,0.08);font-weight:500;">${monthlyActual>0?fmt(monthlyActual):m2}</td>
+      <td style="text-align:right;font-weight:500;">${fcast>0?fmt(fcast):m2}</td>
+      <td style="text-align:right;white-space:nowrap;">${monthlyGapHtml}</td>
+      <td style="text-align:right;white-space:nowrap;">${gapHtml}</td>
+      <td style="text-align:right;font-weight:500;">${cumFcast>0?(()=>{const p=Math.round(cumActual/cumFcast*100);return p>=100?`<span class="up">${p}%</span>`:p>=75?`<span style="color:#EF9F27;font-size:12px;font-weight:500;">${p}%</span>`:`<span class="down">${p}%</span>`;})():m2}</td>
+    </tr>`;
+  }).join('') + `<tr class="tot">
+    <td>Total</td>
+    <td style="text-align:center;font-weight:500;">${tTarget}</td>
+    <td style="text-align:center;">${tActual}<span style="font-size:10px;color:#b4b2a9;margin-left:3px;">(${tCl}+${tDef}+${tTent})</span></td>
+    <td style="text-align:center;">${(()=>{const v=tActual-tTarget;return v>0?`<span class="up">+${v}</span>`:v<0?`<span class="down">${v}</span>`:`<span class="flat">0</span>`;})()}</td>
+    <td style="text-align:center;padding-left:4px;padding-right:4px;">${tCl}</td>
+    <td style="text-align:center;padding-left:4px;padding-right:4px;">${tDef||'—'}</td>
+    <td style="text-align:center;padding-left:4px;padding-right:4px;">${tTent||'—'}</td>
+    <td style="text-align:center;padding-left:4px;padding-right:4px;border-right:0.5px solid rgba(0,0,0,0.08);">${tPros||'—'}</td>
+    <td style="text-align:right;">${fmt(tConf)}</td>
+    <td style="text-align:right;">${tTentRev>0?fmt(tTentRev):'—'}</td>
+    <td style="text-align:right;">${tProsRev>0?fmt(tProsRev):'—'}</td>
+    <td style="text-align:right;border-right:0.5px solid rgba(0,0,0,0.08);font-weight:500;">${fmt(tConf+tTentRev+tProsRev)}</td>
+    <td style="text-align:right;font-weight:500;">${fmt(tFcast)}</td>
+    <td style="text-align:right;white-space:nowrap;">${(()=>{const v=(tConf+tTentRev+tProsRev)-tFcast;return v>0?`<span class="up">+${fmt(Math.abs(v))}</span>`:v<0?`<span class="down">−${fmt(Math.abs(v))}</span>`:`<span class="flat">$0</span>`;})()}</td>
+    <td style="text-align:right;white-space:nowrap;">${runningGap>0?`<span class="up">+${fmt(Math.abs(runningGap))}</span>`:runningGap<0?`<span class="down">−${fmt(Math.abs(runningGap))}</span>`:`<span class="flat">$0</span>`}</td>
+    <td style="text-align:right;font-weight:500;">${tFcast>0?(()=>{const p=Math.round((tConf+tTentRev+tProsRev)/tFcast*100);return p>=100?`<span class="up">${p}%</span>`:p>=75?`<span style="color:#EF9F27;font-size:12px;font-weight:500;">${p}%</span>`:`<span class="down">${p}%</span>`;})():'—'}</td>
+  </tr>`;
+}
+
+/* ─── INIT ──────────────────────────────────────────────────── */
+
+/* ─── CATERING ──────────────────────────────────────────────── */
+let cVenue='astorian', cYear='2026';
+function setCatVenue(v,btn){
+  document.querySelectorAll('#c-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); cVenue=v; renderCatering();
+}
+function setCatYr(y,btn){
+  document.querySelectorAll('#c-yr-btns .yr-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); cYear=y; renderCatering();
+}
+function catRows(v,y){
+  const blank={closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,
+               tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0};
+  const src = v==='all' ? ['astorian','lt','aperitivo'] : [v];
+  return Array.from({length:12},(_,i)=>{
+    const o={...blank};
+    src.forEach(vv=>{
+      const r=((CATERING[vv]||{})[y]||[])[i];
+      if(r) Object.keys(blank).forEach(k=>o[k]+=(r[k]||0));
+    });
+    return o;
+  });
+}
+const catConf = r => r.closed_rev + r.definite_rev;
+const catTent = r => Math.round(r.tentative_rev*TW);
+const catPros = r => Math.round(r.prospect_rev*PW);
+const catTot  = r => catConf(r) + catTent(r) + catPros(r);
+function renderCatering(){
+  const rs = catRows(cVenue,cYear);
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const tConf=rs.reduce((s,r)=>s+catConf(r),0);
+  const tTot =rs.reduce((s,r)=>s+catTot(r),0);
+  const tEv  =rs.reduce((s,r)=>s+r.events,0);
+  const tWith=rs.reduce((s,r)=>s+r.with_cat,0);
+  document.getElementById('c-kpis').innerHTML=[
+    {label:'Catering revenue, weighted', cur:fmt(tTot),  sub:'confirmed + tentative &times;90% + prospect &times;12.5%'},
+    {label:'Confirmed catering',         cur:fmt(tConf), sub:'closed + definite, booked revenue'},
+    {label:'Events with catering',       cur:`${tWith} <span style="font-size:13px;color:#b4b2a9;">of ${tEv}</span>`,
+                                         sub:`${pct(tWith,tEv)}% attach rate`},
+    {label:'Average per catered event',  cur:tWith?fmt(tTot/tWith):'—', sub:'weighted catering &divide; events with catering'},
+  ].map(k=>`<div class="kpi-card"><div class="kpi-label">${k.label}</div><div class="kpi-value">${k.cur}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
+  const body=rs.map((r,i)=>`<tr class="dr">
+      <td style="font-weight:500;">${MN[i]}</td>
+      <td style="text-align:center;">${r.events||'—'}</td>
+      <td style="text-align:center;">${r.with_cat||'—'}</td>
+      <td style="text-align:center;">${r.events?pct(r.with_cat,r.events)+'%':'—'}</td>
+      <td style="text-align:right;">${catConf(r)?fmt(catConf(r)):'—'}</td>
+      <td style="text-align:right;">${catTent(r)?fmt(catTent(r)):'—'}</td>
+      <td style="text-align:right;">${catPros(r)?fmt(catPros(r)):'—'}</td>
+      <td style="text-align:right;">${catTot(r)?fmt(catTot(r)):'—'}</td>
+    </tr>`).join('');
+  const tr=rs.reduce((a,r)=>({events:a.events+r.events,with_cat:a.with_cat+r.with_cat,
+    c:a.c+catConf(r),t:a.t+catTent(r),p:a.p+catPros(r)}),{events:0,with_cat:0,c:0,t:0,p:0});
+  document.getElementById('c-tbody').innerHTML = body +
+    `<tr class="tot">
+      <td>Total</td>
+      <td style="text-align:center;">${tr.events}</td>
+      <td style="text-align:center;">${tr.with_cat}</td>
+      <td style="text-align:center;">${pct(tr.with_cat,tr.events)}%</td>
+      <td style="text-align:right;">${tr.c?fmt(tr.c):'—'}</td>
+      <td style="text-align:right;">${tr.t?fmt(tr.t):'—'}</td>
+      <td style="text-align:right;">${tr.p?fmt(tr.p):'—'}</td>
+      <td style="text-align:right;">${fmt(tr.c+tr.t+tr.p)}</td>
+    </tr>`;
+}
+
+
+/* ─── AV ──────────────────────────────────────────────── */
+let aVenue='astorian', aYear='2026';
+function setAvVenue(v,btn){
+  document.querySelectorAll('#a-venue-btns .venue-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); aVenue=v; renderAv();
+}
+function setAvYr(y,btn){
+  document.querySelectorAll('#a-yr-btns .yr-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); aYear=y; renderAv();
+}
+function avRows(v,y){
+  const blank={closed:0,closed_rev:0,definite:0,definite_rev:0,prospect:0,prospect_rev:0,
+               tentative:0,tentative_rev:0,lost:0,events:0,with_cat:0};
+  const src = v==='all' ? ['astorian','lt','aperitivo'] : [v];
+  return Array.from({length:12},(_,i)=>{
+    const o={...blank};
+    src.forEach(vv=>{
+      const r=((AVREV[vv]||{})[y]||[])[i];
+      if(r) Object.keys(blank).forEach(k=>o[k]+=(r[k]||0));
+    });
+    return o;
+  });
+}
+const avConf = r => r.closed_rev + r.definite_rev;
+const avTent = r => Math.round(r.tentative_rev*TW);
+const avPros = r => Math.round(r.prospect_rev*PW);
+const avTot  = r => avConf(r) + avTent(r) + avPros(r);
+function renderAv(){
+  const rs = avRows(aVenue,aYear);
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const tConf=rs.reduce((s,r)=>s+avConf(r),0);
+  const tTot =rs.reduce((s,r)=>s+avTot(r),0);
+  const tEv  =rs.reduce((s,r)=>s+r.events,0);
+  const tWith=rs.reduce((s,r)=>s+r.with_cat,0);
+  document.getElementById('a-kpis').innerHTML=[
+    {label:'AV revenue, weighted', cur:fmt(tTot),  sub:'confirmed + tentative &times;90% + prospect &times;12.5%'},
+    {label:'Confirmed AV',         cur:fmt(tConf), sub:'closed + definite, booked revenue'},
+    {label:'Events with AV',       cur:`${tWith} <span style="font-size:13px;color:#b4b2a9;">of ${tEv}</span>`,
+                                         sub:`${pct(tWith,tEv)}% attach rate`},
+    {label:'Average per AV event',  cur:tWith?fmt(tTot/tWith):'—', sub:'weighted AV &divide; events with AV'},
+  ].map(k=>`<div class="kpi-card"><div class="kpi-label">${k.label}</div><div class="kpi-value">${k.cur}</div><div class="kpi-sub">${k.sub}</div></div>`).join('');
+  const body=rs.map((r,i)=>`<tr class="dr">
+      <td style="font-weight:500;">${MN[i]}</td>
+      <td style="text-align:center;">${r.events||'—'}</td>
+      <td style="text-align:center;">${r.with_cat||'—'}</td>
+      <td style="text-align:center;">${r.events?pct(r.with_cat,r.events)+'%':'—'}</td>
+      <td style="text-align:right;">${avConf(r)?fmt(avConf(r)):'—'}</td>
+      <td style="text-align:right;">${avTent(r)?fmt(avTent(r)):'—'}</td>
+      <td style="text-align:right;">${avPros(r)?fmt(avPros(r)):'—'}</td>
+      <td style="text-align:right;">${avTot(r)?fmt(avTot(r)):'—'}</td>
+    </tr>`).join('');
+  const tr=rs.reduce((a,r)=>({events:a.events+r.events,with_cat:a.with_cat+r.with_cat,
+    c:a.c+avConf(r),t:a.t+avTent(r),p:a.p+avPros(r)}),{events:0,with_cat:0,c:0,t:0,p:0});
+  document.getElementById('a-tbody').innerHTML = body +
+    `<tr class="tot">
+      <td>Total</td>
+      <td style="text-align:center;">${tr.events}</td>
+      <td style="text-align:center;">${tr.with_cat}</td>
+      <td style="text-align:center;">${pct(tr.with_cat,tr.events)}%</td>
+      <td style="text-align:right;">${tr.c?fmt(tr.c):'—'}</td>
+      <td style="text-align:right;">${tr.t?fmt(tr.t):'—'}</td>
+      <td style="text-align:right;">${tr.p?fmt(tr.p):'—'}</td>
+      <td style="text-align:right;">${fmt(tr.c+tr.t+tr.p)}</td>
+    </tr>`;
+}
+
+renderSales();
+renderForecast();
+renderTeam();
+renderCatering();
+renderAv();
+renderQuotes();
+renderTulen();
+</script>
+</body>
+</html>
