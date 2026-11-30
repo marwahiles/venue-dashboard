@@ -12,6 +12,17 @@ Rules and definitions live in the claude.ai project instructions ("Astorian LT V
 - `data/snapshots/`: weekly snapshot JSON.
 - `build/`: scratch, not committed.
 
+## Getting the exports (Sunday)
+Triple Seat emails five scheduled reports to marwah@brandcreativesolutions.com every Sunday at 6am Central (delivery can lag an hour or more). Sender `reports@tripleseat.com`. Subjects:
+- `Astorian Events for Claude`, `LT Events for Claude`, `Astorian Leads for Claude`, `LT Leads for Claude`: this dashboard.
+- `Jackson Events for Claude`: not used here. It feeds the sales funnel and Jackson & Company dashboards. Download it anyway and keep it with the others.
+
+Each email holds a "Download report" link (`https://<account>.tripleseat.com/reports/download_report_export?token=...`; take it from the HTML body, the `clicktracking="off"` href, not the sendgrid redirect). **The link needs a logged-in Triple Seat session.** The cloud workspace cannot reach tripleseat.com at all, so download through the built-in browser on Marwah's Mac (signed in to Triple Seat; one login covers Astorian, Le Tesserae and Jackson):
+1. Open `https://<account>.tripleseat.com/reports` in the browser pane. If it lands on `/login`, stop and ask Marwah to sign in there (Cmd+Shift+B in the Claude desktop app shows the pane).
+2. In that page run: fetch(link) → blob → anchor with `download="<venue>_<type>_YYYY-MM-DD.csv"` → click. Check the response content-type is `text/csv`; HTML means the session has expired.
+3. The file lands in `~/Downloads`; move it into `~/Downloads/Triple Seat Reports/`, then stage it into this workspace and copy the four venue files to `data/incoming/`.
+4. Confirm by content (see project instructions) that all four venue/type combinations are present, and that the headers match last week's exports column for column.
+
 ## Weekly run
 1. Put this week's four exports in `data/incoming/`. They are identified by content, so filenames don't matter.
 2. Check `PENDING_EDITS` in `pipeline/common.py` against the new export. Delete any hold the CRM has caught up on, and move it to `HELD_LAST_WEEK` in `pipeline/prior_load.py` for this one run.
