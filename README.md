@@ -2,7 +2,7 @@
 
 The Astorian / Le Tesserae / Aperitivo executive sales dashboard, built from four Triple Seat exports.
 Netlify publishes `site/index.html` (see `netlify.toml`; nothing outside `site/` is served).
-Rules and definitions live in the claude.ai project instructions ("Astorian LT Venue Sales Dashboard"). This file is the runbook.
+Rules and definitions live in the claude.ai project instructions ("Astorian LT Venue Sales Dashboard"); a copy is in `docs/project_instructions.md` (the project version wins if they differ). This file is the runbook.
 
 ## Layout
 - `site/index.html`: the published dashboard.
