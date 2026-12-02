@@ -30,6 +30,7 @@ Each email holds a "Download report" link (`https://<account>.tripleseat.com/rep
 4. Analysis, run from `build/`: `pace.py`, `reconcile.py`, `facts.py`, `node ../pipeline/kpis.js ../data/baseline/published.html venue_executive_dashboard.html`. Every residual must be tied to a named record. Look for stacked proposals: total and F&B floor moving together.
 5. Write this week's narrative in `pipeline/mkdocs.js` (highlights only) and the email text. Run `avprep.py` + `mkav.js` if an AV event newly signed. Run `snapshot.py`.
 6. `finalcheck.py`, then send Marwah the email text and flags. **Publish only after she approves.**
+6b. **Tuan's catering list** (added Dec 2 2026): `python3 pipeline/tuan_list.py` (from `pipeline/`, same REFRESH_DATE) writes `tuan_email_<date>.txt`, line 1 is the subject. It lists signed (Definite/Closed) upcoming venue events with Jackson catering on the same contract (the dashboard's catering rule, holds applied), with what's new since last week's list. Show it to Marwah with the email text. **On her approval, send it from marwah@astorianevents.com** (the Astorian Gmail connector) to tuan@jacksonandcompany.com, cc hamza@jacksonandcompany.com and sebastien@jacksonandcompany.com. Never send without her approval that week. Run it before `publish.sh`, because "new" compares against `data/baseline/`.
 7. `pipeline/publish.sh`, then reset `HELD_LAST_WEEK` to `[]`, commit and push. The push republishes Netlify.
 
 ## On the 1st of each month
