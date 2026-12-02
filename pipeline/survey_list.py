@@ -17,6 +17,7 @@ import config
 from common import load_all, pdate, read, TEST_WORDS
 
 SENT = os.path.join(config.ROOT, 'data', 'survey_sent.csv')
+EXCLUDE = os.path.join(config.ROOT, 'data', 'survey_exclude.csv')  # planners and other partners: personal follow-up, never surveyed
 LIVE = ('PROSPECT', 'TENTATIVE', 'DEFINITE', 'CLOSED')
 VENUE = {'astorian': 'The Astorian', 'lt': 'Le Tesserae'}
 em = lambda s: (s or '').strip().lower()
@@ -55,12 +56,14 @@ def build(jpath=None):
             cand.append(dict(first=d['Contact First Name'], last=d['Contact Last Name'], email=d['Contact Email'].strip(),
                              venue='Jackson & Company', event=d['Name'], date=d['Date'], lost=L,
                              reason=d['Lost Reason'].strip(), owner=d['Owner']))
+    excl = {em(r['Email']) for r in csv.DictReader(open(EXCLUDE))} if os.path.exists(EXCLUDE) else set()
     chose_us = {em(c['email']) for c in cand if c['reason'].startswith(('Booking LT', 'Booking AST'))}
     out, skipped = {}, {}
     for c in sorted(cand, key=lambda c: c['lost']):
         e = em(c['email'])
         why = ('no email' if not e else
                'test record' if any(w in c['event'].upper() for w in TEST_WORDS) else
+               'planner or partner (personal follow-up)' if e in excl else
                'chose our other venue' if e in chose_us else
                'live or booked record' if e in active else
                'already surveyed' if e in sent else
