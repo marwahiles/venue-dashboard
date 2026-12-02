@@ -55,12 +55,13 @@ def build(jpath=None):
             cand.append(dict(first=d['Contact First Name'], last=d['Contact Last Name'], email=d['Contact Email'].strip(),
                              venue='Jackson & Company', event=d['Name'], date=d['Date'], lost=L,
                              reason=d['Lost Reason'].strip(), owner=d['Owner']))
+    chose_us = {em(c['email']) for c in cand if c['reason'].startswith(('Booking LT', 'Booking AST'))}
     out, skipped = {}, {}
     for c in sorted(cand, key=lambda c: c['lost']):
         e = em(c['email'])
         why = ('no email' if not e else
                'test record' if any(w in c['event'].upper() for w in TEST_WORDS) else
-               'chose our other venue' if c['reason'].startswith(('Booking LT', 'Booking AST')) else
+               'chose our other venue' if e in chose_us else
                'live or booked record' if e in active else
                'already surveyed' if e in sent else
                'duplicate email' if e in out else None)
