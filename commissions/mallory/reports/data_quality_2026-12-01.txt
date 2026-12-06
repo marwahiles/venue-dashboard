@@ -1,0 +1,22 @@
+Mallory McNeill tracker, snapshot 2026-12-01, exports /home/claude/exports/2026-12-01
+files: {'astorian': 'astorian_events.csv', 'jackson': 'jackson_events.csv', 'lt': 'lt_events.csv'}
+rows in page: 171  removed: {'lost': 245, 'cancelled': 4, 'zero': 213, 'early': 166}
+Jackson grand-total identity failures on her rows: 0
+closed events with no deposit recorded: 3 (not a blocker, shared rule 4)
+holds applied to her rows: none
+team threshold progress written to page (percent): {'2027': {'q': 0.0, 'p': 40.3}, '2028': {'q': 0.0, 'p': 2.5}}
+
+Data quality:
+  - Cancelled but still TENTATIVE: CANCELLED - Jennifer and Alec Wedding C&R (2026-05-16), grand total $18,796.53. Dropped; mark it Lost in Triple Seat.
+  - Cancelled but still TENTATIVE: CANCELLING Nathan and Delaina Wedding C&R (2027-02-06), grand total $28,909.25. Dropped; mark it Lost in Triple Seat.
+  - Cancelled but still TENTATIVE: CANCELLING Nicole and Alec Wedding C&R (2027-03-06), grand total $22,823.43. Dropped; mark it Lost in Triple Seat.
+  - Zero-value CLOSED record kept in the book at $0: Rentals for Galentines @ LT/Aperitivo (2026-02-15).
+  - Zero-value CLOSED record kept in the book at $0: Cakes x Jackson Demo Day (2026-03-06).
+  - Credit balance of $272.79: Amy Wolf Wedding Reception (2026-03-28).
+  - Zero-value CLOSED record kept in the book at $0: Rebecca's Baby Shower (2026-05-06).
+  - Credit balance of $610.53: Alaina and Damien Wedding C&R (2026-05-24).
+  - Past-dated and paid in full but still DEFINITE: Shayan and Devon Wedding C&R (2026-11-28). Close it out in Triple Seat.
+  - Credit balance of $513.10: Shayan and Devon Wedding C&R (2026-11-28).
+  - Zero-value PROSPECT record kept in the book at $0: New Hope Housing Gala (2027-11-04).
+  - Jackson grand-total "Other" column holds $30.00 on Victoria Nguyen Wedding Tasting (11/21/26 AST) (2026-04-16), CLOSED. RULES.md expects it empty; not deducted, so qualified revenue may be overstated by up to that amount.
+  - Jackson grand-total "Other" column holds $2,518.40 on Samuel and Caitlin Wedding C&R (2026-09-26), CLOSED. RULES.md expects it empty; not deducted, so qualified revenue may be overstated by up to that amount.

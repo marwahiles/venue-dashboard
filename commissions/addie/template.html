@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Addie Ford &middot; Commission Tracker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+.page { max-width: 1140px; margin: 0 auto; padding: 1.5rem; }
+
+header { margin-bottom: 1.5rem; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+header h1 { font-size: 21px; font-weight: 500; color: #1a1a18; }
+header p  { font-size: 12px; color: #73726c; margin-top: 3px; }
+
+.nav-row { display: flex; gap: 6px; margin-top: 1rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); padding-bottom: 0; flex-wrap: wrap; }
+.nav-btn { padding: 8px 20px; font-size: 13px; border: none; background: transparent; color: #73726c; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: all 0.15s; }
+.nav-btn.active { color: #1a1a18; border-bottom-color: #1a1a18; font-weight: 500; }
+.nav-btn:hover:not(.active) { color: #1a1a18; }
+
+.section { display: none; padding-top: 1.25rem; }
+.section.active { display: block; }
+
+.top-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn-group-label { font-size: 11px; color: #b4b2a9; text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+
+.venue-btn, .yr-btn {
+  padding: 6px 16px; font-size: 13px; border-radius: 8px;
+  border: 0.5px solid #bbb; background: #fff; color: #73726c;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.venue-btn.active { background: #dbeafe; color: #1e40af; border-color: transparent; font-weight: 500; }
+.yr-btn.active    { background: #f0efe9; color: #1a1a18; border-color: #888; font-weight: 500; }
+button:hover:not(.active) { background: #f0efe9; }
+
+.note-bar { background: #edecea; border-radius: 8px; padding: 9px 14px; margin-bottom: 1.25rem; font-size: 12px; color: #73726c; line-height: 1.6; }
+.note-bar strong { color: #1a1a18; font-weight: 500; }
+.note-bar.warn { background: #fef3c7; color: #78350f; }
+.note-bar.warn strong { color: #78350f; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-card { background: #edecea; border-radius: 8px; padding: 1rem; }
+.kpi-label { font-size: 12px; color: #73726c; margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: #1a1a18; line-height: 1.2; }
+.kpi-sub   { font-size: 12px; color: #b4b2a9; margin-top: 3px; line-height: 1.45; }
+
+.card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.card-pad { padding: 14px 16px; }
+.two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+.card-sm { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #73726c; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.ldash { width: 14px; height: 0; border-top: 2px dashed #1a1a18; display: inline-block; flex-shrink: 0; }
+.lmark { width: 2px; height: 12px; background: #1a1a18; display: inline-block; flex-shrink: 0; }
+.lline { width: 14px; height: 0; border-top: 2px solid #1a1a18; display: inline-block; flex-shrink: 0; }
+.chart-h { position: relative; width: 100%; height: 250px; }
+.chart-sm { position: relative; width: 100%; height: 195px; }
+
+.stage-lbl { font-size:11px;font-weight:500;color:#73726c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px; }
+
+/* quota rail */
+.rail-wrap { margin-bottom: 4px; }
+.rail { position: relative; height: 26px; background: #edecea; border-radius: 6px; display: flex; overflow: hidden; }
+.rail-seg { height: 100%; transition: width .5s cubic-bezier(.22,1,.36,1); }
+.rail-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1a1a18; }
+.rail-scale { display: flex; justify-content: space-between; font-size: 11px; color: #b4b2a9; margin-top: 6px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 500; color: #73726c; text-align: left; padding: 8px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.1); white-space: nowrap; }
+td { font-size: 13px; color: #1a1a18; padding: 9px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.dr:hover td { background: #f5f4f0; }
+tr.tot td { font-weight: 500; background: #f5f4f0; border-top: 0.5px solid rgba(0,0,0,0.12); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 11.5px; color: #b4b2a9; display: block; margin-top: 2px; line-height: 1.35; }
+
+.pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 1px; white-space: nowrap; }
+.pc { background:#dcfce7;color:#14532d; } .pd { background:#dbeafe;color:#1e3a5f; }
+.pp { background:#fef3c7;color:#78350f; } .pl { background:#f0efe9;color:#444441; }
+
+.up   { color:#0f6e56;font-size:12px;font-weight:500; }
+.down { color:#73726c;font-size:12px; }
+.muted { color:#b4b2a9; }
+
+footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Addie Ford</h1>
+      <p>Commission tracker &middot; The Astorian, Le Tesserae &amp; Aperitivo &middot; Tripleseat snapshot /*SNAPLABEL*/ &middot; <span id="hdr-terms">2026 plan terms</span></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn active" onclick="setSection('rep',this)">Commission</button>
+    <button class="nav-btn" onclick="setSection('company',this)">Company revenue</button>
+    <button class="nav-btn" onclick="setSection('events',this)">Events</button>
+  </div>
+</header>
+
+<!-- ===================== COMMISSION ===================== -->
+<div id="sec-rep" class="section active">
+  <div class="top-controls">
+    <div class="btn-group" id="r-yr-btns"></div>
+  </div>
+
+  <div class="note-bar">
+    <strong>Qualified revenue:</strong> the event grand total, less sales tax, less the credit card fee, less any event planner fee, less 5.36% of beverage for the mixed beverage tax. This is the method used to calculate the payout. Discounts are already reflected in the grand total and are not deducted again. Staffing, third party rentals and consulting packages are part of the event package and stay in. For 2026 and 2027 the salespeople are credited for venue-only events and for venue plus catering events alike, so catering stays in as well. Planner fees are not in the export and are not deducted, so the figures run slightly high.<br>
+    <strong>Attribution:</strong> events are Addie's where she is the booking owner in Tripleseat, whether the booking is venue only or venue plus catering. There is no documented rule for splitting Le Tesserae and Aperitivo events between the two venue salespeople, so this is an assumption.<br>
+    <strong>Status:</strong>
+    &nbsp;<span class="pill pc">Qualified</span> Closed in Tripleseat, paid in full, event executed (paid in full covers the deposit condition) &middot;
+    <span class="pill pd">Contracted</span> Definite or Closed (contract and deposit together), not yet run or collected &middot;
+    <span class="pill pp">Tentative</span> contract out for signature. Only qualified revenue pays commission.<br>
+    <strong>Cancellations and corrections:</strong> a cancelled event that is Closed or Definite counts at the amount the client forfeited, with no deductions. A cancelled event still Tentative is left out until it is marked Lost. Where Tripleseat holds extra proposals on a signed event, the event counts at the signed contract, the same correction the leadership dashboards use.<br>
+    <strong>Projection:</strong> &nbsp;an estimate. Qualified and contracted count at 100%, tentative at 90%.
+  </div>
+
+  <div class="kpi-grid" id="r-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Progress to the $2,000,000 quota</div>
+      <div class="rail-wrap">
+        <div class="rail" id="r-rail"></div>
+        <div class="rail-scale"><span>$0</span><span>$1.0M</span><span>$2.0M quota</span></div>
+      </div>
+      <div class="legend" style="margin-top:12px;margin-bottom:0;">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lmark"></span>Today</span>
+      </div>
+      <p class="sub" id="r-liq" style="margin-top:11px;"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Revenue by event month</div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lline"></span>Cumulative qualified (right axis)</span>
+        <span><span class="ldash" style="border-top-color:#185FA5;"></span>Cumulative projected (right axis)</span>
+        <span><span class="ldot" style="background:#D3D1C7;"></span>Even pace to quota (right axis)</span>
+      </div>
+      <div class="chart-h"><canvas id="r-chart"></canvas></div>
+    </div>
+    <div class="table-scroll">
+      <table id="r-month-table"></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl" id="r-cat-lbl"></div>
+      <div class="kpi-grid" id="r-cat-kpis" style="margin-bottom:0;grid-template-columns:repeat(3,1fr);"></div>
+      <p class="sub" id="r-cat-note" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card-sm">
+      <div class="stage-lbl">Earnings ledger</div>
+      <table id="r-ledger"></table>
+      <p class="sub" id="r-payout" style="margin-top:12px;"></p>
+    </div>
+    <div class="card-sm">
+      <div class="stage-lbl">Revenue by venue</div>
+      <div class="chart-sm"><canvas id="r-venue-chart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPANY ===================== -->
+<div id="sec-company" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="c-yr-btns"></div>
+  </div>
+
+  <div class="note-bar">
+    <strong>Team commission:</strong>
+    &nbsp;<span id="c-team-note"></span><br>
+    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.
+  </div>
+
+  <div class="kpi-grid" id="c-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl" id="c-rail-lbl"></div>
+      <div class="rail-wrap">
+        <div class="rail" id="c-rail"></div>
+        <div class="rail-scale" id="c-rail-scale"></div>
+      </div>
+      <div class="legend" style="margin-top:12px;margin-bottom:0;">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Projected at year end (contracted, tentative at 90%)</span>
+      </div>
+      <p class="sub" id="c-liq" style="margin-top:11px;"></p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== EVENTS ===================== -->
+<div id="sec-events" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="e-yr-btns"></div>
+  </div>
+  <div class="top-controls">
+    <div class="btn-group" id="e-venue-btns"></div>
+    <div class="btn-group" id="e-status-btns"></div>
+  </div>
+
+  <div class="note-bar warn" id="e-dq" style="display:none;"></div>
+  <div class="card">
+    <div class="table-scroll"><table id="e-table"></table></div>
+  </div>
+</div>
+
+<footer>
+  Built from the Tripleseat exports dated /*SNAPLABEL*/. Terms per the 2026 compensation letter of June 26, 2026 (with the liquor tax ruling of August 2026) and the 2027 compensation letter of October 30, 2026. 2028 is shown on 2027 terms until a 2028 letter exists. Planner fees are not in the export, so figures run slightly high where one applies.<br>
+  Working estimates from event records, not a statement of amounts owed. Final commission is determined by the Company after events are closed out and reconciled.
+</footer>
+
+</div>
+
+<script>
+const OWNERS=["Addie Ford"];
+const REPS=["Addie Ford"];
+const VENUES=["The Astorian", "Le Tesserae", "Aperitivo"];
+const EV=/*EV*/[];
+/* Company progress to the team threshold, in percent of the threshold, and the team commission (shared rule 1:
+   no company dollar totals in the page). Computed by build.py from every booker's events. */
+const CO=/*CO*/{};
+const DQ=/*DQ*/[];
+
+
+/* ─── plan terms ────────────────────────────────────────────── */
+const QUOTA = 2000000, RATE = 0.02;
+const TEAM_RATE = 0.005, NEW_CLIENT_RATE = 0.02;
+/* Plan terms by year. 2026 per the June 26, 2026 letter; 2027 per the
+   October 30, 2026 letter. 2028 falls back to 2027 terms until a letter exists. */
+const PLAN = {
+  2026: { co: 6500000,  gate: false, label: '2026 plan terms',
+          payout: 'Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment.',
+          teamNote: '0.5% on qualified company revenue above $6,500,000, paid to each rep even if they miss their personal quota.' },
+  2027: { co: 10500000, gate: true, label: '2027 plan terms',
+          payout: 'Paid twice a year: the last payday of July 2027 for revenue above quota that has qualified by June 30 (nothing in July if quota is not yet met), and the last payday of January 2028 for the rest. Only to employees still active on the payout date. Cancelled, refunded or discounted events may be recovered from a later payment.',
+          teamNote: '0.5% on qualified company revenue above $10,500,000, and only if the rep has also met their own $2,000,000 quota. Company revenue now includes Jackson &amp; Company venue catering, which is not in these exports, so the company figures here run low.' },
+  2028: { co: 10500000, gate: true, label: '2027 plan terms assumed (no 2028 letter yet)',
+          payout: 'No 2028 letter yet. Shown on 2027 terms: paid twice a year, only to employees still active on the payout date.',
+          teamNote: '0.5% on qualified company revenue above $10,500,000, only if the rep has met their own quota. 2027 terms assumed until a 2028 letter exists.' }
+};
+const plan = y => PLAN[y] || PLAN[2027];
+const YEARS = [{label:'2026',v:2026},{label:'2027',v:2027},{label:'2028',v:2028}];
+const W_TENT = 0.90;   // tentative events weighted at 90%, matching the executive dashboard
+
+/* Liquor tax. Confirmed by S.L. August 2026: 80% of the beverage column is
+   treated as liquor and carries the 6.7% Texas mixed beverage gross receipts
+   tax. The company pays that tax, so it is removed from the beverage column
+   before qualified revenue is calculated. Net effect: 5.36% of beverage. */
+const LIQUOR_SHARE = 0.80;
+const LIQUOR_TAX   = 0.067;
+const BEV_TAX      = LIQUOR_SHARE * LIQUOR_TAX;   // 0.0536
+const SNAPSHOT = new Date('/*SNAPISO*/T00:00:00');
+const ML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* Qualified revenue, matching the payout method: grand total, less sales tax,
+   less the credit card fee, less 5.36% of beverage. Discounts are already in
+   the grand total. Planner fees are not in the export and are not deducted.
+   Row layout: [id, name, contact, ownerIdx, venueIdx, date, grandTotal,
+   salesTax, cardFee, beverage, discounts, statusFlags, source, note, catering] */
+const CATERING_FROM = '2026-09-01';   // venue plus catering packages began showing up in September 2026
+
+const REP_IDX = 0;   // this build shows Addie Ford only
+let rRep = REP_IDX, rYr = 2026, cYr = 2026;
+let eWho = REP_IDX, eYr = 2026, eVenue = 'all', eStatus = 'all';
+let charts = {};
+
+/* ─── helpers ───────────────────────────────────────────────── */
+const fmt  = v => '$' + Math.round(v).toLocaleString();
+const fmtK = v => v >= 1000000 ? '$' + parseFloat((v/1000000).toFixed(2)) + 'M'
+               : v >= 1000 ? '$' + Math.round(v/1000) + 'K' : '$' + Math.round(v);
+
+function liqTax(e) { return e[9] * BEV_TAX; }   // e[9] is the beverage column
+function bev(e)    { return e[9]; }
+
+function rv(e) {
+  return Math.max(0, e[6] - e[7] - e[8] - liqTax(e));
+}
+function st(e) {                      // 2 qualified, 1 contracted, 0 tentative
+  const f = e[11];
+  if ((f & 15) === 15) return 2;
+  if ((f & 3) === 3)   return 1;
+  return 0;
+}
+function blockers(e) {
+  const f = e[11], o = [];
+  if (!(f & 1)) o.push('contract unsigned');
+    if (!(f & 4)) o.push('not yet executed');
+  else if (!(f & 8)) o.push('balance outstanding or not closed out');
+  return o;
+}
+const yrOf   = e => +e[5].slice(0,4);
+const monOf  = e => +e[5].slice(5,7) - 1;
+const sum    = (a, f) => a.reduce((t,x) => t + f(x), 0);
+
+function pick(year, ownerIdx) {
+  return EV.filter(e => yrOf(e) === year && (ownerIdx === undefined || e[3] === ownerIdx));
+}
+function split(list) {
+  const b = [0,0,0];
+  list.forEach(e => { b[st(e)] += rv(e); });
+  return { tentative:b[0], contracted:b[1], qualified:b[2] };
+}
+function project(sp) {                       // qualified + contracted at 100%, tentative at 90%
+  return sp.qualified + sp.contracted + sp.tentative * W_TENT;
+}
+function commOn(v) { return Math.max(0, v - QUOTA) * RATE; }
+
+function yearFrac(year) {
+  if (year < SNAPSHOT.getFullYear()) return 1;
+  if (year > SNAPSHOT.getFullYear()) return 0;
+  const s = new Date(year,0,1), t = new Date(year+1,0,1);
+  return (SNAPSHOT - s) / (t - s);
+}
+const CO0 = { qPct:0, pPct:0, teamQ:0, teamP:0 };
+const coOf = y => CO[y] || CO0;
+const pct  = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
+
+/* ─── nav & controls ────────────────────────────────────────── */
+function setSection(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  ({ rep:renderRep, company:renderCompany, events:renderEvents }[id] || (()=>{}))();
+}
+
+function buildBtns(hostId, items, isOn, onPick, cls, label) {
+  const host = document.getElementById(hostId);
+  host.innerHTML = (label ? '<span class="btn-group-label">' + label + '</span>' : '') +
+    items.map((it,i) =>
+      '<button class="' + cls + (isOn(it,i) ? ' active' : '') + '" data-i="' + i + '">' + it.label + '</button>'
+    ).join('');
+  host.querySelectorAll('button').forEach(b => {
+    b.onclick = () => { onPick(items[+b.dataset.i], +b.dataset.i); renderAll(); };
+  });
+}
+
+/* ─── commission tab ────────────────────────────────────────── */
+function renderRep() {
+  buildBtns('r-yr-btns', YEARS, it => it.v === rYr, it => rYr = it.v, 'yr-btn');
+
+  const list = pick(rYr, rRep);
+  const s = split(list);
+  const over = Math.max(0, s.qualified - QUOTA);
+  const weighted = project(s);                       // qualified + contracted + tentative x90%
+  const projComm  = commOn(weighted);
+  const frac = yearFrac(rYr);
+  const pace = QUOTA * frac;
+  const delta = s.qualified - pace;
+
+  const bonusEvents = [];   // no origination data yet
+  const bonus = 0;
+  const P = plan(rYr);
+  document.getElementById('hdr-terms').textContent = P.label;
+  document.getElementById('r-payout').innerHTML = P.payout;
+  const C = coOf(rYr);
+  const teamOK = !P.gate || s.qualified >= QUOTA;
+  const team = teamOK ? C.teamQ : 0;
+  const earned = over * RATE + bonus + team;
+
+  document.getElementById('r-kpis').innerHTML = [
+    { l:'Qualified revenue', v:fmt(s.qualified),
+      s: frac > 0 && frac < 1
+        ? (delta >= 0 ? '<span class="up">' + fmt(delta) + ' ahead of</span>' : '<span class="down">' + fmt(-delta) + ' under</span>') + ' an even pace for the date'
+        : (rYr > 2026 ? 'Nothing qualifies until events run' : 'Year complete') },
+    { l: s.qualified > QUOTA ? 'Above quota' : 'Gap to quota',
+      v: fmt(s.qualified > QUOTA ? over : QUOTA - s.qualified),
+      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Nothing pays on the individual track until this reaches zero' },
+    { l:'Contracted, not qualified', v:fmt(s.contracted),
+      s:'Signed and deposited. Counts once the event runs and the client pays in full' },
+    { l:'Projected commission', v:fmt(projComm + team),
+      s: fmt(earned) + ' earned so far &middot; projection assumes contracted collects in full and tentative converts at 90%' }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+
+  const pQ = Math.min(100, s.qualified / QUOTA * 100);
+  const pC = Math.min(100 - pQ, s.contracted / QUOTA * 100);
+  const pT = Math.min(100 - pQ - pC, s.tentative / QUOTA * 100);
+  document.getElementById('r-rail').innerHTML =
+    '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
+    '<div class="rail-seg" style="width:' + pC + '%;background:#378ADD;"></div>' +
+    '<div class="rail-seg" style="width:' + pT + '%;background:#EF9F27;"></div>' +
+    (frac > 0 && frac < 1 ? '<div class="rail-mark" style="left:' + (frac*100) + '%;"></div>' : '');
+
+  const bevAll = sum(list, e => bev(e));
+  const liqAll = sum(list, e => liqTax(e));
+  const bevQ   = sum(list.filter(e => st(e) === 2), e => bev(e));
+  const liqQ   = sum(list.filter(e => st(e) === 2), e => liqTax(e));
+  document.getElementById('r-liq').innerHTML =
+    'Liquor tax removed from qualified revenue: <strong style="color:#1a1a18;font-weight:500;">' + fmt(liqQ) +
+    '</strong> on ' + fmt(bevQ) + ' of beverage. Across everything on your books this year: ' +
+    fmt(liqAll) + ' on ' + fmt(bevAll) + '.';
+
+  // monthly buckets
+  const mQ = Array(12).fill(0), mC = Array(12).fill(0), mT = Array(12).fill(0), mN = Array(12).fill(0);
+  list.forEach(e => {
+    const m = monOf(e), v = rv(e), s2 = st(e);
+    if (s2 === 2) mQ[m] += v; else if (s2 === 1) mC[m] += v; else mT[m] += v;
+    mN[m]++;
+  });
+  let run = 0; const cum = mQ.map(v => run += v);
+  let runP = 0; const cumP = ML.map((_,i) => runP += mQ[i] + mC[i] + mT[i] * W_TENT);
+  const paceLine = ML.map((_,i) => QUOTA * (i+1) / 12);
+
+  if (charts.r) charts.r.destroy();
+  charts.r = new Chart(document.getElementById('r-chart'), {
+    data: { labels: ML, datasets: [
+      { type:'bar', label:'Qualified',  data:mQ.map(Math.round), backgroundColor:'#185FA5', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Contracted', data:mC.map(Math.round), backgroundColor:'#378ADD', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Tentative',  data:mT.map(Math.round), backgroundColor:'#EF9F27', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'line', label:'Cumulative qualified', data:cum.map(Math.round), yAxisID:'y1', borderColor:'#1a1a18', borderWidth:2, pointRadius:0, tension:.2, order:1 },
+      { type:'line', label:'Cumulative projected', data:cumP.map(Math.round), yAxisID:'y1', borderColor:'#185FA5', borderDash:[5,4], borderWidth:2, pointRadius:0, tension:.2, order:1 },
+      { type:'line', label:'Even pace to quota', data:paceLine.map(Math.round), yAxisID:'y1', borderColor:'#D3D1C7', borderWidth:1.8, pointRadius:0, order:2 }
+    ]},
+    options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c => ' ' + c.dataset.label + ': ' + fmtK(c.raw)}} },
+      scales:{
+        x:{ stacked:true, grid:{display:false}, ticks:{font:{size:11},autoSkip:false,maxRotation:0} },
+        y:{ stacked:true, grid:{color:'rgba(0,0,0,0.06)'}, ticks:{font:{size:11},callback:v=>fmtK(v)} },
+        y1:{ position:'right', grid:{display:false}, min:0,
+             max:Math.max(QUOTA, Math.ceil(Math.max(run, runP)/500000)*500000),
+             ticks:{font:{size:11},callback:v=>fmtK(v)} }
+      } }
+  });
+
+  document.getElementById('r-month-table').innerHTML =
+    '<thead><tr><th>Month</th><th class="num">Events</th><th class="num">Qualified</th>' +
+    '<th class="num">Contracted</th><th class="num">Tentative</th>' +
+    '<th class="num">Cumulative qualified</th>' +
+    '<th class="num">Cumulative projected<span class="sub" style="font-weight:400;">incl. definites, tentative &times;90%</span></th></tr></thead><tbody>' +
+    ML.map((m,i) => {
+      const crossed = cumP[i] >= QUOTA && (i === 0 || cumP[i-1] < QUOTA);
+      return '<tr class="dr"><td>' + m + '</td><td class="num">' + (mN[i] || '<span class="muted">0</span>') +
+      '</td><td class="num">' + (mQ[i] ? fmt(mQ[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + (mC[i] ? fmt(mC[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + (mT[i] ? fmt(mT[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + fmt(cum[i]) +
+      '</td><td class="num"' + (cumP[i] >= QUOTA ? ' style="color:#0f6e56;font-weight:500;"' : '') + '>' + fmt(cumP[i]) +
+      (crossed ? '<span class="sub" style="color:#0f6e56;">clears quota here</span>' : '') + '</td></tr>';
+    }).join('') +
+    '<tr class="tot"><td>Total</td><td class="num">' + list.length + '</td><td class="num">' + fmt(s.qualified) +
+    '</td><td class="num">' + fmt(s.contracted) + '</td><td class="num">' + fmt(s.tentative) +
+    '</td><td class="num">' + fmt(s.qualified) + '</td><td class="num">' + fmt(weighted) + '</td></tr></tbody>';
+
+  const teamProjOK = !P.gate || weighted >= QUOTA;
+  const teamProj = teamProjOK ? C.teamP : 0;
+  const coK = fmtK(P.co);
+  const money = (v, big) => '<td class="num" style="font-size:' + (big ? '17px;' : '15px;') +
+    (v > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(v) + '</td>';
+
+  document.getElementById('r-ledger').innerHTML =
+    '<thead><tr><th></th><th class="num">Earned to date</th><th class="num">Projected at year end</th></tr></thead><tbody>' + [
+    { n:'Individual commission',
+      d: s.qualified > QUOTA ? fmt(over) + ' above quota &times; 2%' : fmt(QUOTA - s.qualified) + ' short of the $2M threshold',
+      v: over * RATE,
+      p: projComm,
+      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short at 90% weighting' },
+    { n:'New client bonus', d:'No events flagged as originations yet', v: bonus, p: bonus, pd:'Needs an origination list' },
+    { n:'Team commission',
+      d: !teamOK ? 'Needs your own quota met first' : 'Company qualified revenue is at ' + pct(C.qPct) + ' of the ' + coK + ' threshold' + (C.qPct >= 100 ? '; 0.5% above it' : ''),
+      v: team, p: teamProj,
+      pd: !teamProjOK ? 'Needs your own quota met first' : 'Company projects ' + pct(C.pPct) + ' of the ' + coK + ' threshold' + (C.pPct >= 100 ? '; 0.5% above it' : '') }
+  ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
+    '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
+    fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
+    '<tr class="tot"><td>Total</td>' + money(earned, true) + money(projComm + bonus + teamProj, true) + '</tr></tbody>';
+
+  // catering credit, September 2026 onward
+  document.getElementById('r-cat-lbl').textContent = rYr === 2026 ? 'Catering credit, September 2026 onward' : 'Catering credit';
+  const catList = list.filter(e => e[14] > 0 && e[5] >= CATERING_FROM);
+  const catQ = sum(catList.filter(e => st(e) === 2), e => e[14]);
+  const catC = sum(catList.filter(e => st(e) === 1), e => e[14]);
+  const catT = sum(catList.filter(e => st(e) === 0), e => e[14]);
+  const catProj = catQ + catC + catT * W_TENT;
+  const commNoCat = commOn(weighted - catProj);
+  const catLift = projComm - commNoCat;
+  document.getElementById('r-cat-kpis').innerHTML = [
+    { l:'Qualified revenue from catering', v:fmt(catQ), s: catList.filter(e => st(e) === 2).length + ' events run and paid in full' },
+    { l:'Contracted catering', v:fmt(catC + catT), s:'Counts once those events run and collect' },
+    { l:'Commission lift from catering', v:fmt(catLift), s: catLift > 0 ? 'Projected at year end. Without catering credit the projection would be ' + fmt(commNoCat) : 'No lift yet at this year\'s projection' }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+  document.getElementById('r-cat-note').innerHTML =
+    (rYr === 2026 ? 'Venue plus catering bookings are credited to the salesperson in full from September 2026. ' : 'Under the 2027 letter you own venue and catering on every event you book; for events booked before January 1, 2027, catering counts where it was on your proposal or contract. ') + 'Catering dollars shown as booked; they sit inside the grand total and go through the same deductions as the rest of the event.';
+
+  const byVenue = VENUES.map((_,vi) => sum(list.filter(e => e[4] === vi), e => rv(e)));
+  if (charts.rv) charts.rv.destroy();
+  charts.rv = new Chart(document.getElementById('r-venue-chart'), {
+    type:'doughnut',
+    data:{ labels:VENUES, datasets:[{ data:byVenue.map(Math.round), backgroundColor:['#185FA5','#378ADD','#EF9F27'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'58%',
+      plugins:{ legend:{position:'bottom',labels:{font:{size:11},boxWidth:10,boxHeight:10,padding:12}},
+        tooltip:{callbacks:{label:c => ' ' + c.label + ': ' + fmtK(c.raw)}} } }
+  });
+}
+
+/* ─── company tab ───────────────────────────────────────────── */
+function renderCompany() {
+  buildBtns('c-yr-btns', YEARS, it => it.v === cYr, it => cYr = it.v, 'yr-btn');
+
+  const P = plan(cYr), C = coOf(cYr);
+  const mine = split(pick(cYr, REP_IDX)), mineProj = project(mine);
+  const qMet = mine.qualified >= QUOTA, pMet = mineProj >= QUOTA;
+  document.getElementById('c-team-note').innerHTML = P.teamNote;
+  document.getElementById('c-rail-lbl').textContent = 'Company progress to the $' + P.co.toLocaleString() + ' team threshold';
+  document.getElementById('c-rail-scale').innerHTML = '<span>0%</span><span>50%</span><span>100% = ' + fmtK(P.co) + ' threshold</span>';
+
+  document.getElementById('c-kpis').innerHTML = [
+    { l:'Company qualified revenue', v:pct(C.qPct), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
+    { l:'Company projected at year end', v:pct(C.pPct), s:'Qualified and contracted in full, tentative at 90%' },
+    { l:'Team threshold', v:'$' + P.co.toLocaleString(), s:'0.5% of qualified company revenue above it' },
+    { l:'Your quota gate', v: !P.gate ? 'Not required' : qMet ? 'Met' : 'Not yet met',
+      s: !P.gate ? 'The 2026 letter pays team commission even if you miss your own quota'
+         : qMet ? 'Your qualified revenue has cleared $2,000,000'
+         : 'Team commission needs your own $2,000,000 qualified first' + (pMet ? '. Your projection clears it' : '') }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+
+  const pQ = Math.min(100, C.qPct);
+  const pP = Math.max(0, Math.min(100 - pQ, C.pPct - C.qPct));
+  document.getElementById('c-rail').innerHTML =
+    '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
+    '<div class="rail-seg" style="width:' + pP + '%;background:#378ADD;"></div>';
+  document.getElementById('c-liq').innerHTML =
+    'Shown as a percentage of the threshold only, so no company dollar figures appear on this page. ' +
+    'Your team commission is in the earnings ledger on the Commission tab.';
+}
+
+/* ─── events tab ────────────────────────────────────────────── */
+function renderEvents() {
+  buildBtns('e-yr-btns', YEARS, it => it.v === eYr, it => eYr = it.v, 'yr-btn');
+  buildBtns('e-venue-btns', [{label:'All venues',v:'all'}].concat(VENUES.map((v,i) => ({label:v, v:i}))),
+    it => it.v === eVenue, it => eVenue = it.v, 'venue-btn');
+  buildBtns('e-status-btns', [{label:'All',v:'all'},{label:'Qualified',v:2},{label:'Contracted',v:1},{label:'Tentative',v:0}],
+    it => it.v === eStatus, it => eStatus = it.v, 'yr-btn');
+
+  const list = pick(eYr)
+    .filter(e => eWho === 'all' || e[3] === eWho)
+    .filter(e => eVenue === 'all' || e[4] === eVenue)
+    .filter(e => eStatus === 'all' || st(e) === eStatus)
+    .sort((a,b) => a[5] < b[5] ? -1 : 1);
+
+  const dq = document.getElementById('e-dq');
+  dq.style.display = DQ.length ? '' : 'none';
+  dq.innerHTML = '<strong>Data quality notes for Tripleseat</strong> (these do not change anything above):<br>' + DQ.join('<br>');
+
+  const pills = ['<span class="pill pp">Tentative</span>','<span class="pill pd">Contracted</span>','<span class="pill pc">Qualified</span>'];
+  const total = sum(list, e => rv(e));
+
+  document.getElementById('e-table').innerHTML =
+    '<thead><tr><th>Date</th><th>Event</th><th>Booker</th><th>Venue</th><th>Source</th>' +
+    '<th class="num">Grand total</th><th class="num">Qualified revenue</th><th>Status</th></tr></thead><tbody>' +
+    (list.length ? list.map(e => {
+      const b = blockers(e);
+      return '<tr class="dr"><td class="num" style="text-align:left;">' + e[5] + '</td>' +
+        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&mdash;') + '</span></td>' +
+        '<td>' + OWNERS[e[3]] + '</td><td>' + VENUES[e[4]] + '</td>' +
+        '<td>' + (e[12] || '<span class="muted">&mdash;</span>') + '</td>' +
+        '<td class="num">' + fmt(e[6]) + (e[7] ? '<span class="sub">incl. ' + fmt(e[7]) + ' sales tax</span>' : '') + '</td>' +
+        '<td class="num">' + fmt(rv(e)) +
+          (liqTax(e) ? '<span class="sub">less ' + fmt(liqTax(e)) + ' liquor tax</span>' : '') +
+          (e[8] ? '<span class="sub">less ' + fmt(e[8]) + ' card fee</span>' : '') +
+          (e[10] ? '<span class="sub">' + fmt(e[10]) + ' discount already in the total</span>' : '') + '</td>' +
+        '<td>' + pills[st(e)] + (b.length ? '<span class="sub">' + b.join(', ') + '</span>' : '') +
+        (e[13] ? '<span class="sub">' + e[13] + '</span>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="8" style="text-align:center;padding:30px;color:#b4b2a9;">No events match these filters.</td></tr>') +
+    (list.length ? '<tr class="tot"><td colspan="5">' + list.length + ' events</td><td class="num">' + fmt(sum(list, e => e[6])) + '</td><td class="num">' + fmt(total) + '</td><td></td></tr>' : '') +
+    '</tbody>';
+}
+
+/* ─── go ────────────────────────────────────────────────────── */
+function renderAll() {
+  renderRep();
+  renderCompany();
+  renderEvents();
+}
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Private commission hub: Base directory = commissions, password protection ON before linking.
+[build]
+  command = "python3 build_hub.py"
+  publish = "hub"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
