@@ -173,6 +173,96 @@ const TEAM = {};''')
     return h
 
 
+# ─────────────────────────── plain page (Marwah, Dec 6 2026: "too noisy") ───────────────────────────
+PLAIN_MARK = '/* plain: salesperson-facing wording applied */'
+
+
+def resub_once(h, pat, new):
+    h, n = re.subn(pat, lambda m: new, h, flags=re.S)
+    assert n == 1, f'{pat[:60]!r} matched {n} times'
+    return h
+
+
+def plain(h, snap):
+    """A salesperson needs her numbers, her progress and what to chase. Method history, rule references,
+    caveats and data-quality detail come off the page. Wording only: no data constant changes."""
+    if PLAIN_MARK in h:
+        return h
+    h = once(h, 'const VENUES=', PLAIN_MARK + '\nconst VENUES=')
+    h = resub_once(h, r'  <div class="note-bar">\n    <strong>Qualified revenue:</strong> the event grand total.*?<strong>Projection:</strong> &nbsp;an estimate\. Qualified and contracted count at 100%, tentative at 90%\.\n  </div>\n',
+"""  <div class="note-bar">
+    <strong>How it's counted</strong><br>
+    &bull; Qualified revenue: the grand total, less sales tax, the card fee and 5.36% of beverage (the mixed beverage tax). Catering counts. Planner fees aren't in Triple Seat, so figures run slightly high.<br>
+    &bull; Qualified means closed and paid in full. Contracted means signed but not yet held or paid. Tentative means the contract is out for signature. Only qualified revenue pays commission.<br>
+    &bull; Projection: qualified plus contracted, plus 90% of tentative.<br>
+    &bull; Cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.
+  </div>
+""")
+    for a, b in [
+        ("s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Nothing pays on the individual track until this reaches zero' },",
+         "s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Commission starts once this reaches zero' },"),
+        ("s:'Signed and deposited. Counts once the event runs and the client pays in full' },",
+         "s:'Counts once the event is held and paid in full' },"),
+        ("s: fmt(earned) + ' earned so far &middot; individual commission; team commission is tracked as a percentage on the Company tab &middot; projection assumes contracted collects in full and tentative converts at 90%' }",
+         "s: fmt(earned) + ' earned so far. Team commission is on the Company tab' }"),
+        ('      <p class="sub" id="r-liq" style="margin-top:11px;"></p>\n', ''),
+        ('<span class="sub" style="font-weight:400;">incl. definites, tentative &times;90%</span>',
+         '<span class="sub" style="font-weight:400;">tentative at 90%</span>'),
+        ("fmt(QUOTA - weighted) + ' short at 90% weighting' },", "fmt(QUOTA - weighted) + ' short' },"),
+        ("{ n:'New client bonus', d:'No events flagged as originations yet', v: bonus, p: bonus, pd:'Needs an origination list' },",
+         "{ n:'New client bonus', d:'None recorded yet', v: bonus, p: bonus, pd:'' },"),
+        ("<span class=\"sub\">Individual commission and bonus. Team commission is shown as a percentage only</span>",
+         "<span class=\"sub\">Excludes team commission</span>"),
+        ("s: catLift > 0 ? 'Projected at year end. Without catering credit the projection would be ' + fmt(commNoCat) : 'No lift yet at this year\\'s projection' }",
+         "s: catLift > 0 ? 'Without catering the projection would be ' + fmt(commNoCat) : 'No lift yet' }"),
+        ("'Venue plus catering bookings are credited to her in full for 2026 and 2027. Catering dollars shown as booked; they sit inside the grand total and go through the same deductions as the rest of the event.';",
+         "'For 2027 events booked before January 1, 2027, catering counts where it was on her proposal or contract.';"),
+        ("pay: 'Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment.',",
+         "pay: 'Paid in Q1 2027, to employees still active at payout.',"),
+        ("teamNote: '0.5% on qualified company revenue above $6,500,000, paid to each rep even if they miss their personal quota.', coSub: 'All bookers, all three venues' },",
+         "teamNote: '0.5% of company qualified revenue above $6,500,000, paid even if she misses her own quota.', coSub: '' },"),
+        ("label: '2027 plan terms, signed October 30, 2026',", "label: '2027 plan terms',"),
+        ("label: '2028, no letter yet. 2027 terms shown as a placeholder', pay: 'No 2028 letter yet. 2027 payment terms shown as a placeholder.',",
+         "label: '2027 plan terms (no 2028 letter yet)', pay: 'No 2028 letter yet. Shown on 2027 terms.',"),
+        ("teamNote: 'Placeholder. 2027 terms carried forward until a 2028 letter is issued.', coSub: 'All bookers, The Astorian, Le Tesserae and Aperitivo' }",
+         "teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once her own $2,000,000 quota is met.', coSub: '' }"),
+        ('<strong>Shown as a percentage:</strong> company revenue is all bookers at all three venues on the same method as hers (net of sales tax, credit card fees and the 5.36% beverage tax), which includes catering on combined venue invoices, plus Jackson &amp; Company catering billed separately for events at our venues (net of sales tax and card fees). Only its progress to the threshold is shown, as a percentage.',
+         '<strong>Company revenue:</strong> every event at our three venues plus Jackson &amp; Company catering held there, counted the same way as hers.'),
+        ("s:'of the ' + coFull + ' threshold. ' + tm.coSub },", "s:'of the ' + coFull + ' threshold' },"),
+        ("s:'of the threshold, with contracted at 100% and tentative at 90%' },", "s:'of the threshold' },"),
+        ("'0.5% of company qualified revenue above the threshold. The amount is set by the Company at payout'",
+         "'0.5% of company qualified revenue above the threshold'"),
+        ("'% of the threshold, to one decimal.';", "'% of the threshold.';"),
+        ("(e[10] ? '<span class=\"sub\">' + fmt(e[10]) + ' discount already in the total</span>' : '') +", ''),
+        ("  if (!(f & 1)) o.push('contract unsigned');", "  if (!(f & 1)) o.push('contract not signed');"),
+        ("  if (!(f & 2)) o.push('no deposit recorded');\n", ''),
+        ("o.push('not yet executed');", "o.push('not yet held');"),
+        ("o.push('balance outstanding');", "o.push('balance due');"),
+        ("o.push('paid but not closed out in Tripleseat');", "o.push('paid, not closed out in Triple Seat');"),
+    ]:
+        h = once(h, a, b)
+    h = resub_once(h, r"  const bevAll = sum\(list, e => e\[6\]\);\n.*?fmt\(liqAll\) \+ ' on ' \+ fmt\(bevAll\) \+ '\.';\n", '')
+    h = resub_once(h, r"pay: 'Paid twice a year: July 2027 on revenue above quota as at June 30.*?',\n          teamNote: '0\.5% on qualified company revenue above \$10,500,000, venue plus catering.*?', coSub: '.*?' \},",
+                   "pay: 'Paid twice a year: July 2027 on revenue above quota as at June 30, if quota is met, and January 2028 for the rest. Only to employees active on the payout date.',\n"
+                   "          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once her own $2,000,000 quota is met.', coSub: '' },")
+    h = resub_once(h, r'<footer>\n  Built from the Tripleseat exports of .*?\n</footer>',
+                   '<footer>\n  Triple Seat data as of ' + label(snap) + '. Estimates from event records, not a statement of amounts owed. '
+                   'The 2027 letter also requires each event to be profitable, properly recorded in Triple Seat and to list her as lead salesperson. '
+                   'Final commission is set by the Company after events close.\n</footer>')
+    # no stage definitions on the page (Marwah, Dec 6 2026: "we all know definitions"); actionable hints stay
+    for a, b in [
+        ('    &bull; Qualified means closed and paid in full. Contracted means signed but not yet held or paid. Tentative means the contract is out for signature. Only qualified revenue pays commission.<br>\n', ''),
+        ("s:'Counts once the event is held and paid in full' },", "s:'' },"),
+        ("s: catList.filter(e => st(e) === 2).length + ' events run and paid in full' },", "s: catList.filter(e => st(e) === 2).length + ' events' },"),
+        ("s: catList.filter(e => st(e) !== 2).length + ' events. Counts once they run and collect' },", "s: catList.filter(e => st(e) !== 2).length + ' events' },"),
+        ("  if (!(f & 1)) o.push('contract not signed');\n  if (!(f & 4)) o.push('not yet held');\n  else if (!(f & 8)) o.push('balance due');",
+         "  if (!(f & 4)) {}\n  else if (!(f & 1)) o.push('held but contract not signed');\n  else if (!(f & 8)) o.push('balance due');"),
+    ]:
+        h = once(h, a, b)
+    h = h.replace('&mdash;', '&ndash;')
+    return h
+
+
 # ─────────────────────────── data ───────────────────────────
 def team_block(export_dir, snap):
     """Company progress to each threshold from commissions/company.py (venue exports plus Jackson catering at our
@@ -215,6 +305,11 @@ def names(rs, n=2):
     return ', '.join(out) + (' and others' if len(rs) > n else '')
 
 
+def short(name):
+    """Event name without PO numbers, for the weekly note."""
+    return re.sub(r'\s*-?\s*PO[:#\s].*$', '', name, flags=re.I).strip()
+
+
 def amber_note(prev, new, prev_snap, snap, holds, first_private=False):
     """'Since the last refresh' note, generated from an event-by-event diff of her rows."""
     yr = snap.year
@@ -231,32 +326,31 @@ def amber_note(prev, new, prev_snap, snap, holds, first_private=False):
     out.append(f'She is {usd(QUOTA - q1)} short of quota.' if q1 < QUOTA else f'She is {usd(q1 - QUOTA)} above quota.')
     signed = [r for k, r in N.items() if k in P and st_row(P[k]) == 0 and st_row(r) >= 1]
     if signed:
-        out.append(f'Signed: ' + '; '.join(f'{r[1]} ({r[5]}, {usd(rv_row(r))})' for r in sorted(signed, key=lambda r: r[5])) + '.')
+        out.append(f'Signed: ' + '; '.join(f'{short(r[1])} ({usd(rv_row(r))})' for r in sorted(signed, key=lambda r: r[5])) + '.')
     added = [r for k, r in N.items() if k not in P]
     if added:
         by = {}
         for r in added:
             by.setdefault(r[5][:4], []).append(r)
-        out.append('Added: ' + '; '.join(f'{len(v)} for {y} worth {usd(sum(rv_row(r) for r in v))}, largest {names(v, 1)}' for y, v in sorted(by.items())) + '.')
+        out.append('New: ' + '; '.join(f'{len(v)} for {y} worth {usd(sum(rv_row(r) for r in v))}' for y, v in sorted(by.items())) + '.')
     gone = [r for k, r in P.items() if k not in N]
     if gone:
-        out.append('No longer on her book: ' + '; '.join(f'{r[1]} ({r[5]}, {usd(rv_row(r))})' for r in gone) + '.')
+        out.append('No longer on her book: ' + '; '.join(f'{short(r[1])} ({usd(rv_row(r))})' for r in gone) + '.')
     held = {h[1] for h in holds if h[3] == 0}
     moved = [(P[k], r) for k, r in N.items() if k in P and abs(rv_row(r) - rv_row(P[k])) > 1]
     for a, b in moved:
         if b[1] in held:
-            out.append(f'{b[1]} is now counted at the signed contract, {usd(b[7])}, under the shared stacked-proposal rule: Tripleseat shows a second proposal on the record. Its qualified-basis value moved from {usd(rv_row(a))} to {usd(rv_row(b))}.')
+            out.append(f'{short(b[1])} now counts at the signed contract, {usd(b[7])}.')
     other = [(a, b) for a, b in moved if b[1] not in held]
     if other:
-        out.append('Value changes: ' + '; '.join(f'{b[1]} {usd(rv_row(a))} to {usd(rv_row(b))}' for a, b in other) + '.')
+        net = sum(rv_row(b) - rv_row(a) for a, b in other)
+        out.append(f'{len(other)} price change{"s" if len(other) > 1 else ""}, net {"+" if net >= 0 else "-"}{usd(abs(net))}.')
     chase = [r for r in N.values() if int(r[5][:4]) == yr and (r[11] & 4) and st_row(r) != 2]
     if chase:
         def why(r):
             f = r[11]
-            return 'not signed' if not f & 1 else 'balance outstanding' if not f & 8 else 'paid but not closed out in Tripleseat'
-        out.append('To chase: ' + '; '.join(f'{r[1]} ({r[5]}, {why(r)})' for r in sorted(chase, key=lambda r: r[5])) + '.')
-    if first_private:
-        out.append('From this refresh the Company tab shows the company only as a percentage of the team threshold, and events stacked with more than one proposal count at the signed contract, as on the venue dashboard.')
+            return 'not signed' if not f & 1 else 'balance due' if not f & 8 else 'not closed out'
+        out.append('To chase: ' + '; '.join(f'{short(r[1])} ({why(r)})' for r in sorted(chase, key=lambda r: r[5])) + '.')
     return f'<strong>Since the {prev_snap.strftime("%B ")}{prev_snap.day} refresh:</strong> ' + ' '.join(out)
 
 
@@ -319,12 +413,13 @@ def main():
     h = re.sub(r'const TEAM = \{.*?\};', lambda m: 'const TEAM = ' + json.dumps({str(k): v for k, v in TEAM.items()}, separators=(',', ':')) + ';', h, count=1)
     h, n1 = re.subn(r"const SNAPSHOT = new Date\('\d{4}-\d{2}-\d{2}T00:00:00'\);", f"const SNAPSHOT = new Date('{snap.isoformat()}T00:00:00');", h)
     h, n2 = re.subn(r'Tripleseat snapshot [A-Z][a-z]+ \d{1,2}, \d{4}', 'Tripleseat snapshot ' + label(snap), h)
-    h, n3 = re.subn(r'Built from the Tripleseat exports of [A-Z][a-z]+ \d{1,2}, \d{4}\.', f'Built from the Tripleseat exports of {label(snap)}.', h)
+    h, n3 = re.subn(r'(Built from the Tripleseat exports of|Triple Seat data as of) [A-Z][a-z]+ \d{1,2}, \d{4}\.', lambda m: f'{m.group(1)} {label(snap)}.', h)
     assert (n1, n2, n3) == (1, 1, 1), (n1, n2, n3)
     if snap != prev_snap:
         note = amber_note(prev_ev, EV, prev_snap, snap, checks['holds'], first_private=PRIVACY_MARK not in tpl)
         h, n4 = re.subn(r'(<div class="note-bar warn">\s*).*?(\s*</div>)', lambda m: m.group(1) + note + m.group(2), h, count=1, flags=re.S)
         assert n4 == 1
+    h = plain(h, snap)
     privacy_check(h, a.export_dir)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, 'w', encoding='utf-8').write(h)

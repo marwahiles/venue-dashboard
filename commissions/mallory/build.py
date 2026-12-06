@@ -36,9 +36,13 @@ def set_const(h, name, value):
     return h
 
 
+MARK = '/* plain-language page, Dec 6 2026 */'
+
+
 def patch(h, old, new, label):
-    """Apply a one-off code patch. Idempotent: skip when the new text is already present."""
-    if new in h:
+    """Apply a one-off code patch. Idempotent: skip when the new text is already present, or when the template
+    has already been through declutter() (which rewrites some of the patched regions)."""
+    if new in h or MARK in h:
         return h
     assert h.count(old) == 1, f'patch "{label}": anchor found {h.count(old)} times'
     return h.replace(old, new)
@@ -50,9 +54,8 @@ def render(template, payload, snap):
     # ---- data constants ----
     for k in ('VENUES', 'EV', 'DROPPED', 'CANCELLED', 'LOSTN'):
         h = set_const(h, k, payload[k])
-    if 'const DQ=' not in h:
+    if 'const DQ=' not in h and MARK not in h:      # only needed by the pre-declutter patches below
         h = h.replace('const LOSTN=', 'const DQ=[];\nconst LOSTN=', 1)
-    h = set_const(h, 'DQ', payload['DQ'])
     if 'const TEAM=' not in h:
         h = h.replace('const LOSTN=', 'const TEAM={};\nconst LOSTN=', 1)
     h = set_const(h, 'TEAM', payload['TEAM'])
@@ -124,6 +127,79 @@ def render(template, payload, snap):
     h = patch(h, "DROPPED+' zero-revenue tastings.';",
               "DROPPED+' zero-revenue tastings.'+(DQ.length?'<br><strong>Data quality.</strong> '+DQ.join(' '):'');",
               'data-quality notes on the events tab')
+    return declutter(h)
+
+
+def region(h, start, end, new, label):
+    """Replace the text from `start` up to (not including) `end`; both anchors must occur once."""
+    assert h.count(start) == 1, f'region "{label}": start found {h.count(start)} times'
+    i = h.index(start)
+    j = h.index(end, i)
+    return h[:i] + new + h[j:]
+
+
+HOW_JS = MARK + """
+/* "How it's counted": the page's only method note (Marwah, Dec 6 2026). Plain, at most four lines; no stage definitions. */
+function howCounted(hasVenue) {
+  const L = PL.venue
+    ? ['<strong>Qualified revenue:</strong> venue and catering together at the grand total, less sales tax, the card fee and 5.36&#37; of beverage (the mixed beverage tax). The 20&#37; service charge counts. Planner fees are not in Triple Seat, so figures run slightly high.']
+    : ['<strong>Qualified revenue:</strong> catering at the grand total, less sales tax, the card fee, the production fee and 5.36&#37; of beverage (the mixed beverage tax).'+
+       (hasVenue ? ' Where the venue was sold too, the venue counts, service charge included.' : '')+' Planner fees are not in Triple Seat, so figures run slightly high.'];
+  L.push('<strong>Projection:</strong> qualified plus definite, plus tentative ('+pct(W_TENT_CATERING)+' catering'+(hasVenue?', '+pct(W_TENT_VENUE)+' venue':'')+') and '+pct(W_PROSPECT)+' of prospects.');
+  L.push('<strong>Commission:</strong> '+pct(PL.rate)+' of qualified revenue above '+fmt(PL.threshold)+
+    (PL.periods==='H' ? ' for the year. July pays only if the full quota is met by June 30; otherwise the year pays in January '+(rYr+1)+'.' : ', paid quarterly.'));
+  L.push('<strong>Also:</strong> cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.');
+  return '<strong>How it&#39;s counted</strong><br>'+L.join('<br>');
+}
+"""
+
+
+def declutter(h):
+    """Marwah, Dec 6 2026: fewer words. One 'How it's counted' block replaces the method notes; internal caveats,
+    the treatment table, removal counts and data-quality detail leave the page (they stay in reports/).
+    Changes text only; no number and no data constant."""
+    if MARK in h:
+        i = h.index(MARK); j = h.index('/* ============ COMMISSION ============ */', i)
+        return h[:i] + HOW_JS.rstrip('\n') + '\n\n' + h[j:] if h[i:j].strip() != HOW_JS.strip() else h
+    h = h.replace('/* ============ COMMISSION ============ */', HOW_JS + '\n/* ============ COMMISSION ============ */', 1)
+    h = region(h, "  document.getElementById('r-note').innerHTML =", "\n\n  const kpis=[",
+               "  document.getElementById('r-note').innerHTML = howCounted(hasVenue);", 'note bar')
+    h = region(h, "pct(PL.guarantee.share)+' of final '", "]\n          : ['Pace'",
+               "pct(PL.guarantee.share)+' of final '+floor.basis+' commission, if '+fmtK(floor.trigger)+' is reached. A floor, not an addition.'",
+               'guarantee sub')
+    h = region(h, "  document.getElementById('r-ledger-note').innerHTML = byMonth", "\n\n  /* ---- stage breakdown",
+               "  document.getElementById('r-ledger-note').innerHTML = '';", 'ledger note')
+    h = h.replace("(sub.length?ws:'&mdash;')", "(sub.length?ws:'-')", 1)
+    h = region(h, "  /* ---- treatment of add-on charges ---- */", "\n}\n\n/* team threshold",
+               "  /* ---- team commission: progress to the company threshold, as a percentage only ---- */\n"
+               "  document.getElementById('r-team').innerHTML = PL.venue ? teamLine(s) : '';", 'treatment table')
+    h = region(h, "function teamLine(s) {", "\n}\n",
+               "function teamLine(s) {\n"
+               "  const t=TEAM[rYr]; if(!t) return '';\n"
+               "  return 'Team commission ('+pct(0.005)+' above '+fmtK(10500000)+' of company revenue): the company is at '+t.q+\n"
+               "    '&#37; qualified, '+t.p+'&#37; counting signed and tentative business. It pays only once the individual quota is met'+\n"
+               "    (s.qualified>=PL.threshold?' (met).':' (not yet).');", 'team line')
+    h = region(h, '  <div class="card-sm" style="margin-bottom:1.25rem">\n      <div class="stage-lbl" id="r-cat-lbl">',
+               '  <div class="card card-pad">\n    <div class="stage-lbl">Pipeline by stage</div>', '', 'empty category card')
+    h = region(h, '  <div class="card card-pad">\n    <div class="stage-lbl">Treatment of add-on charges</div>', '</div>\n\n<div id="sec-events"',
+               '', 'treatment card')
+    h = h.replace('<div class="legend" id="r-rail-legend" style="margin-top:12px"></div>',
+                  '<div class="legend" id="r-rail-legend" style="margin-top:12px"></div>\n    <div class="rail-note" id="r-team"></div>', 1)
+    h = region(h, "  if (st===SG.PROSPECT)  o.push('prospect, weighted '", "  if (st===SG.DEFINITE &&", "", 'weights out of blockers')
+    h = region(h, "  document.getElementById('e-note').innerHTML =", "\n  const rows=list.map",
+               "  document.getElementById('e-note').innerHTML =\n"
+               "    '<strong>'+list.length+' events.</strong>'+(pick(eYr).some(isVenueBooking)?' \"Full event\" marks venue and catering sold together.':'');",
+               'events note')
+    h = h.replace("+\n      '<td class=\"num muted\">'+fmt(excl(e,pl))+'</td></tr>';", "+'</tr>';", 1)
+    h = h.replace("'<th class=\"num\">Excluded</th></tr></thead><tbody>'+rows+", "'</tr></thead><tbody>'+rows+", 1)
+    h = h.replace("'</td><td class=\"num\">'+fmt(sum(list,e=>excl(e,pl)))+'</td></tr></tbody>';", "'</td></tr></tbody>';", 1)
+    h = re.sub(r'const DQ=.*?;\n', '', h, count=1)
+    m = re.search(r'<footer>\n  Built from the Tripleseat exports pulled ([A-Z][a-z]+ \d{1,2}, \d{4})\..*?</footer>', h, re.S)
+    assert m, 'footer'
+    h = h[:m.start()] + ('<footer>\n  Built from the Tripleseat exports pulled ' + m.group(1) + '. 2026 terms: letter of July 3, 2024. '
+                         '2027 terms: signed letter of November 25, 2026.<br>\n  Working estimate, not a statement of amounts owed.\n</footer>') + h[m.end():]
+    for gone in ('r-excl', 'DQ.join', 'LOSTN+', '&mdash;', '\u2014'):
+        assert gone not in h, f'declutter left {gone!r}'
     return h
 
 

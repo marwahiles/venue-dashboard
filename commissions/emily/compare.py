@@ -15,7 +15,7 @@ def consts(path):
     for m in re.finditer(r'^const ([A-Z_0-9]+) = (.*?);\s*(?://.*)?$', h, re.M):
         out[m.group(1)] = m.group(2)
     out['EV'] = json.loads(out['EV'].replace('<\\/', '</'))
-    out['_snapshot_text'] = re.findall(r'Tripleseat (?:snapshot|export of) ([A-Z][a-z]+ \d+, \d{4})', h)
+    out['_snapshot_text'] = re.findall(r'Triple ?[Ss]eat (?:snapshot|export of) ([A-Z][a-z]+ \d+, \d{4})', h)
     return out
 
 

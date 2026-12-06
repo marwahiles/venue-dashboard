@@ -27,8 +27,9 @@ const path = require('path');
     rec.note = await page.$eval('#r-note', e => e.innerText);
     rec.kpis = await page.$eval('#r-kpis', e => e.innerText);
     rec.stage = await page.$eval('#r-stage', e => e.innerText);
-    rec.excl = await page.$eval('#r-excl', e => e.innerText);
-    rec.exclnote = await page.$eval('#r-excl-note', e => e.innerText);
+    const opt = async sel => (await page.$(sel)) ? page.$eval(sel, e => e.innerText) : '';
+    rec.team = await opt('#r-team');
+    rec.ledgernote = await opt('#r-ledger-note');
     out.years[y] = rec;
   }
   await page.click('.nav-btn:text-is("Events")');

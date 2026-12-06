@@ -157,7 +157,7 @@ def build_rows(ex, snap, holds, notes):
             if CANCEL_RE.search(name):                         # SHARED_RULES 3
                 if status in ('CLOSED', 'DEFINITE') and gt > 0:
                     tax = fee = bev = 0.0
-                    note = 'Cancelled: retained amount counted in full, no deductions'
+                    note = 'Cancelled: counts at what the client forfeited'
                     notes.append(f'CANCELLED, retained (SHARED_RULES 3): {name} {ed} {status} ${gt:,.2f} counted with no deductions')
                 else:
                     notes.append(f'CANCELLED, dropped (SHARED_RULES 3): {name} {ed} {status} ${gt:,.2f}; mark it Lost in Triple Seat')
@@ -245,47 +245,9 @@ def signed_text(EV, side, snap):
     return (f"Since then you've signed {len(S)} events worth ${round(total):,}{detail}.", len(S), round(total, 2), by)
 
 
-def ap_count(ex):
-    """All bookers' 2026 events in the Aperitivo room only, CLOSED/DEFINITE/TENTATIVE (RULES 9.3, the old
-    AP_ALL.events). Count only: SHARED_RULES 1 removes every dollar figure for other bookers."""
-    f, h, data = ex['Le Tesserae']
-    n = 0
-    for _, x in data:
-        d = as_dict(h, x)
-        ed = pdate(d['Date'])
-        if d['Status'].strip() in LIVE and ed and ed.year == 2026 and d['Rooms'].strip() == 'Aperitivo' \
-                and not (CANCEL_RE.search(d['Name']) and (d['Status'].strip() == 'TENTATIVE' or money(d['Event Grand Total']) <= 0)):
-            n += 1
-    return n
-
-
 # ───────────────────────── the page ─────────────────────────
-PATCHES = [   # (old text in the Dec 1 2026 page, replacement, marker that shows the patch is already in)
-    # SHARED_RULES 1: no company dollar totals. AP_ALL carried all-booker Aperitivo revenue, average and median,
-    # and the green box showed Emily's share of it, from which the all-booker total (and so everyone else's
-    # revenue) can be worked out. Only the event count stays.
-    ('/* All-booker Aperitivo figures for 2026 from the same export, for comparison only */\n'
-     'const AP_ALL = { events: 37, revenue: 344299, avg: 9305, median: 7642, guests: 58 };',
-     '/* All-booker 2026 Aperitivo-room event count. Count only: no dollar figures for other bookers (SHARED_RULES 1) */\n'
-     'const AP_COUNT = 0;',
-     'const AP_COUNT = '),
-    ("' of Aperitivo\\'s ' + AP_ALL.events + ' events this year, ' +\n"
-     "      Math.round(sum(apYear, rv) / AP_ALL.revenue * 100) + '% of the venue\\'s event revenue across all bookers.';",
-     "' of Aperitivo\\'s ' + AP_COUNT + ' events this year.';",
-     "' + AP_COUNT + ' events this year.';"),
-    # green box line 1, formerly hand-typed, now generated (RULES 9.3)
-    ("<strong>You started selling Aperitivo full time in September.</strong> Since then you\\'ve signed 18 events worth $132,877, including 8 in October and 6 in November.<br>' +",
-     "<strong>You started selling Aperitivo full time in September.</strong> ' + SIGNED_TEXT + '<br>' +",
-     "' + SIGNED_TEXT + '<br>'"),
-    ("const CLOSE_P90 = ",
-     "const SIGNED_TEXT = \"\";\nconst CLOSE_P90 = ",
-     "const SIGNED_TEXT = "),
-    # SHARED_RULES 3: optional 17th field carries a note (cancelled, retained amount counted in full)
-    ("        (flags.length ? '<span class=\"sub\">' + flags.join(' &middot; ') + '</span>' : '') +\n",
-     "        (flags.length ? '<span class=\"sub\">' + flags.join(' &middot; ') + '</span>' : '') +\n"
-     "        (e[16] ? '<span class=\"sub\">' + e[16] + '</span>' : '') +\n",
-     "(e[16] ? "),
-]
+sys.path.insert(0, HERE)
+from page_patches import PATCHES   # noqa: E402
 
 
 def patch(h):
@@ -295,7 +257,7 @@ def patch(h):
             continue
         assert h.count(old) == 1, 'patch not applicable: ' + old[:120]
         h = h.replace(old, new)
-        assert marker in h
+        assert marker in h, marker
     return h
 
 
@@ -325,19 +287,17 @@ def main(argv):
 
     p90, gaps = close_p90(ex, snap)
     text, n_signed, signed_total, by_month = signed_text(EV, side, snap)
-    apc = ap_count(ex)
 
     h = patch(open(tpl, encoding='utf-8').read())
     h = swap_const(h, 'EV', json.dumps(EV, ensure_ascii=False).replace('</', '<\\/'))
-    h = swap_const(h, 'AP_COUNT', str(apc))
     h = swap_const(h, 'SIGNED_TEXT', json.dumps(text, ensure_ascii=False))
     h = re.sub(r"const CLOSE_P90 = \d+;", f'const CLOSE_P90 = {p90};', h)
     h, n = re.subn(r"const SNAPSHOT = new Date\('\d{4}-\d{2}-\d{2}T00:00:00'\);",
                    f"const SNAPSHOT = new Date('{snap.isoformat()}T00:00:00');", h)
     assert n == 1
     h, n1 = re.subn(r'Tripleseat snapshot [A-Z][a-z]+ \d{1,2}, \d{4}', 'Tripleseat snapshot ' + label(snap), h)
-    h, n2 = re.subn(r'Built from the Tripleseat export of [A-Z][a-z]+ \d{1,2}, \d{4}',
-                    'Built from the Tripleseat export of ' + label(snap), h)
+    h, n2 = re.subn(r'Built from the Triple ?[Ss]eat export of [A-Z][a-z]+ \d{1,2}, \d{4}',
+                    'Built from the Triple Seat export of ' + label(snap), h)
     assert n1 == 1 and n2 == 1, (n1, n2)
 
     # data-quality flags for Marwah (RULES 12.7, SHARED_RULES 3/4); never on the page
@@ -352,7 +312,11 @@ def main(argv):
     for nm in ('Candace Metz Photo Session', 'Basil Hayden Cognac Launch', 'The Chirados Tasting'):
         for r in EV:
             if r[1].startswith(nm):
-                notes.append(f'INTERNAL EVENT? (RULES 4, awaiting leadership): {r[1]} {r[4]} counted at ${rv(r):,.2f} qualified')
+                notes.append(f'INTERNAL EVENT? (kept in her numbers; Marwah checking with Emily, Dec 6): {r[1]} {r[4]} counted at ${rv(r):,.2f} qualified')
+    pre = [r for r in EV if r[4][:4] == '2026' and r[4] < '2026-08-09']
+    if pre:
+        notes.append(f'HELD BEFORE AUG 9 (counting-period question, RULES 4; tag removed from the page Dec 6): '
+                     f'{len(pre)} events, ${sum(rv(r) for r in pre):,.0f} counted')
     if not any(r[3] == 1 for r in EV):
         notes.append('PARLOR: no Parlor at Hawthorne events in any export yet')
     if side.get('variants'):
@@ -363,7 +327,7 @@ def main(argv):
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(h)
     hl = {y: headline(EV, y) for y in YEARS}
-    json.dump(dict(snapshot=snap.isoformat(), EV=EV, AP_COUNT=apc, CLOSE_P90=p90, SIGNED_TEXT=text,
+    json.dump(dict(snapshot=snap.isoformat(), EV=EV, CLOSE_P90=p90, SIGNED_TEXT=text,
                    signed=dict(count=n_signed, qualified=signed_total), headline=hl,
                    holds_applied_to_emily=held_hit, sources={k: v[0] for k, v in ex.items()}),
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'data.json'), 'w'), indent=1, default=str)

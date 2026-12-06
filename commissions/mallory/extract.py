@@ -267,12 +267,12 @@ def build(folder, snapshot):
                 rep['both_added'].append(r)
             if canc:   # shared rule 3: retained amount, counted with no deductions
                 r = dict(r, tax=0.0, cf=0.0, bev=0.0, pf=0.0,
-                         note='cancelled; grand total is the retained amount, counted with no deductions')
+                         note='Cancelled: counts at the amount kept.')
                 rep['dq'].append(f'Cancelled event counted at its retained amount: {r["name"]} '
                                  f'({r["ed"].isoformat()}), ${r["gt"]:,.2f}.')
             if r['misfiled_pf']:
                 r = dict(r, note=(r['note'] + '; ' if r['note'] else '') +
-                         f'production fee of {"$"}{r["misfiled_pf"]:,.2f} was entered in the Other column; treated as the production fee')
+                         ('Production fee was filed under Other; excluded.' if r['ed'].year < 2027 else 'Production fee was filed under Other.'))
             if r['held']:
                 rep['holds_applied'].append(f'{r["name"]} ({r["ed"].isoformat()}) held at ${r["gt"]:,.2f}')
             out.append(r)

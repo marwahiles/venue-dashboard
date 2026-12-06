@@ -13,7 +13,9 @@ python3 build.py /home/claude/exports/2026-12-06 2026-12-06       # this week's 
 - **Inputs:** a folder holding the Triple Seat Astorian events and Le Tesserae events exports (the leads and Jackson exports can sit in the same folder; they are ignored). Files are found by content, not by name: an events export has Status, Rooms and Event Grand Total; The Astorian has `Hpd Officers`, Le Tesserae does not. Duplicate uploads (same MD5) are skipped.
 - **Holds:** read on every run from `PENDING_EDITS` in `pipeline/common.py` (shared rule 2). Nothing to copy by hand.
 - **Snapshot date:** the export date. It drives the "executed" test, the header, the footer and the even-pace marker.
-- **Output:** `build/index.html`. `site/index.html` is the published page and is replaced only after Marwah approves (shared rule 6). The repo's `.gitignore` ignores `build/`.
+- **Output:** `build/index.html`, plus `build/data_quality.txt` (Triple Seat hygiene notes for Marwah; never on the page or in `site/`).
+- **Plain page (Dec 6, 2026):** the page carries the salesperson's numbers, progress and what to chase. A short "How it's counted" box replaces the method notes, and method history, rule references and caveats are off the page. The wording lives in `make_template.py`.
+- **Output path:** `site/index.html` is the published page and is replaced only after Marwah approves (shared rule 6). The repo's `.gitignore` ignores `build/`.
 - The build stops with an assertion if the page contains another booker's name, an owner index other than Addie's, or any company dollar total (shared rule 1).
 
 ## Files

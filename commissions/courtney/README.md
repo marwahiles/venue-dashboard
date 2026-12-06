@@ -70,3 +70,7 @@ Result on the Dec 1 2026 exports (run Dec 6 2026): **PASS.**
 - `tracker_data.py`: export parsing, legacy and shared rule sets, page arithmetic mirrored in Python.
 - `restore_check.py`: shared rule 7 comparison against a published page.
 - `browser_test.js`: headless Chromium run clicking every tab and button (Chart.js stubbed).
+
+## Plain page (Dec 6, 2026)
+
+`plain()` in `build.py` runs after the privacy patch on every build. It puts in the short "How it's counted" box, trims captions, footer and plan-term text, and takes method history, rule references and data-quality detail off the page. Data-quality lines stay in the build log. The weekly "Since the last refresh" note is limited to qualified status, signings, new events, holds, the net of price changes and the chase list. Wording only; no data constant changes.

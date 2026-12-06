@@ -54,8 +54,8 @@ Example: `python3 commissions/mallory/build.py /home/claude/exports/2026-12-06 2
 
 - **Mis-filed production fee.** On her Jackson book, a non-empty grand-total `Other` (the last `Other` column)
   that is 20% of Event Actual, within 0.5% or $1, is a production fee entered in the wrong column. It is
-  treated as the production fee, which means it is excluded under her 2026 plan and included from 2027. The event row carries a note and the
-  Events tab lists it under "Data quality". Any other value in that column stays in the grand total and is flagged in
+  treated as the production fee, which means it is excluded under her 2026 plan and included from 2027. The event row carries a one-line note and
+  the data quality report lists it. Any other value in that column stays in the grand total and is flagged in
   the report only. Records it touches (Dec 1 and Dec 6 exports): **Samuel and Caitlin Wedding C&R, 9/26/2026,
   $2,518.40** (2026 qualified −$2,518.40). Not touched: the $30.00 on Victoria Nguyen Wedding Tasting, 4/16/2026,
   which is a 4% card fee and stays flagged.
@@ -69,6 +69,16 @@ Example: `python3 commissions/mallory/build.py /home/claude/exports/2026-12-06 2
   $16,939.58, counted at **$16,116.60** (2026 qualified). From 2027, every venue booking she leads already counted.
   Events where she sold the catering but another salesperson owns the venue record (for example Twin Eagle, Lone Star,
   Shell) are not credited with the venue.
+
+## Page text (Marwah, Dec 6 2026: less noise)
+
+`build.py`'s `declutter()` rewrites the page text once, and it is idempotent. Numbers and data constants are untouched. The
+only note on the Commission tab is a four-line **How it's counted** block, with no stage definitions (qualified revenue, projection,
+commission and payout, cancellations and extra proposals), worded for the year's plan. A one-line team-commission
+percentage sits under the progress rail for 2027 and 2028. The treatment-of-charges table, the empty category card,
+the ledger caveats, the removal counts, the data-quality list and the Events "Excluded" column are gone from the page.
+Data-quality detail now lives only in `reports/`. Event rows keep what to chase (balance outstanding, not yet completed)
+and short notes ("Production fee was filed under Other; excluded."). There are no em dashes.
 
 Rules carried from the published build: zero-revenue rows are dropped only when `Type` = Tasting (other $0 records
 stay, as published). Catering rows are listed by date then name, then venue rows in export order. 2024–2025

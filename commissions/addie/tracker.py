@@ -37,9 +37,12 @@ YEARS = (2026, 2027, 2028)
 CANCEL_WORDS = ('cancel', 'postpone', 'resched', 'refund', 'void')   # shared rule 3
 
 # Every shared rule on: what the published tracker uses.  restore_check.py switches them off one at a time.
-ALL_RULES = {'holds': True, 'cancel': True, 'status': True}
+ALL_RULES = {'holds': True, 'cancel': True, 'status': True, 'short_notes': True}
+# short_notes: plain row notes for the salesperson (Marwah, Dec 6 2026).  Off in the restore check, which compares
+# against the hand-built page's wording.
 
-# Hand-written row notes carried from the published page (RULES.md 8.6), keyed by event id.
+# Hand-written row notes carried from the published page (RULES.md 8.6), keyed by event id.  Kept for the restore
+# check only; the plain page (Dec 6 2026) leaves this history out.
 ROW_NOTES = {
     '56314627': 'Guest count revised from 450 to 229 in the Dec 1 export; the earlier $157K figure is gone',
 }
@@ -170,15 +173,15 @@ def rows_from(folder, snapshot, rules=ALL_RULES):
                         cat = float(val)
                     if c == 'Sales Tax':                 # an exact held figure, when the hold carries one
                         tax = float(val)
-                notes.append('Stacked proposals on this record in Triple Seat; counted at the signed contract of '
-                             f'${gt:,.0f} until the extra proposals are removed')
+                notes.append(f'Counted at the signed contract, ${gt:,.0f}')
             elif held:
                 pass                                                 # export already shows the held value
 
             cat_export = cat                                         # catering on the record (after any hold)
             if canc:
                 tax = fee = bev = cat = 0.0
-                notes.append(f'Cancelled. Client forfeited ${gt:,.0f}, counted at that amount with no deductions, '
+                notes.append(f'Cancelled. Counts the ${gt:,.0f} the client forfeited' if rules.get('short_notes') else
+                             f'Cancelled. Client forfeited ${gt:,.0f}, counted at that amount with no deductions, '
                              'as the 2027 letter provides for retained cancellation revenue')
             elif fee < 0:
                 notes.append(f'Export shows a negative fee/other line of {fee:,.2f}; treated as zero')
@@ -202,7 +205,7 @@ def rows_from(folder, snapshot, rules=ALL_RULES):
             else:
                 rooms = first(h, x, 'Rooms')
                 vid, eid = (1 if 'Le Tesserae' in rooms else 2), f'{name}|{dstr}'
-            if eid in ROW_NOTES:
+            if eid in ROW_NOTES and not rules.get('short_notes'):
                 notes.append(ROW_NOTES[eid])
             out.append(dict(id=eid, name=name, contact=first(h, x, 'Contact').strip(), owner=owner, venue=vid,
                             date=d.isoformat(), gt=gt, tax=tax, fee=fee, bev=bev, disc=disc, flags=flags,

@@ -18,8 +18,11 @@ NODE_PATH=$(npm root -g) node commissions/rebekah/clicktest.js commissions/rebek
   header and footer change. Other dates (Aug 21 and Oct 30 2026) are never touched.
 - **Output:** `build/index.html` by default (`--out`). The build never writes `site/index.html`. Once Marwah approves a
   week, the approved build is copied there and becomes next week's template. Every template patch is idempotent.
-- **Scope floor:** defaults to the snapshot year (RULES.md section 6). `--floor 2026` keeps 2026 on the page. See the
-  open question below before the first January run.
+- **Scope floor:** defaults to **2026 until 2027-04-01**, then the snapshot year (Marwah, Dec 6 2026). This keeps 2026
+  visible into January while December events close and Q4 is paid. Override with `--floor YEAR`.
+- **Wording:** `page_copy.py` holds the page's wording. That covers the short "How it's counted" block, the one-line
+  alerts and notes, the "Contracted" labels and the footer, all applied by script. Never hand-edit the output. The caveats
+  that came off the page are in `NOTES.md`. Wording changes no number, and the data constants are unchanged.
 - **Build log:** prints the Other-column check, the statuses present, the owner count, the stacked-proposal hold check,
   past-dated open events, test records, closed-and-paid events with no deposit, reconciliation breaks by year and status,
   and per-year qualified, contracted, tentative, projected and commission figures, replayed from the page's own arithmetic.
@@ -58,9 +61,9 @@ None of the shared rules changes a number on the Dec 1 data:
 - Rule 4: no CLOSED, paid event is dated after the snapshot.
 - Rule 5: she keeps her own method.
 
-The page code differs from the published page in four scripted places: the `isQual` date test, a `CXL` field-map entry and
-Events-tab label for retained cancellations, a blocker line for closed-but-future events, and the Events-tab tasting count,
-which now comes from `DROPPED_TASTINGS` instead of a hardcoded 15.
+The page code differs from the published page in these scripted places: the `isQual` date test, a `CXL` field-map
+entry and Events-tab label for retained cancellations, a blocker line for closed-but-future events, and the wording
+changes in `page_copy.py` (Dec 6 2026).
 
 Checks run: the confidentiality grep found every hit to be an event title (the RULES.md false positives, plus "Cooking Class
 with Chef Adam Paul" and "Rebekah Johnson Pantry Order"), the 2027 tier table matches the letter on all six points, and the

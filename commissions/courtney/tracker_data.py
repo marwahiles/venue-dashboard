@@ -24,8 +24,7 @@ VENUES = ['The Astorian', 'Le Tesserae', 'Aperitivo']
 REQUIRED = ['Name', 'Status', 'Date', 'Location', 'Rooms', 'Owner', 'Contact', 'Event Grand Total', 'Amount Due',
             'Discounts', 'Beverage', 'Catering', 'Sales Tax', 'Other', 'Campaign Source']
 CANCEL_NOTE_LEGACY = 'Flagged as cancelling in Tripleseat; revenue retained so it stays in the book'
-CANCEL_NOTE_SHARED = ('Cancelled; the grand total is the amount retained and counts in full, '
-                      'with no tax, card fee or beverage deductions')
+CANCEL_NOTE_SHARED = 'Cancelled. Counts the amount the client forfeited'   # plain wording, Dec 6 2026
 
 
 def money(s):
@@ -128,7 +127,8 @@ def load(folder, snapshot, rules='shared'):
                 tax, fee, disc = round(tax * k, 2), round(fee * k, 2), round(disc * k, 2)   # follow the held total pro rata
                 due = round(due - (gt - hd['set_gt']), 2)                                     # payments unchanged
                 gt, held_from = hd['set_gt'], before
-                note = ('Counted at the signed contract, $' + f'{gt:,.0f}' + '. Tripleseat shows $' + f'{before:,.0f}' +
+                note = ('Counted at the signed contract, $' + f'{gt:,.0f}') if rules == 'shared' else \
+                       ('Counted at the signed contract, $' + f'{gt:,.0f}' + '. Tripleseat shows $' + f'{before:,.0f}' +
                         ' with more than one proposal on the record')
                 checks['holds'].append((v, name, ed.isoformat(), owner, before, gt))
             # cancellations

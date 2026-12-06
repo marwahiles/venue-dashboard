@@ -152,7 +152,96 @@ sub('''  const pills = ['<span class="pill pp">Tentative</span>',''',
 
   const pills = ['<span class="pill pp">Tentative</span>',''')
 
-for leftover in ('coQualified', 'coProj', 'c-booker-table', 'c-chart', 'Courtney', 'OWNERS[e[3]]', 'teamQ', 'teamP', 'teamProj', 'C.qPct'):
+
+# ---- plain page (Marwah, Dec 6 2026: "too noisy"): a salesperson needs her numbers, her progress, what to chase ---
+resub(r'  <div class="note-bar">\n    <strong>Qualified revenue:</strong> the event grand total.*?<strong>Projection:</strong> &nbsp;an estimate\. Qualified and contracted count at 100%, tentative at 90%\.\n  </div>\n',
+"""  <div class="note-bar">
+    <strong>How it's counted</strong><br>
+    &bull; Qualified revenue: the grand total, less sales tax, the card fee and 5.36% of beverage (the mixed beverage tax). Catering counts. Planner fees aren't in Triple Seat, so figures run slightly high.<br>
+    &bull; Qualified means closed and paid in full. Contracted means signed but not yet held or paid. Tentative means the contract is out for signature. Only qualified revenue pays commission.<br>
+    &bull; Projection: qualified plus contracted, plus 90% of tentative.<br>
+    &bull; Cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.
+  </div>
+""")
+sub("""      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Nothing pays on the individual track until this reaches zero' },""",
+    """      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Commission starts once this reaches zero' },""")
+sub("""      s:'Signed and deposited. Counts once the event runs and the client pays in full' },""",
+    """      s:'Counts once the event is held and paid in full' },""")
+sub("""      s: fmt(earned) + ' earned so far &middot; individual commission; team commission is shown as a percentage on the Company tab &middot; projection assumes contracted collects in full and tentative converts at 90%' }""",
+    """      s: fmt(earned) + ' earned so far. Team commission is on the Company tab' }""")
+resub(r"  const bevAll = sum\(list, e => bev\(e\)\);\n.*?fmt\(liqAll\) \+ ' on ' \+ fmt\(bevAll\) \+ '\.';\n", '')
+sub("""      <p class="sub" id="r-liq" style="margin-top:11px;"></p>\n""", '')
+sub("""<span class="sub" style="font-weight:400;">incl. definites, tentative &times;90%</span>""",
+    """<span class="sub" style="font-weight:400;">tentative at 90%</span>""")
+sub("""      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short at 90% weighting' },""",
+    """      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short' },""")
+sub("""    { n:'New client bonus', d:'No events flagged as originations yet', v: bonus, p: bonus, pd:'Needs an origination list' },""",
+    """    { n:'New client bonus', d:'None recorded yet', v: bonus, p: bonus, pd:'' },""")
+sub("""    '<tr><td>Team commission<span class="sub">0.5% of qualified company revenue above the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your own quota gate is met' : '. Needs your own quota met first') : '. Paid even if you miss your own quota') +
+      '. Shown as a percentage only; the amount is set by the Company at payout</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '<span class="sub">company qualified, of the threshold</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">company projected, of the threshold' +""",
+    """    '<tr><td>Team commission<span class="sub">Company progress to the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your quota is met' : '. Needs your own quota met first') : '') + '</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '</td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">' +""")
+sub("""    '<tr class="tot"><td>Total<span class="sub">Individual commission and bonus. Team commission is shown as a percentage only</span></td>' +""",
+    """    '<tr class="tot"><td>Total<span class="sub">Excludes team commission</span></td>' +""")
+sub("""s: catLift > 0 ? 'Projected at year end. Without catering credit the projection would be ' + fmt(commNoCat) : 'No lift yet at this year\\'s projection' }""",
+    """s: catLift > 0 ? 'Without catering the projection would be ' + fmt(commNoCat) : 'No lift yet' }""")
+sub("""    (rYr === 2026 ? 'Venue plus catering bookings are credited to the salesperson in full from September 2026. ' : 'Under the 2027 letter you own venue and catering on every event you book; for events booked before January 1, 2027, catering counts where it was on your proposal or contract. ') + 'Catering dollars shown as booked; they sit inside the grand total and go through the same deductions as the rest of the event.';""",
+    """    rYr === 2026 ? '' : 'For events booked before January 1, 2027, catering counts where it was on your proposal or contract.';""")
+sub("""          payout: 'Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment.',
+          teamNote: '0.5% on qualified company revenue above $6,500,000, paid to each rep even if they miss their personal quota.' },""",
+    """          payout: 'Paid in Q1 2027, to employees still active at payout.',
+          teamNote: '0.5% of company qualified revenue above $6,500,000, paid even if you miss your own quota.' },""")
+resub(r"          payout: 'Paid twice a year: the last payday of July 2027.*?',\n          teamNote: '0\.5% on qualified company revenue above \$10,500,000, and only if the rep.*?' \},",
+    """          payout: 'Paid twice a year: late July 2027 for revenue above quota qualified by June 30, and late January 2028 for the rest. Only to employees active on the payout date.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' },""")
+sub("""  2028: { co: 10500000, gate: true, label: '2027 plan terms assumed (no 2028 letter yet)',
+          payout: 'No 2028 letter yet. Shown on 2027 terms: paid twice a year, only to employees still active on the payout date.',
+          teamNote: '0.5% on qualified company revenue above $10,500,000, only if the rep has met their own quota. 2027 terms assumed until a 2028 letter exists.' }""",
+    """  2028: { co: 10500000, gate: true, label: '2027 plan terms (no 2028 letter yet)',
+          payout: 'No 2028 letter yet. Shown on 2027 terms.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' }""")
+resub(r'    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues \(including catering.*?no company dollar totals\.\n',
+    '    <strong>Company revenue:</strong> every event at our three venues plus Jackson &amp; Company catering held there, counted the same way as yours.\n')
+sub("""<span class="ldot" style="background:#378ADD;"></span>Projected at year end (contracted, tentative at 90%)</span>""",
+    """<span class="ldot" style="background:#378ADD;"></span>Projected at year end</span>""")
+sub("""s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },""", """s:'of the ' + fmtK(P.co) + ' threshold' },""")
+sub("""s:'Qualified and contracted in full, tentative at 90%' },""", """s:'of the threshold' },""")
+sub("""      s: !P.gate ? 'The 2026 letter pays team commission even if you miss your own quota'""", """      s: !P.gate ? 'Paid even if you miss your own quota'""")
+resub(r"  document\.getElementById\('c-liq'\)\.innerHTML =\n    'Shown as a percentage of the threshold only.*?Commission tab\.';\n", '')
+sub("""      <p class="sub" id="c-liq" style="margin-top:11px;"></p>\n""", '')
+# data quality notes leave the page (they go to build/data_quality.txt)
+sub("""  <div class="note-bar warn" id="e-dq" style="display:none;"></div>\n""", '')
+resub(r"  const dq = document\.getElementById\('e-dq'\);\n.*?DQ\.join\('<br>'\);\n\n", '')
+resub(r"const DQ=/\*DQ\*/\[\];\n", '')
+sub("""          (e[10] ? '<span class="sub">' + fmt(e[10]) + ' discount already in the total</span>' : '') + '</td>' +""", """          '</td>' +""")
+sub("if (!(f & 1)) o.push('contract unsigned');", "if (!(f & 1)) o.push('contract not signed');")
+sub("o.push('not yet executed');", "o.push('not yet held');")
+sub("o.push('balance outstanding or not closed out');", "o.push('balance due or not closed out');")
+h = h.replace('&mdash;', '&ndash;')
+resub(r'<footer>\n  Built from the Tripleseat exports dated /\*SNAPLABEL\*/\..*?\n</footer>',
+      """<footer>
+  Triple Seat data as of /*SNAPLABEL*/. Estimates from event records, not a statement of amounts owed. Final commission is set by the Company after events close.
+</footer>""")
+sub('Tripleseat snapshot /*SNAPLABEL*/', 'Triple Seat data as of /*SNAPLABEL*/')
+
+
+# ---- no stage definitions on the page (Marwah, Dec 6 2026: "we all know definitions"); actionable hints stay ----
+sub('    &bull; Qualified means closed and paid in full. Contracted means signed but not yet held or paid. Tentative means the contract is out for signature. Only qualified revenue pays commission.<br>\n', '')
+sub("""      s:'Counts once the event is held and paid in full' },""", """      s:'' },""")
+sub("""s: catList.filter(e => st(e) === 2).length + ' events run and paid in full' },""", """s: catList.filter(e => st(e) === 2).length + ' events' },""")
+sub("""    { l:'Contracted catering', v:fmt(catC + catT), s:'Counts once those events run and collect' },""", """    { l:'Contracted catering', v:fmt(catC + catT), s:'' },""")
+sub("""  if (!(f & 1)) o.push('contract not signed');
+    if (!(f & 4)) o.push('not yet held');
+  else if (!(f & 8)) o.push('balance due or not closed out');""",
+    """  if ((f & 4) && !(f & 1)) o.push('held but contract not signed');
+  else if ((f & 4) && !(f & 8)) o.push('balance due or not closed out');""")
+
+for leftover in ('coQualified', 'coProj', 'c-booker-table', 'c-chart', 'Courtney', 'OWNERS[e[3]]', 'teamQ', 'teamP', 'teamProj', 'C.qPct', 'DQ', 'r-liq', 'c-liq', 'e-dq', 'Attribution'):
     if leftover == 'OWNERS[e[3]]':
         continue                       # the events table still prints the booker; OWNERS is Addie only
     assert not re.search(r'(?<![\w.])' + re.escape(leftover) + r'(?!\w)', h), f'{leftover} still in the template'

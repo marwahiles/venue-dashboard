@@ -4,7 +4,7 @@ Usage:
   python3 commissions/rebekah/build.py <export_dir> <snapshot YYYY-MM-DD>
         [--template commissions/rebekah/site/index.html]
         [--out commissions/rebekah/build/index.html]
-        [--floor YEAR]           (scope floor; default = snapshot year, RULES.md section 6)
+        [--floor YEAR]           (scope floor; default 2026 until 2027-04-01, then the snapshot year)
         [--json payload.json]    (also write the payload and build facts as JSON)
 
 The page is the last published tracker with only its data constants (VENUES, EV,
@@ -17,6 +17,8 @@ from collections import Counter
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import page_copy  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OWNER = 'Rebekah Wesley'
 CANCEL_RE = re.compile(r'cancel|postpone|resched|refund|void', re.I)   # shared rule 3
@@ -239,12 +241,7 @@ def patch_template(h):
     if new not in h:
         assert h.count(old) == 1, 'blockers patch anchor missing'
         h = h.replace(old, new, 1)
-    # Tasting count in the Events note comes from the data, not a hardcoded 15.
-    old = "'15 zero-revenue tastings were removed from the source export as noise. Lost business is excluded.'"
-    new = "DROPPED_TASTINGS+' zero-revenue tastings were removed from the source export as noise. Lost business is excluded.'"
-    if old in h:
-        h = h.replace(old, new, 1)
-    assert new in h, 'tasting-note patch missing'
+    # (The Events note wording, including the tasting count, now lives in page_copy.py.)
     # Shared rule 3: retained cancellation revenue is labelled where it appears.
     old = "'<td>'+e[F.NAME]+'<span class=\"sub\">'+VENUES[e[F.VEN]]+(e[F.TYPE]?' &middot; '+e[F.TYPE]:'')+'</span></td>'+\n      '<td><span class=\"pill '"
     new = "'<td>'+e[F.NAME]+'<span class=\"sub\">'+VENUES[e[F.VEN]]+(e[F.TYPE]?' &middot; '+e[F.TYPE]:'')+(e[F.CXL]?' &middot; cancelled, retained amount counted with no deductions':'')+'</span></td>'+\n      '<td><span class=\"pill '"
@@ -271,6 +268,7 @@ def assemble(template, data, snap):
         assert n_before >= 2, f'expected the old snapshot date in header and footer, found {n_before}'
         h = h.replace(long_date(old), long_date(snap))
     h = patch_template(h)
+    h = page_copy.apply(h, long_date(snap))   # wording only, no numbers (Marwah, Dec 6 2026)
     ev = [r + [1 if r[0] and CANCEL_RE.search(r[0]) and r[12] in (1, 2) else 0] if len(r) == 16 else r for r in data['EV']]
     h = sub1(r'const VENUES=\[.*?\];\n', lambda m: 'const VENUES=' + js(data['VENUES']) + ';\n', h, 'VENUES')
     h = sub1(r'const EV=\[.*?\];\n', lambda m: 'const EV=' + js(ev) + ';\n', h, 'EV')
@@ -313,11 +311,14 @@ def main():
     ap.add_argument('snapshot')
     ap.add_argument('--template', default=os.path.join(HERE, 'site', 'index.html'))
     ap.add_argument('--out', default=os.path.join(HERE, 'build', 'index.html'))
-    ap.add_argument('--floor', type=int)
+    ap.add_argument('--floor', type=int, help='scope floor year; default 2026 until 2027-04-01, then the snapshot year')
     ap.add_argument('--json')
     a = ap.parse_args()
     snap = date.fromisoformat(a.snapshot)
-    data = build(a.export_dir, snap, a.floor or snap.year)
+    # Marwah, Dec 6 2026: keep 2026 visible into January while December 2026 events close and Q4 is paid.
+    floor = a.floor or (2026 if snap < date(2027, 4, 1) else snap.year)
+    print(f'scope floor: {floor}')
+    data = build(a.export_dir, snap, floor)
     for l in data['log']:
         print(l)
     fl = data['flags']

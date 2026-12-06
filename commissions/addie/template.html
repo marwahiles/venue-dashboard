@@ -101,7 +101,7 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   <div class="header-row">
     <div>
       <h1>Addie Ford</h1>
-      <p>Commission tracker &middot; The Astorian, Le Tesserae &amp; Aperitivo &middot; Tripleseat snapshot /*SNAPLABEL*/ &middot; <span id="hdr-terms">2026 plan terms</span></p>
+      <p>Commission tracker &middot; The Astorian, Le Tesserae &amp; Aperitivo &middot; Triple Seat data as of /*SNAPLABEL*/ &middot; <span id="hdr-terms">2026 plan terms</span></p>
     </div>
   </div>
   <div class="nav-row">
@@ -118,14 +118,10 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   </div>
 
   <div class="note-bar">
-    <strong>Qualified revenue:</strong> the event grand total, less sales tax, less the credit card fee, less any event planner fee, less 5.36% of beverage for the mixed beverage tax. This is the method used to calculate the payout. Discounts are already reflected in the grand total and are not deducted again. Staffing, third party rentals and consulting packages are part of the event package and stay in. For 2026 and 2027 the salespeople are credited for venue-only events and for venue plus catering events alike, so catering stays in as well. Planner fees are not in the export and are not deducted, so the figures run slightly high.<br>
-    <strong>Attribution:</strong> events are Addie's where she is the booking owner in Tripleseat, whether the booking is venue only or venue plus catering. There is no documented rule for splitting Le Tesserae and Aperitivo events between the two venue salespeople, so this is an assumption.<br>
-    <strong>Status:</strong>
-    &nbsp;<span class="pill pc">Qualified</span> Closed in Tripleseat, paid in full, event executed (paid in full covers the deposit condition) &middot;
-    <span class="pill pd">Contracted</span> Definite or Closed (contract and deposit together), not yet run or collected &middot;
-    <span class="pill pp">Tentative</span> contract out for signature. Only qualified revenue pays commission.<br>
-    <strong>Cancellations and corrections:</strong> a cancelled event that is Closed or Definite counts at the amount the client forfeited, with no deductions. A cancelled event still Tentative is left out until it is marked Lost. Where Tripleseat holds extra proposals on a signed event, the event counts at the signed contract, the same correction the leadership dashboards use.<br>
-    <strong>Projection:</strong> &nbsp;an estimate. Qualified and contracted count at 100%, tentative at 90%.
+    <strong>How it's counted</strong><br>
+    &bull; Qualified revenue: the grand total, less sales tax, the card fee and 5.36% of beverage (the mixed beverage tax). Catering counts. Planner fees aren't in Triple Seat, so figures run slightly high.<br>
+    &bull; Projection: qualified plus contracted, plus 90% of tentative.<br>
+    &bull; Cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.
   </div>
 
   <div class="kpi-grid" id="r-kpis"></div>
@@ -143,7 +139,6 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
         <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
         <span><span class="lmark"></span>Today</span>
       </div>
-      <p class="sub" id="r-liq" style="margin-top:11px;"></p>
     </div>
   </div>
 
@@ -195,7 +190,7 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   <div class="note-bar">
     <strong>Team commission:</strong>
     &nbsp;<span id="c-team-note"></span><br>
-    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues (including catering on combined venue invoices), plus Jackson &amp; Company catering billed separately for events at our venues, net of sales tax and card fees. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.
+    <strong>Company revenue:</strong> every event at our three venues plus Jackson &amp; Company catering held there, counted the same way as yours.
   </div>
 
   <div class="kpi-grid" id="c-kpis"></div>
@@ -209,9 +204,8 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
       </div>
       <div class="legend" style="margin-top:12px;margin-bottom:0;">
         <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
-        <span><span class="ldot" style="background:#378ADD;"></span>Projected at year end (contracted, tentative at 90%)</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Projected at year end</span>
       </div>
-      <p class="sub" id="c-liq" style="margin-top:11px;"></p>
     </div>
   </div>
 
@@ -227,15 +221,13 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
     <div class="btn-group" id="e-status-btns"></div>
   </div>
 
-  <div class="note-bar warn" id="e-dq" style="display:none;"></div>
   <div class="card">
     <div class="table-scroll"><table id="e-table"></table></div>
   </div>
 </div>
 
 <footer>
-  Built from the Tripleseat exports dated /*SNAPLABEL*/. Terms per the 2026 compensation letter of June 26, 2026 (with the liquor tax ruling of August 2026) and the 2027 compensation letter of October 30, 2026. 2028 is shown on 2027 terms until a 2028 letter exists. Planner fees are not in the export, so figures run slightly high where one applies.<br>
-  Working estimates from event records, not a statement of amounts owed. Final commission is determined by the Company after events are closed out and reconciled.
+  Triple Seat data as of /*SNAPLABEL*/. Estimates from event records, not a statement of amounts owed. Final commission is set by the Company after events close.
 </footer>
 
 </div>
@@ -249,7 +241,6 @@ const EV=/*EV*/[];
    t tentative, p projected (tentative at 90%). From commissions/company.py, the same figure on every tracker
    (venue exports plus Jackson & Company catering billed separately at our venues). No company dollars (rule 1). */
 const CO=/*CO*/{};
-const DQ=/*DQ*/[];
 
 
 /* ─── plan terms ────────────────────────────────────────────── */
@@ -259,14 +250,14 @@ const TEAM_RATE = 0.005, NEW_CLIENT_RATE = 0.02;
    October 30, 2026 letter. 2028 falls back to 2027 terms until a letter exists. */
 const PLAN = {
   2026: { co: 6500000,  gate: false, label: '2026 plan terms',
-          payout: 'Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment.',
-          teamNote: '0.5% on qualified company revenue above $6,500,000, paid to each rep even if they miss their personal quota.' },
+          payout: 'Paid in Q1 2027, to employees still active at payout.',
+          teamNote: '0.5% of company qualified revenue above $6,500,000, paid even if you miss your own quota.' },
   2027: { co: 10500000, gate: true, label: '2027 plan terms',
-          payout: 'Paid twice a year: the last payday of July 2027 for revenue above quota that has qualified by June 30 (nothing in July if quota is not yet met), and the last payday of January 2028 for the rest. Only to employees still active on the payout date. Cancelled, refunded or discounted events may be recovered from a later payment.',
-          teamNote: '0.5% on qualified company revenue above $10,500,000, and only if the rep has also met their own $2,000,000 quota. Company revenue includes Jackson &amp; Company catering billed separately for events at our venues, and the percentages here include it.' },
-  2028: { co: 10500000, gate: true, label: '2027 plan terms assumed (no 2028 letter yet)',
-          payout: 'No 2028 letter yet. Shown on 2027 terms: paid twice a year, only to employees still active on the payout date.',
-          teamNote: '0.5% on qualified company revenue above $10,500,000, only if the rep has met their own quota. 2027 terms assumed until a 2028 letter exists.' }
+          payout: 'Paid twice a year: late July 2027 for revenue above quota qualified by June 30, and late January 2028 for the rest. Only to employees active on the payout date.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' },
+  2028: { co: 10500000, gate: true, label: '2027 plan terms (no 2028 letter yet)',
+          payout: 'No 2028 letter yet. Shown on 2027 terms.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' }
 };
 const plan = y => PLAN[y] || PLAN[2027];
 const YEARS = [{label:'2026',v:2026},{label:'2027',v:2027},{label:'2028',v:2028}];
@@ -313,9 +304,8 @@ function st(e) {                      // 2 qualified, 1 contracted, 0 tentative
 }
 function blockers(e) {
   const f = e[11], o = [];
-  if (!(f & 1)) o.push('contract unsigned');
-    if (!(f & 4)) o.push('not yet executed');
-  else if (!(f & 8)) o.push('balance outstanding or not closed out');
+  if ((f & 4) && !(f & 1)) o.push('held but contract not signed');
+  else if ((f & 4) && !(f & 8)) o.push('balance due or not closed out');
   return o;
 }
 const yrOf   = e => +e[5].slice(0,4);
@@ -395,11 +385,11 @@ function renderRep() {
         : (rYr > 2026 ? 'Nothing qualifies until events run' : 'Year complete') },
     { l: s.qualified > QUOTA ? 'Above quota' : 'Gap to quota',
       v: fmt(s.qualified > QUOTA ? over : QUOTA - s.qualified),
-      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Nothing pays on the individual track until this reaches zero' },
+      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Commission starts once this reaches zero' },
     { l:'Contracted, not qualified', v:fmt(s.contracted),
-      s:'Signed and deposited. Counts once the event runs and the client pays in full' },
+      s:'' },
     { l:'Projected commission', v:fmt(projComm),
-      s: fmt(earned) + ' earned so far &middot; individual commission; team commission is shown as a percentage on the Company tab &middot; projection assumes contracted collects in full and tentative converts at 90%' }
+      s: fmt(earned) + ' earned so far. Team commission is on the Company tab' }
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
 
@@ -412,14 +402,6 @@ function renderRep() {
     '<div class="rail-seg" style="width:' + pT + '%;background:#EF9F27;"></div>' +
     (frac > 0 && frac < 1 ? '<div class="rail-mark" style="left:' + (frac*100) + '%;"></div>' : '');
 
-  const bevAll = sum(list, e => bev(e));
-  const liqAll = sum(list, e => liqTax(e));
-  const bevQ   = sum(list.filter(e => st(e) === 2), e => bev(e));
-  const liqQ   = sum(list.filter(e => st(e) === 2), e => liqTax(e));
-  document.getElementById('r-liq').innerHTML =
-    'Liquor tax removed from qualified revenue: <strong style="color:#1a1a18;font-weight:500;">' + fmt(liqQ) +
-    '</strong> on ' + fmt(bevQ) + ' of beverage. Across everything on your books this year: ' +
-    fmt(liqAll) + ' on ' + fmt(bevAll) + '.';
 
   // monthly buckets
   const mQ = Array(12).fill(0), mC = Array(12).fill(0), mT = Array(12).fill(0), mN = Array(12).fill(0);
@@ -457,7 +439,7 @@ function renderRep() {
     '<thead><tr><th>Month</th><th class="num">Events</th><th class="num">Qualified</th>' +
     '<th class="num">Contracted</th><th class="num">Tentative</th>' +
     '<th class="num">Cumulative qualified</th>' +
-    '<th class="num">Cumulative projected<span class="sub" style="font-weight:400;">incl. definites, tentative &times;90%</span></th></tr></thead><tbody>' +
+    '<th class="num">Cumulative projected<span class="sub" style="font-weight:400;">tentative at 90%</span></th></tr></thead><tbody>' +
     ML.map((m,i) => {
       const crossed = cumP[i] >= QUOTA && (i === 0 || cumP[i-1] < QUOTA);
       return '<tr class="dr"><td>' + m + '</td><td class="num">' + (mN[i] || '<span class="muted">0</span>') +
@@ -483,18 +465,17 @@ function renderRep() {
       d: s.qualified > QUOTA ? fmt(over) + ' above quota &times; 2%' : fmt(QUOTA - s.qualified) + ' short of the $2M threshold',
       v: over * RATE,
       p: projComm,
-      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short at 90% weighting' },
-    { n:'New client bonus', d:'No events flagged as originations yet', v: bonus, p: bonus, pd:'Needs an origination list' },
+      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short' },
+    { n:'New client bonus', d:'None recorded yet', v: bonus, p: bonus, pd:'' },
   ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
     '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
     fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
-    '<tr><td>Team commission<span class="sub">0.5% of qualified company revenue above the ' + coK + ' threshold' +
-      (P.gate ? (teamOK ? '. Your own quota gate is met' : '. Needs your own quota met first') : '. Paid even if you miss your own quota') +
-      '. Shown as a percentage only; the amount is set by the Company at payout</span></td>' +
-    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '<span class="sub">company qualified, of the threshold</span></td>' +
-    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">company projected, of the threshold' +
+    '<tr><td>Team commission<span class="sub">Company progress to the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your quota is met' : '. Needs your own quota met first') : '') + '</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '</td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">' +
       (P.gate && !teamProjOK ? '. Needs your own quota met first' : '') + '</span></td></tr>' +
-    '<tr class="tot"><td>Total<span class="sub">Individual commission and bonus. Team commission is shown as a percentage only</span></td>' +
+    '<tr class="tot"><td>Total<span class="sub">Excludes team commission</span></td>' +
     money(earned, true) + money(projComm + bonus, true) + '</tr></tbody>';
 
   // catering credit, September 2026 onward
@@ -507,13 +488,13 @@ function renderRep() {
   const commNoCat = commOn(weighted - catProj);
   const catLift = projComm - commNoCat;
   document.getElementById('r-cat-kpis').innerHTML = [
-    { l:'Qualified revenue from catering', v:fmt(catQ), s: catList.filter(e => st(e) === 2).length + ' events run and paid in full' },
-    { l:'Contracted catering', v:fmt(catC + catT), s:'Counts once those events run and collect' },
-    { l:'Commission lift from catering', v:fmt(catLift), s: catLift > 0 ? 'Projected at year end. Without catering credit the projection would be ' + fmt(commNoCat) : 'No lift yet at this year\'s projection' }
+    { l:'Qualified revenue from catering', v:fmt(catQ), s: catList.filter(e => st(e) === 2).length + ' events' },
+    { l:'Contracted catering', v:fmt(catC + catT), s:'' },
+    { l:'Commission lift from catering', v:fmt(catLift), s: catLift > 0 ? 'Without catering the projection would be ' + fmt(commNoCat) : 'No lift yet' }
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
   document.getElementById('r-cat-note').innerHTML =
-    (rYr === 2026 ? 'Venue plus catering bookings are credited to the salesperson in full from September 2026. ' : 'Under the 2027 letter you own venue and catering on every event you book; for events booked before January 1, 2027, catering counts where it was on your proposal or contract. ') + 'Catering dollars shown as booked; they sit inside the grand total and go through the same deductions as the rest of the event.';
+    rYr === 2026 ? '' : 'For events booked before January 1, 2027, catering counts where it was on your proposal or contract.';
 
   const byVenue = VENUES.map((_,vi) => sum(list.filter(e => e[4] === vi), e => rv(e)));
   if (charts.rv) charts.rv.destroy();
@@ -538,11 +519,11 @@ function renderCompany() {
   document.getElementById('c-rail-scale').innerHTML = '<span>0%</span><span>50%</span><span>100% = ' + fmtK(P.co) + ' threshold</span>';
 
   document.getElementById('c-kpis').innerHTML = [
-    { l:'Company qualified revenue', v:pct(C.q), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
-    { l:'Company projected at year end', v:pct(C.p), s:'Qualified and contracted in full, tentative at 90%' },
+    { l:'Company qualified revenue', v:pct(C.q), s:'of the ' + fmtK(P.co) + ' threshold' },
+    { l:'Company projected at year end', v:pct(C.p), s:'of the threshold' },
     { l:'Team threshold', v:'$' + P.co.toLocaleString(), s:'0.5% of qualified company revenue above it' },
     { l:'Your quota gate', v: !P.gate ? 'Not required' : qMet ? 'Met' : 'Not yet met',
-      s: !P.gate ? 'The 2026 letter pays team commission even if you miss your own quota'
+      s: !P.gate ? 'Paid even if you miss your own quota'
          : qMet ? 'Your qualified revenue has cleared $2,000,000'
          : 'Team commission needs your own $2,000,000 qualified first' + (pMet ? '. Your projection clears it' : '') }
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
@@ -553,9 +534,6 @@ function renderCompany() {
   document.getElementById('c-rail').innerHTML =
     '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
     '<div class="rail-seg" style="width:' + pP + '%;background:#378ADD;"></div>';
-  document.getElementById('c-liq').innerHTML =
-    'Shown as a percentage of the threshold only, so no company dollar figures appear on this page. ' +
-    'Your team commission is in the earnings ledger on the Commission tab.';
 }
 
 /* ─── events tab ────────────────────────────────────────────── */
@@ -572,10 +550,6 @@ function renderEvents() {
     .filter(e => eStatus === 'all' || st(e) === eStatus)
     .sort((a,b) => a[5] < b[5] ? -1 : 1);
 
-  const dq = document.getElementById('e-dq');
-  dq.style.display = DQ.length ? '' : 'none';
-  dq.innerHTML = '<strong>Data quality notes for Tripleseat</strong> (these do not change anything above):<br>' + DQ.join('<br>');
-
   const pills = ['<span class="pill pp">Tentative</span>','<span class="pill pd">Contracted</span>','<span class="pill pc">Qualified</span>'];
   const total = sum(list, e => rv(e));
 
@@ -585,14 +559,14 @@ function renderEvents() {
     (list.length ? list.map(e => {
       const b = blockers(e);
       return '<tr class="dr"><td class="num" style="text-align:left;">' + e[5] + '</td>' +
-        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&mdash;') + '</span></td>' +
+        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&ndash;') + '</span></td>' +
         '<td>' + OWNERS[e[3]] + '</td><td>' + VENUES[e[4]] + '</td>' +
-        '<td>' + (e[12] || '<span class="muted">&mdash;</span>') + '</td>' +
+        '<td>' + (e[12] || '<span class="muted">&ndash;</span>') + '</td>' +
         '<td class="num">' + fmt(e[6]) + (e[7] ? '<span class="sub">incl. ' + fmt(e[7]) + ' sales tax</span>' : '') + '</td>' +
         '<td class="num">' + fmt(rv(e)) +
           (liqTax(e) ? '<span class="sub">less ' + fmt(liqTax(e)) + ' liquor tax</span>' : '') +
           (e[8] ? '<span class="sub">less ' + fmt(e[8]) + ' card fee</span>' : '') +
-          (e[10] ? '<span class="sub">' + fmt(e[10]) + ' discount already in the total</span>' : '') + '</td>' +
+          '</td>' +
         '<td>' + pills[st(e)] + (b.length ? '<span class="sub">' + b.join(', ') + '</span>' : '') +
         (e[13] ? '<span class="sub">' + e[13] + '</span>' : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="8" style="text-align:center;padding:30px;color:#b4b2a9;">No events match these filters.</td></tr>') +

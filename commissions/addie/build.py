@@ -6,7 +6,7 @@ Usage: python3 build.py <export folder> <snapshot YYYY-MM-DD> [out.html]
 
 Reads the Astorian and Le Tesserae events exports (found by content), computes every booker's events under
 RULES.md + SHARED_RULES.md (tracker.py), and fills template.html with Addie's rows only, the company's progress
-to the team threshold as percentages, and the data quality notes.  Then checks the page for privacy (rule 1).
+to the team threshold as percentages.  Data quality notes go to build/data_quality.txt, not the page.  Then checks the page for privacy (rule 1).
 """
 import html, json, os, re, sys
 from datetime import date
@@ -29,7 +29,7 @@ co_page = {y: {k: co[y][k] for k in ('q', 'c', 't', 'p')} for y in T.YEARS}   # 
 h = open(os.path.join(HERE, 'template.html')).read()
 J = lambda o: json.dumps(o, separators=(',', ':'), ensure_ascii=False)
 for ph, val in (('/*EV*/[]', J([T.page_row(e) for e in mine])), ('/*CO*/{}', J(co_page)),
-                ('/*DQ*/[]', J([html.escape(s) for s in dq])), ('/*SNAPISO*/', snap.isoformat())):
+                ('/*SNAPISO*/', snap.isoformat())):
     assert h.count(ph) == 1, ph
     h = h.replace(ph, val)
 assert h.count('/*SNAPLABEL*/') == 2
@@ -51,9 +51,13 @@ assert all(r[3] == 0 for r in json.loads(h[h.index('const EV=') + 9:h.index(';\n
 
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 open(out, 'w').write(h)
+# data quality notes are for Marwah, not the salesperson: written beside the page, never into it or into site/
+dq_path = os.path.join(os.path.dirname(os.path.abspath(out)), 'data_quality.txt')
+assert os.path.basename(os.path.dirname(os.path.abspath(dq_path))) != 'site'
+open(dq_path, 'w').write(f'Addie Ford tracker, Triple Seat data as of {label}\n' + ''.join(f'- {s}\n' for s in dq))
 
 # ---- summary for the weekly note ---------------------------------------------------------------------------
-print(f'{out}: snapshot {label}, {len(mine)} of Addie\'s events, {len(dq)} data quality notes, privacy check passed')
+print(f'{out}: snapshot {label}, {len(mine)} of Addie\'s events, privacy check passed; {len(dq)} data quality notes in {dq_path}')
 for y in T.YEARS:
     s = T.split([e for e in mine if e['date'][:4] == str(y)])
     p = T.project(s)
