@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Emily McDonald &middot; Commission Tracker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+.page { max-width: 1140px; margin: 0 auto; padding: 1.5rem; }
+
+header { margin-bottom: 1.5rem; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+header h1 { font-size: 21px; font-weight: 500; color: #1a1a18; }
+header p  { font-size: 12px; color: #73726c; margin-top: 3px; }
+
+.nav-row { display: flex; gap: 6px; margin-top: 1rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); padding-bottom: 0; flex-wrap: wrap; }
+.nav-btn { padding: 8px 20px; font-size: 13px; border: none; background: transparent; color: #73726c; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: all 0.15s; }
+.nav-btn.active { color: #1a1a18; border-bottom-color: #1a1a18; font-weight: 500; }
+.nav-btn:hover:not(.active) { color: #1a1a18; }
+
+.section { display: none; padding-top: 1.25rem; }
+.section.active { display: block; }
+
+.top-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn-group-label { font-size: 11px; color: #b4b2a9; text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+
+.venue-btn, .yr-btn {
+  padding: 6px 16px; font-size: 13px; border-radius: 8px;
+  border: 0.5px solid #bbb; background: #fff; color: #73726c;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.venue-btn.active { background: #dbeafe; color: #1e40af; border-color: transparent; font-weight: 500; }
+.yr-btn.active    { background: #f0efe9; color: #1a1a18; border-color: #888; font-weight: 500; }
+button:hover:not(.active) { background: #f0efe9; }
+
+.note-bar { background: #edecea; border-radius: 8px; padding: 9px 14px; margin-bottom: 1.25rem; font-size: 12px; color: #73726c; line-height: 1.6; }
+.note-bar strong { color: #1a1a18; font-weight: 500; }
+.note-bar.warn { background: #fef3c7; color: #78350f; }
+.note-bar.warn strong { color: #78350f; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-card { background: #edecea; border-radius: 8px; padding: 1rem; }
+.kpi-label { font-size: 12px; color: #73726c; margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: #1a1a18; line-height: 1.2; }
+.kpi-sub   { font-size: 12px; color: #b4b2a9; margin-top: 3px; line-height: 1.45; }
+
+.card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.card-pad { padding: 14px 16px; }
+.two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+.card-sm { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #73726c; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.ldash { width: 14px; height: 0; border-top: 2px dashed #1a1a18; display: inline-block; flex-shrink: 0; }
+.lmark { width: 2px; height: 12px; background: #1a1a18; display: inline-block; flex-shrink: 0; }
+.lline { width: 14px; height: 0; border-top: 2px solid #1a1a18; display: inline-block; flex-shrink: 0; }
+.chart-h { position: relative; width: 100%; height: 250px; }
+.chart-sm { position: relative; width: 100%; height: 195px; }
+
+.stage-lbl { font-size:11px;font-weight:500;color:#73726c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px; }
+
+/* quota rail */
+.rail-wrap { margin-bottom: 4px; }
+.rail { position: relative; height: 26px; background: #edecea; border-radius: 6px; display: flex; overflow: hidden; }
+.rail-seg { height: 100%; transition: width .5s cubic-bezier(.22,1,.36,1); }
+.rail-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1a1a18; }
+.rail-scale { display: flex; justify-content: space-between; font-size: 11px; color: #b4b2a9; margin-top: 6px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 500; color: #73726c; text-align: left; padding: 8px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.1); white-space: nowrap; }
+td { font-size: 13px; color: #1a1a18; padding: 9px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.dr:hover td { background: #f5f4f0; }
+tr.tot td { font-weight: 500; background: #f5f4f0; border-top: 0.5px solid rgba(0,0,0,0.12); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 11.5px; color: #b4b2a9; display: block; margin-top: 2px; line-height: 1.35; }
+
+.pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 1px; white-space: nowrap; }
+.pc { background:#dcfce7;color:#14532d; } .pd { background:#dbeafe;color:#1e3a5f; }
+.pp { background:#fef3c7;color:#78350f; } .pl { background:#f0efe9;color:#444441; }
+
+.up   { color:#0f6e56;font-size:12px;font-weight:500; }
+.down { color:#73726c;font-size:12px; }
+.muted { color:#b4b2a9; }
+
+footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-height:1.6; }
+
+.rail-row { margin-bottom: 18px; }
+.rail-head { display:flex; justify-content:space-between; align-items:baseline; font-size:13px; margin-bottom:6px; gap:10px; flex-wrap:wrap; }
+.rail-head b { font-weight:500; }
+.chk { font-size:12px; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.chk.ok { background:#dcfce7; color:#14532d; } .chk.no { background:#f0efe9; color:#73726c; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Emily McDonald</h1>
+      <p>Commission tracker &middot; Aperitivo &amp; Parlor at Hawthorne &middot; Tripleseat snapshot December 1, 2026 &middot; 2026 plan terms</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn active" onclick="setSection('rep',this)">Commission</button>
+    <button class="nav-btn" onclick="setSection('events',this)">Events</button>
+  </div>
+</header>
+
+<!-- ===================== COMMISSION ===================== -->
+<div id="sec-rep" class="section active">
+  <div class="top-controls">
+    <div class="btn-group" id="r-yr-btns"></div>
+    <div class="btn-group" id="r-per-btns"></div>
+  </div>
+
+  <div class="note-bar">
+    <strong>How you earn:</strong> 2% on combined Aperitivo and Parlor qualified revenue above $850,000, once Aperitivo reaches $500,000 and Parlor reaches $350,000.<br>
+    <strong>What counts:</strong> events you lead that have run and been paid in full, net of sales tax, card fees and beverage tax. Projections count signed events at 100% and tentatives at 90%.
+    &nbsp;<span class="pill pc">Qualified</span> <span class="pill pd">Contracted</span> <span class="pill pp">Tentative</span>
+  </div>
+
+  <div class="note-bar" id="r-credit" style="background:#e8f3ee;color:#14532d;"></div>
+  <div class="note-bar warn" id="r-period-note"></div>
+
+  <div class="kpi-grid" id="r-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Progress to the three thresholds</div>
+      <div id="r-rails"></div>
+      <div class="legend" style="margin-top:14px;margin-bottom:0;">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lmark"></span>Today</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Revenue by event month, Aperitivo and Parlor combined</div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lline"></span>Cumulative projected (right axis)</span>
+        <span><span class="ldot" style="background:#D3D1C7;"></span>Even pace to $850K (right axis)</span>
+      </div>
+      <div class="chart-h"><canvas id="r-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-sm" style="margin-bottom:1.25rem;">
+      <div class="stage-lbl">Earnings ledger</div>
+      <table id="r-ledger"></table>
+      <p class="sub" style="margin-top:12px;">Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment. Management may, at its discretion, reduce either venue minimum, particularly while Parlor is getting established.</p>
+    </div>
+</div>
+
+<!-- ===================== EVENTS ===================== -->
+<div id="sec-events" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="e-yr-btns"></div>
+  </div>
+  <div class="top-controls">
+    <div class="btn-group" id="e-venue-btns"></div>
+    <div class="btn-group" id="e-status-btns"></div>
+  </div>
+  <div class="card">
+    <div class="table-scroll"><table id="e-table"></table></div>
+  </div>
+</div>
+
+<footer>
+  Built from the Tripleseat export of December 1, 2026. 2026 terms per the compensation letter of August 9, 2026, signed August 10, 2026. 2027 assumes the same terms, pending the 2027 letter.<br>
+  Working estimates from event records, not a statement of amounts owed. The letter also requires that each event meets profitability requirements, is properly recorded in CRM and is not an internal company event, none of which can be fully checked from the export. Final commission is determined by the Company after events are closed out and reconciled.
+</footer>
+
+</div>
+
+<script>
+/* Venues: 0 Aperitivo, 1 Parlor at Hawthorne, 2 outside plan (Le Tesserae).
+   Row: id, name, contact, venue, event date, beverage, grand total, sales tax,
+   credit card fee (export column "Other"), discount memo, status flags, source,
+   amount due, booked (created) date, closed-out date, guests. */
+const VENUES = ['Aperitivo', 'Parlor at Hawthorne', 'Aperitivo'];   // Le Tesserae rooms shown and counted as Aperitivo (same building)
+const EV = [["476", "Fayha Khimani Aperitivo Event", "Fayha Khimani", 0, "2026-01-17", 2348.99, 8035.74, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-12-02", "2026-01-20", 85], ["523", "Cerris Systems Client Event - Aperitivo", "Callie Branum", 0, "2026-03-08", 9048.32, 20790.54, 704.55, 625.47, 0.0, 31, "", 0.0, "2026-01-20", "2026-03-09", 60], ["527", "Dylan Riola Baby Shower - Aperitivo", "Dylan Riola", 0, "2026-03-14", 2913.93, 8086.68, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-11-11", "2026-03-17", 65], ["552", "Junaid Gilani Private Event - Aperitivo", "Junaid Gilani", 0, "2026-03-29", 7085.0, 13965.81, 404.25, 351.56, 0.0, 31, "", 0.0, "2025-12-30", "2026-03-31", 95], ["556", "Roosevelt Holmes Surprise Birthday - Aperitivo", "Roosevelt Holmes", 0, "2026-04-04", 1467.0, 6696.29, 288.75, 257.54, 0.0, 31, "", 0.0, "2026-03-04", "2026-04-07", 50], ["630", "Jason Iype Proposal on Le Tesserae Terrace", "Jason Iype", 2, "2026-05-24", 0.0, 3000.0, 0.0, 0.0, 0.0, 31, "Organic Website", 0.0, "2026-05-08", "2026-05-27", 4], ["651", "Small Girls PR Social Event - Aperitivo", "Sophia Garcia", 0, "2026-06-24", 19855.33, 31108.68, 622.22, 609.97, 0.0, 31, "", 0.0, "2026-05-26", "2026-06-30", 40], ["664", "Engagement Party - Aperitivo", "Holden Oller", 0, "2026-07-11", 207.0, 6696.29, 288.75, 257.54, 0.0, 31, "Tulen Agency", 0.0, "2026-06-25", "2026-07-14", 50], ["691", "Carolina Fernandez Wedding Ceremony", "Carolina Fernandez", 2, "2026-08-23", 650.0, 3750.19, 72.27, 144.24, 8500.0, 31, "Tulen Agency", -0.01, "2026-07-24", "2026-08-26", 40], ["696", "Andrew Lee Terrace Proposal", "Andrew Lee", 0, "2026-08-29", 0.0, 1040.0, 0.0, 40.0, 0.0, 31, "", 0.0, "2026-08-26", "2026-09-01", 2], ["698", "Bryce Thompson Proposal", "Bryce Thompson", 0, "2026-08-30", 0.0, 3420.0, 0.0, 120.0, 0.0, 31, "", 0.0, "2026-07-23", "2026-09-01", 2], ["700", "Evelyn Flores Long Table Dinner - Mosaic Hallway", "Evelyn Flores", 0, "2026-09-02", 760.0, 4150.13, 251.63, 147.0, 635.0, 31, "", 0.0, "2026-04-23", "2026-09-08", 30], ["710", "TotalEnergies Event - Aperitivo", "Briana Cooke", 0, "2026-09-08", 1967.91, 8475.18, 214.91, 256.71, 0.0, 31, "Tulen Agency", 0.0, "2026-08-27", "2026-09-15", 30], ["738", "Candace Metz Photo Session", "Candace Metz", 0, "2026-09-29", 0.0, 520.0, 0.0, 20.0, 0.0, 31, "", 0.0, "2026-09-23", "2026-09-30", 3], ["770", "Basil Hayden Cognac Launch - Aperitivo", "Allison Reynolds", 0, "2026-10-27", 0.0, 7387.71, 315.23, 158.65, 1500.0, 31, "", 0.0, "2026-09-15", "2026-10-28", 25], ["778", "DiscoverU Dinner - Aperitivo", "Lydia Holland", 0, "2026-11-03", 2409.0, 8108.21, 0.0, 118.13, 2550.0, 31, "", 0.0, "2026-08-14", "2026-11-10", 55], ["780", "Random Acts of Kindness - Aperitivo Private Event", "Treveia Dennis", 0, "2026-11-04", 0.0, 4950.75, 0.0, 0.0, 2000.0, 7, "", 1950.75, "2026-10-08", "", 100], ["782", "Soho House Dinner - Aperitivo", "Paige Samuels", 0, "2026-11-05", 2655.0, 7482.88, 395.18, 258.0, 0.0, 31, "", 0.0, "2026-09-15", "2026-11-11", 30], ["785", "Iyeshia Hood Baby Shower", "Iyeshia Hood", 0, "2026-11-08", 2702.0, 9014.25, 404.25, 0.0, 0.0, 31, "Tulen Agency", 0.0, "2026-07-22", "2026-11-10", 55], ["789", "TotalEnergies Happy Hour", "Maricella Ovalle", 0, "2026-11-11", 2756.0, 15646.47, 732.44, 304.09, 0.0, 31, "", 0.0, "2026-10-22", "2026-11-13", 100], ["801", "Shell Private Event - Aperitivo", "Beatriz Espinal", 0, "2026-11-18", 8098.4, 21531.34, 1121.46, 0.0, 0.0, 31, "", 0.0, "2026-10-13", "2026-11-24", 150], ["823", "J2Resources Holiday Party - Aperitivo", "Brenda Gonzalez", 0, "2026-12-02", 1875.0, 14228.29, 606.79, 269.85, 0.0, 3, "", 7212.19, "2026-08-19", "", 100], ["836", "DarkVision End of Year Party - Aperitivo", "Mary Hernandez", 0, "2026-12-09", 3961.0, 13015.31, 586.16, 0.0, 0.0, 3, "", 6576.56, "2026-09-21", "", 40], ["844", "The Chirados Tasting - Aperitivo", "Robin Morgan", 0, "2026-12-15", 0.0, 0.0, 0.0, 0.0, 0.0, 3, "", 0.0, "2026-11-18", "", 3], ["845", "Garden Church Holiday Party - Aperitivo", "Jay Ferguson", 0, "2026-12-15", 2530.0, 11164.79, 490.88, 218.91, 0.0, 3, "", 11164.79, "2026-11-30", "", 75], ["846", "Skin Lab Holiday Party - Aperitivo", "Janai Paz", 0, "2026-12-16", 5665.0, 13087.93, 701.25, 86.68, 0.0, 3, "", 6500.61, "2026-09-11", "", 56], ["850", "Jamie's Hope Angel Tree Celebration - Mosaic Hall", "Christian Levesque", 0, "2026-12-17", 300.0, 3011.8, 123.75, 59.05, 2800.0, 3, "", 1476.37, "2026-11-13", "", 60], ["859", "Jazmine's Dinner in the Dark - Mosaic Hall", "Jazmine Staten", 0, "2026-12-20", 1402.5, 3990.0, 250.8, 0.0, 0.0, 3, "", 1995.0, "2026-09-25", "", 15], ["875", "Kiran Dawood Bridal Shower - Aperitivo", "Kiran Dawood", 0, "2027-01-16", 1792.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-09-14", "", 60], ["884", "Jentry Kelley Holiday Party", "Jentry Kelley", 0, "2027-01-19", 1700.0, 9022.5, 412.5, 0.0, 0.0, 3, "", 4511.25, "2026-10-21", "", 60], ["885", "Robin Morgan Wedding - Aperitivo", "Robin Morgan", 0, "2027-01-23", 1065.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-02", "", 50], ["917", "Jennifer Morales Wedding Reception", "Jennifer Morales", 0, "2027-02-26", 2.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-16", "", 65], ["1035", "Fabie Wedding Reception - Mosaic Hall", "Fabie Viliere", 0, "2027-07-12", 493.0, 3888.0, 198.0, 0.0, 0.0, 3, "", 2916.0, "2026-11-17", "", 30]];
+
+/* All-booker Aperitivo figures for 2026 from the same export, for comparison only */
+const AP_ALL = { events: 37, revenue: 344299, avg: 9305, median: 7642, guests: 58 };
+const PARLOR_EVENT = 6000;      // 50-person buffet lunch reference price
+const CLOSE_P90 = 28;           // 90% of events close out within 28 days of the event date
+
+/* ─── plan terms ─── */
+const COMBINED = 850000, MIN_AP = 500000, MIN_PA = 350000, RATE = 0.02;
+const W_TENT = 0.90;
+const BEV_TAX = 0.80 * 0.067;
+const EFFECTIVE = '2026-08-09';
+const SNAPSHOT = new Date('2026-12-01T00:00:00');
+const ML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const PERIODS = {
+  full:   { label:'All 2026 events',            note:'Counting every event dated in 2026, matching the letter\'s references to the "2026 calendar year".' },
+  held:   { label:'Events held from Aug 9',     note:'Counting only events that took place on or after August 9, the date the letter took effect.' },
+  booked: { label:'Events booked from Aug 9',   note:'Counting only events booked (created in Tripleseat) on or after August 9, regardless of event date.' }
+};
+
+let yr = 2026, per = 'full', eYr = 2026, eVenue = 'all', eStatus = 'all';
+let charts = {};
+
+const fmt  = v => '$' + Math.round(v).toLocaleString();
+const fmtK = v => v >= 1000000 ? '$' + (v/1000000).toFixed(2) + 'M'
+               : v >= 1000 ? '$' + Math.round(v/1000) + 'K' : '$' + Math.round(v);
+const sum  = (a, f) => a.reduce((t,x) => t + f(x), 0);
+const monOf = e => +e[4].slice(5,7) - 1;
+const yrOf  = e => +e[4].slice(0,4);
+
+function liqTax(e) { return e[5] * BEV_TAX; }
+function rv(e) { return Math.max(0, e[6] - e[7] - e[8] - liqTax(e)); }
+function st(e) {
+  const f = e[10];
+  if ((f & 31) === 31) return 2;
+  if ((f & 3) === 3)   return 1;
+  return 0;
+}
+function blockers(e) {
+  const f = e[10], o = [];
+  if (!(f & 1)) o.push('contract unsigned');
+  if (!(f & 2)) o.push('no deposit recorded');
+  if (!(f & 4)) o.push('not yet executed');
+  else if (!(f & 8)) o.push('balance outstanding');
+  else if (!(f & 16)) o.push('paid but not closed out in Tripleseat');
+  return o;
+}
+function split(list) {
+  const b = [0,0,0];
+  list.forEach(e => { b[st(e)] += rv(e); });
+  return { tentative:b[0], contracted:b[1], qualified:b[2] };
+}
+const expected = s => s.qualified + s.contracted + s.tentative * W_TENT;   // same as team dashboards
+const project  = s => s.qualified + s.contracted + s.tentative * W_TENT;
+function commission(ap, pa) {
+  const c = ap + pa;
+  return (c >= COMBINED && ap >= MIN_AP && pa >= MIN_PA) ? (c - COMBINED) * RATE : 0;
+}
+function lateRisk(e) {          // contracted event whose close-out could land after Dec 31
+  if (st(e) !== 1) return false;
+  const d = new Date(e[4] + 'T00:00:00');
+  const end = new Date(yrOf(e), 11, 31);
+  return (end - d) / 86400000 < CLOSE_P90;
+}
+
+function periodStart() {
+  return (yr === 2026 && per === 'held') ? new Date(EFFECTIVE + 'T00:00:00') : new Date(yr, 0, 1);
+}
+function inPeriod(e) {
+  if (yrOf(e) !== yr) return false;
+  if (yr !== 2026) return true;
+  if (per === 'held')   return e[4] >= EFFECTIVE;
+  if (per === 'booked') return e[13] >= EFFECTIVE;
+  return true;
+}
+function frac() {
+  const s = periodStart(), t = new Date(yr+1, 0, 1);
+  return Math.min(1, Math.max(0, (SNAPSHOT - s) / (t - s)));
+}
+
+function setSection(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  (id === 'rep' ? renderRep : renderEvents)();
+}
+function buildBtns(hostId, items, isOn, onPick, cls, after) {
+  const host = document.getElementById(hostId);
+  host.innerHTML = items.map((it,i) =>
+    '<button class="' + cls + (isOn(it) ? ' active' : '') + '" data-i="' + i + '">' + it.label + '</button>').join('');
+  host.querySelectorAll('button').forEach(b => {
+    b.onclick = () => { onPick(items[+b.dataset.i]); after(); };
+  });
+}
+
+function railHTML(label, s, target, f) {
+  const pQ = Math.min(100, s.qualified / target * 100);
+  const pC = Math.min(100 - pQ, s.contracted / target * 100);
+  const pT = Math.min(100 - pQ - pC, s.tentative / target * 100);
+  const met = s.qualified >= target;
+  return '<div class="rail-row"><div class="rail-head"><span><b>' + label + '</b> &middot; ' + fmt(s.qualified) + ' qualified &middot; ' +
+    fmt(expected(s)) + ' projected, of ' + fmt(target) + '</span><span class="chk ' + (met ? 'ok">Met' : 'no">' + Math.round(expected(s) / target * 100) + '% of goal') + '</span></div>' +
+    '<div class="rail">' +
+    '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
+    '<div class="rail-seg" style="width:' + pC + '%;background:#378ADD;"></div>' +
+    '<div class="rail-seg" style="width:' + pT + '%;background:#EF9F27;"></div>' +
+    (f > 0 && f < 1 ? '<div class="rail-mark" style="left:' + (f*100) + '%;"></div>' : '') +
+    '</div></div>';
+}
+
+/* ─── commission tab ─── */
+function renderRep() {
+  buildBtns('r-yr-btns', [{label:'2026',v:2026},{label:'2027',v:2027}], it => it.v === yr, it => yr = it.v, 'yr-btn', renderRep);
+  const perHost = document.getElementById('r-per-btns');
+  perHost.innerHTML = '';
+
+  const list = EV.filter(inPeriod);
+  const ap = split(list.filter(e => e[3] === 0 || e[3] === 2));   // Le Tesserae counts toward Aperitivo (same building)
+  const pa = split(list.filter(e => e[3] === 1));
+  const s  = split(list);
+  const f = frac();
+  const exp = expected(s);
+  const earned = commission(ap.qualified, pa.qualified);
+  const projComm = commission(project(ap), project(pa));
+  const late = list.filter(lateRisk);
+  const lateAmt = sum(late, rv);
+  const outside = EV.filter(e => yrOf(e) === yr && e[3] === 2);
+
+  let note;
+  if (yr === 2027) {
+    note = '<strong>2027 assumes the same terms as 2026</strong>, pending the 2027 letter. ' + (list.length ? list.length + ' events on the books so far.' : 'No 2027 events on the books yet.') + ' Your events typically book about six weeks out, so 2027 will fill in from late this year.';
+  } else {
+    note = '<strong>2026 plan year:</strong> all events dated in 2026 at Aperitivo and Parlor where you are lead salesperson.' +
+      (late.length ? ' <br><strong>Close-out timing:</strong> ' + late.length + ' December events (' + fmt(lateAmt) + ') run close enough to year end that payment and close-out could land in January. They are counted here by event date.' : '') +
+'';
+  }
+  document.getElementById('r-period-note').innerHTML = note;
+  const apYear = list.filter(e => e[3] === 0);
+  const credit = document.getElementById('r-credit');
+  if (yr === 2026 && apYear.length) {
+    credit.style.display = '';
+    credit.innerHTML = '<strong>You started selling Aperitivo full time in September.</strong> Since then you\'ve signed 18 events worth $132,877, including 8 in October and 6 in November.<br>' +
+      '<strong>Your 2026 so far:</strong> ' + apYear.length + ' of Aperitivo\'s ' + AP_ALL.events + ' events this year, ' +
+      Math.round(sum(apYear, rv) / AP_ALL.revenue * 100) + '% of the venue\'s event revenue across all bookers.';
+  } else credit.style.display = 'none';
+
+  document.getElementById('r-kpis').innerHTML = [
+    { l:'Qualified to date', v:fmt(s.qualified), s: list.filter(e => st(e) === 2).length + ' events run, paid in full and closed out' },
+    { l:'Projected for the year', v:fmt(exp),
+      s: fmt(s.contracted) + ' contracted at 100%' + (s.tentative ? ' &middot; ' + fmt(s.tentative) + ' tentative at 90%' : '') },
+    { l:'Progress to $850K goal', v:Math.round(exp / COMBINED * 100) + '%',
+      s:'Aperitivo at ' + Math.round(expected(ap) / MIN_AP * 100) + '% of $500K &middot; Parlor at ' + Math.round(expected(pa) / MIN_PA * 100) + '% of $350K' },
+    { l:'Projected commission', v:fmt(projComm),
+      s: fmt(earned) + ' earned so far &middot; assumes contracted collects in full and tentative converts at 90%' }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+
+  document.getElementById('r-rails').innerHTML =
+    railHTML('Aperitivo minimum', ap, MIN_AP, f) +
+    railHTML('Parlor minimum', pa, MIN_PA, f) +
+    railHTML('Combined threshold', s, COMBINED, f);
+
+
+
+
+  const mQ = Array(12).fill(0), mC = Array(12).fill(0), mT = Array(12).fill(0), mN = Array(12).fill(0);
+  list.forEach(e => {
+    const m = monOf(e), v = rv(e), k = st(e);
+    if (k === 2) mQ[m] += v; else if (k === 1) mC[m] += v; else mT[m] += v;
+    mN[m]++;
+  });
+  let run = 0; const cumE = ML.map((_,i) => run += mQ[i] + mC[i] + mT[i] * W_TENT);
+  const ps = periodStart(), pe = new Date(yr+1,0,1);
+  const paceLine = ML.map((_,i) => {
+    const t = new Date(yr, i+1, 1);
+    return COMBINED * Math.min(1, Math.max(0, (t - ps) / (pe - ps)));
+  });
+
+  if (charts.r) charts.r.destroy();
+  charts.r = new Chart(document.getElementById('r-chart'), {
+    data: { labels: ML, datasets: [
+      { type:'bar', label:'Qualified',  data:mQ.map(Math.round), backgroundColor:'#185FA5', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Contracted', data:mC.map(Math.round), backgroundColor:'#378ADD', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Tentative',  data:mT.map(Math.round), backgroundColor:'#EF9F27', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'line', label:'Cumulative projected', data:cumE.map(Math.round), yAxisID:'y1', borderColor:'#1a1a18', borderWidth:2, pointRadius:0, tension:.2, order:1 },
+      { type:'line', label:'Even pace to $850K', data:paceLine.map(Math.round), yAxisID:'y1', borderColor:'#D3D1C7', borderWidth:1.8, pointRadius:0, order:2 }
+    ]},
+    options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c => ' ' + c.dataset.label + ': ' + fmtK(c.raw)}} },
+      scales:{
+        x:{ stacked:true, grid:{display:false}, ticks:{font:{size:11},autoSkip:false,maxRotation:0} },
+        y:{ stacked:true, grid:{color:'rgba(0,0,0,0.06)'}, suggestedMax:10000, ticks:{font:{size:11},callback:v=>fmtK(v)} },
+        y1:{ position:'right', grid:{display:false}, min:0, max:COMBINED, ticks:{font:{size:11},callback:v=>fmtK(v)} }
+      } }
+  });
+
+
+
+  const money = (v, big) => '<td class="num" style="font-size:' + (big ? '17px;' : '15px;') +
+    (v > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(v) + '</td>';
+  const why = (a, p) => {
+    const miss = [];
+    if (a + p < COMBINED) miss.push(fmt(COMBINED - a - p) + ' to go to $850K combined');
+    if (a < MIN_AP) miss.push('Aperitivo: ' + fmt(MIN_AP - a) + ' to go');
+    if (p < MIN_PA) miss.push('Parlor: ' + fmt(MIN_PA - p) + ' to go');
+    return miss.length ? miss.join('<br>') : fmt(a + p - COMBINED) + ' above $850K &times; 2%';
+  };
+  document.getElementById('r-ledger').innerHTML =
+    '<thead><tr><th></th><th class="num">Earned to date</th><th class="num">Projected at year end</th></tr></thead><tbody>' +
+    '<tr><td style="min-width:150px;">Individual commission<span class="sub">' + why(ap.qualified, pa.qualified) + '</span></td>' + money(earned) +
+    '<td class="num" style="font-size:15px;' + (projComm > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(projComm) +
+    '<span class="sub">' + why(expected(ap), expected(pa)) + '</span></td></tr>' +
+    '<tr><td>New client bonus<span class="sub">No events flagged as originations yet</span></td>' + money(0) +
+    '<td class="num" style="font-size:15px;color:#b4b2a9;">' + fmt(0) + '<span class="sub">Needs an origination list</span></td></tr>' +
+    '<tr class="tot"><td>Total</td>' + money(earned, true) + money(projComm, true) + '</tr></tbody>';
+
+}
+
+/* ─── events tab ─── */
+function renderEvents() {
+  buildBtns('e-yr-btns', [{label:'2026',v:2026},{label:'2027',v:2027}], it => it.v === eYr, it => eYr = it.v, 'yr-btn', renderEvents);
+  buildBtns('e-venue-btns',
+    [{label:'All venues',v:'all'},{label:'Aperitivo',v:0},{label:'Parlor',v:1}],
+    it => it.v === eVenue, it => eVenue = it.v, 'venue-btn', renderEvents);
+  buildBtns('e-status-btns',
+    [{label:'All',v:'all'},{label:'Qualified',v:2},{label:'Contracted',v:1},{label:'Tentative',v:0}],
+    it => it.v === eStatus, it => eStatus = it.v, 'yr-btn', renderEvents);
+
+  const list = EV.filter(e => yrOf(e) === eYr)
+    .filter(e => eVenue === 'all' || e[3] === eVenue || (eVenue === 0 && e[3] === 2))
+    .filter(e => eStatus === 'all' || st(e) === eStatus)
+    .sort((a,b) => a[4] < b[4] ? -1 : 1);
+  const pills = ['<span class="pill pp">Tentative</span>','<span class="pill pd">Contracted</span>','<span class="pill pc">Qualified</span>'];
+  const counted = list;
+
+  document.getElementById('e-table').innerHTML =
+    '<thead><tr><th>Event date</th><th>Event</th><th>Venue</th><th>Booked</th>' +
+    '<th class="num">Qualified revenue</th><th>Status</th></tr></thead><tbody>' +
+    (list.length ? list.map(e => {
+      const b = blockers(e), out = false;
+      const flags = [];
+      if (e[4] < EFFECTIVE) flags.push('held before Aug 9');
+      if (lateRisk(e)) flags.push('close-out may fall in January');
+      return '<tr class="dr"' + (out ? ' style="opacity:.6;"' : '') + '><td class="num" style="text-align:left;">' + e[4] + '</td>' +
+        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&mdash;') + ' &middot; ' + e[15] + ' guests</span></td>' +
+        '<td>' + VENUES[e[3]] + '<span class="sub">' + (e[11] || '') + '</span></td>' +
+        '<td class="num" style="text-align:left;">' + e[13] + (e[14] ? '<span class="sub">closed ' + e[14] + '</span>' : '') + '</td>' +
+        '<td class="num">' + fmt(rv(e)) +
+          '<span class="sub">' + fmt(e[6]) + ' total, less ' + fmt(e[7] + e[8]) + ' tax and card fee' + (liqTax(e) ? ', less ' + fmt(liqTax(e)) + ' beverage tax' : '') + '</span>' +
+          (e[9] ? '<span class="sub">' + fmt(e[9]) + ' discount already in the total</span>' : '') + '</td>' +
+        '<td>' + pills[st(e)] + (b.length ? '<span class="sub">' + b.join(', ') + (e[12] > 0.01 ? ' (' + fmt(e[12]) + ' due)' : '') + '</span>' : '') +
+        (flags.length ? '<span class="sub">' + flags.join(' &middot; ') + '</span>' : '') +
+        (out ? '<span class="sub">Not counted: Le Tesserae is outside the plan</span>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" style="text-align:center;padding:30px;color:#b4b2a9;">' +
+      (eYr === 2027 ? 'No 2027 events on the books yet.' : eVenue === 1 ? 'No Parlor events on the books yet.' : 'No events match these filters.') + '</td></tr>') +
+    (list.length ? '<tr class="tot"><td colspan="4">' + list.length + ' events' + (counted.length < list.length ? ' &middot; ' + counted.length + ' counted toward the plan' : '') +
+      '</td><td class="num">' + fmt(sum(counted, rv)) + '</td><td></td></tr>' : '') + '</tbody>';
+}
+
+renderRep();
+renderEvents();
+</script>
+</body>
+</html>
