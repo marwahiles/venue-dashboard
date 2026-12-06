@@ -63,7 +63,7 @@ Catering Side, Focusing on 2027, Sales Pipeline, Venue Highlights (trimmed), Jac
 **Premier email**: when an AV event newly signed, draft "Premier AV at Events - as of M.D.YY" to albert@ and senega@premiersoundandlighting.com,
 cc addie@, courtney@, mallory@astorianevents.com, attaching "AV for Premier M.D.YY.docx". Draft only.
 **Survey emails**: one draft per person on the survey list, subject "A quick favor from <venue>", body as the Dec 2 sends,
-links surveymonkey.com/r/astorian, /r/aperitivohtx, /r/jacksonandco (Le Tesserae: use the link from the Dec 2 sends). Draft only.
+links https://www.surveymonkey.com/r/astorian, /r/letesserae, /r/aperitivohtx, /r/jacksonandco (plain links, never the google.com redirect). Draft only.
 
 ## On the 1st of each month
 `ACTUAL_MONTHS_2026` and the Forecast note move automatically from `REFRESH_DATE`. Call out the rolling-average shift in the highlights.
