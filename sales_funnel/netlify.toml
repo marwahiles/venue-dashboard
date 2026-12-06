@@ -1,0 +1,4 @@
+# Netlify site for the sales funnel: set Base directory = sales_funnel. Publishes ONLY sales_funnel/site.
+[build]
+  publish = "site"
+  command = ""

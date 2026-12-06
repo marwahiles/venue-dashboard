@@ -1,0 +1,79 @@
+BEGIN:VCALENDAR
+X-WR-CALNAME:mallory
+BEGIN:VEVENT
+DTSTART:20261118T130000
+SUMMARY:In-Person Tour at Le Tesserae with Ali Reza
+STATUS:CONFIRMED
+ATTENDEE:mailto:alirezamanutd5@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261119T140000
+SUMMARY:In-Person Venue Tour at The Astorian with Jennifer Thomas
+STATUS:CONFIRMED
+ATTENDEE:mailto:jennifer.thomas@thevillageschool.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T110000
+SUMMARY:In-Person Tour at Le Tesserae with Elsa Iseni
+STATUS:CONFIRMED
+ATTENDEE:mailto:d.iseniseni@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T120000
+SUMMARY:In-Person Tour at Le Tesserae with Austin Bruno
+STATUS:CONFIRMED
+ATTENDEE:mailto:austinsbruno@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T120000
+SUMMARY:In-Person Tour at Le Tesserae with Anna Mittra
+STATUS:CONFIRMED
+ATTENDEE:mailto:annamittra3@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T130000
+SUMMARY:In-Person Tour at Le Tesserae with Zahir Amin
+STATUS:CONFIRMED
+ATTENDEE:mailto:zahir.amin@hotmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261125T100000
+SUMMARY:In-Person Venue Tour at The Astorian with Valencia Cardenas
+STATUS:CONFIRMED
+ATTENDEE:mailto:valenc_7@icloud.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T120000
+SUMMARY:In-Person Venue Tour at The Astorian with Ludim Deleon
+STATUS:CONFIRMED
+ATTENDEE:mailto:luricky28@yahoo.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T100000
+SUMMARY:In-Person Tour at Le Tesserae with Anna Maria Johnson
+STATUS:CONFIRMED
+ATTENDEE:mailto:annamariajohnson24@outlook.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T143000
+SUMMARY:In-Person Tour at Le Tesserae with Raven Johnson
+STATUS:CONFIRMED
+ATTENDEE:mailto:ramaya0209@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T120000
+SUMMARY:In-Person Venue Tour at The Astorian with Jackie Xu
+STATUS:CONFIRMED
+ATTENDEE:mailto:xxjaxter@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T140000
+SUMMARY:In-Person Venue Tour at The Astorian with Beth McCorkell
+STATUS:CONFIRMED
+ATTENDEE:mailto:mcfranks31@gmail.com
+END:VEVENT
+END:VCALENDAR

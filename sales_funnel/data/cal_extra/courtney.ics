@@ -1,0 +1,130 @@
+BEGIN:VCALENDAR
+X-WR-CALNAME:courtney
+BEGIN:VEVENT
+DTSTART:20261120T110000
+SUMMARY:In-Person Tour at Le Tesserae with Claire Robinson
+STATUS:CONFIRMED
+ATTENDEE:mailto:crobinson@huntongroup.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261120T130000
+SUMMARY:In-Person Tour at Le Tesserae with Kelsey Parker
+STATUS:CONFIRMED
+ATTENDEE:mailto:kdparker236@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261123T110000
+SUMMARY:In-Person Venue Tour at The Astorian with Alejandra Salinas
+STATUS:CONFIRMED
+ATTENDEE:mailto:alejandra.salinas12@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T110000
+SUMMARY:In-Person Tour at Le Tesserae with Lauren Leck
+STATUS:CONFIRMED
+ATTENDEE:mailto:lmelliottwedding@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261124T130000
+SUMMARY:In-Person Tour at Le Tesserae with Ireon Weaver
+STATUS:CONFIRMED
+ATTENDEE:mailto:ireoncatrice@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261125T120000
+SUMMARY:In-Person Tour at Le Tesserae with Kim C.
+STATUS:CONFIRMED
+ATTENDEE:mailto:kctravel19@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261125T130000
+SUMMARY:In-Person Tour at Le Tesserae with Mellanies Shaw
+STATUS:CONFIRMED
+ATTENDEE:mailto:mspope99@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261128T100000
+SUMMARY:In-Person Venue Tour at The Astorian with Mary Martinez
+STATUS:CONFIRMED
+ATTENDEE:mailto:marymart2022@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261128T110000
+SUMMARY:In-Person Venue Tour at The Astorian with Yolanda Caceres De Ramos
+STATUS:CONFIRMED
+ATTENDEE:mailto:caceresyoly@hotmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261128T120000
+SUMMARY:In-Person Venue Tour at The Astorian with Casey Froehlich
+STATUS:CONFIRMED
+ATTENDEE:mailto:froehlichcasey@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261130T130000
+SUMMARY:In-Person Venue Tour at The Astorian with Vivian Ely
+STATUS:CONFIRMED
+ATTENDEE:mailto:vivian@louisianatravelassociation.org
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T100000
+SUMMARY:Virtual Venue Tour at The Astorian with Rachel Van Buskirk
+STATUS:CONFIRMED
+ATTENDEE:mailto:rachel@roco.org
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261202T123000
+SUMMARY:court out- saturday tour hours
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T140000
+SUMMARY:In-Person Tour at Le Tesserae with Ally Quiroga
+STATUS:CONFIRMED
+ATTENDEE:mailto:ally.quiroga@garygreene.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T150000
+SUMMARY:In-Person Tour at Le Tesserae with Sadaf Chaugle
+STATUS:CONFIRMED
+ATTENDEE:mailto:sadafchaugle.25@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261203T160000
+SUMMARY:In-Person Tour at Le Tesserae with Kristiana McLarty
+STATUS:CONFIRMED
+ATTENDEE:mailto:kbmclarty1@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T103000
+SUMMARY:In-Person Tour at Le Tesserae with Marla Fortner
+STATUS:CONFIRMED
+ATTENDEE:mailto:marla.fortner@sgs.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261204T103000
+SUMMARY:SGS Tour of Le Tesserae
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:marla.fortner@sgs.com
+ATTENDEE:mailto:raquel.mendoza@sgs.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261205T163000
+SUMMARY:In-Person Venue Tour at The Astorian with Brion Brown
+STATUS:CONFIRMED
+ATTENDEE:mailto:brchristal96@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261205T173000
+SUMMARY:In-Person Venue Tour at The Astorian with Rachel Allen
+STATUS:CONFIRMED
+ATTENDEE:mailto:therjacksons@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261206T153000
+SUMMARY:In-Person Venue Tour at The Astorian with Emine Yuksel
+STATUS:CONFIRMED
+ATTENDEE:mailto:emineyuksel207@gmail.com
+END:VEVENT
+END:VCALENDAR

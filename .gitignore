@@ -2,3 +2,7 @@ build/
 data/incoming/*.csv
 __pycache__/
 *.pyc
+sales_funnel/build/
+sales_funnel/pipeline/cal/
+sales_funnel/pipeline/funnel_data_prev.json
+jackson/build/

@@ -1,0 +1,4 @@
+# Netlify site for Jackson & Company: set Base directory = jackson. Publishes ONLY jackson/site.
+[build]
+  publish = "site"
+  command = ""
