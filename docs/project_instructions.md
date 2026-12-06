@@ -256,7 +256,7 @@ const ROLLING_AVG_EXCLUSIONS = {
 
 Lives in the HTML just before `rollingAvgRev`; the pipeline does not touch it.
 
-**Two events are held this way on purpose and must not be flagged as errors:** Jennifer Viana + Alec Folk (LT, 5/16/2026, Closed at $15,000 retained) and Nicole & Alec (LT, 3/5/2027, Closed at $15,000 retained).
+**Four events are held this way on purpose and must not be flagged as errors:** Jennifer Viana + Alec Folk (LT, 5/16/2026, Closed at $15,000 retained), Nicole & Alec (LT, 3/5/2027, Closed at $15,000 retained), Payton and Koby (Astorian, 10/4/2025, Closed at $44,631.99, paid in full and nothing refunded, confirmed by Marwah Dec 6 2026) and Megan King (LT, 4/5/2027, $16,750 retained, nothing refunded, confirmed Dec 6 2026; still Definite in Triple Seat and should be set to Closed, flag only that).
 
 ## Helper functions
 `confRev` = closed_rev + definite_rev · `wtdTent` = round(tentative_rev × TW) · `wtdPros` = round(prospect_rev × PW) · `wtdPipe` = wtdTent + wtdPros · `totWtd` = confRev + wtdPipe · `activeEv` = closed + definite + tentative · `allEv` = adds prospect and lost.
