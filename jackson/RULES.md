@@ -2,6 +2,11 @@
 
 **Last updated: December 6, 2026. Last dashboard build: November 29, 2026 snapshot.**
 
+> **Decisions Dec 6, 2026 (Marwah), these override anything below:**
+> 1. **Venue catering cutoff is August 1, 2026**, the same as the venue dashboard: quoted date (Prospect Date, falling back to Date Created) on or after 2026-08-01 and rooms not Aperitivo-only. The "mid-August / earliest Aug 6" cutoff in Section 3 is retired, so the two dashboards always agree on which catering is Jackson's.
+> 2. **The Event-Level Change Detail document is retired.** The week-over-week diff still runs every week (it feeds the highlights and catches renames and stacked proposals), but its findings go into the highlights doc and the email headline instead of a separate document.
+> 3. **Venue catering is refreshed every Sunday** from the venue events exports in the automated run, so it no longer carries forward.
+
 This is the source of truth for how the Jackson & Company dashboard and its weekly deliverables are built. It is written so someone new could rebuild everything from scratch and match the current output exactly.
 
 ---
