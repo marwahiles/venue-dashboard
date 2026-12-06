@@ -1,0 +1,4 @@
+# Netlify site for the leadership dashboards: Base directory = leadership. Rebuilt from the three published pages.
+[build]
+  command = "python3 build.py"
+  publish = "site"
