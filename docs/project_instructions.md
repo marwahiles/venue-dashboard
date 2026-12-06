@@ -169,9 +169,10 @@ Corrections live in a `PENDING_EDITS` block in `common.py`, each with `set_gt` a
 - **Check every entry against the new export first thing every refresh.** If Triple Seat now shows one proposal, delete the entry before running, or it double-applies.
 - **An edit applied last week is already in last week's dashboard.** When reading last week's export as the baseline, apply last week's holds to it (`HELD_LAST_WEEK` in `prior_load.py`) so a hold clearing in the CRM does not show up as a change.
 
-**Active holds as of November 29, 2026:**
+**Active holds as of December 6, 2026:**
 - **Becca & Chad's Wedding C & R** (LT, 3/13/2027, Definite) held at **$33,465.10**, the signed contract. Triple Seat shows $107,881.41, floor tripled $10,000 → $30,000. Held since Nov 15.
 - **Catapult 2027** (Astorian, 4/10/2027, Definite) held at **$84,660.49**, the signed contract with the client's chosen menu. Triple Seat shows $160,165.08, floor doubled $10,000 → $20,000. Stacked a second time Nov 29 (first held Nov 1–8 at $58,930.37).
+- **Charlene & Jeffrey Wedding Reception** (Astorian, 3/13/2027, Definite) held at **$33,924.09**, the signed contract. Triple Seat shows $70,171.89, floor doubled $10,000 → $20,000, venue rental $13,500 → $27,750, same 150 guests, deposit unchanged. Held since Dec 6; Marwah confirmed the hold Dec 6.
 
 **Cleared, for reference:** Sydney and Robert (LT, held Nov 1, cleared Nov 8 at $34,251.61) and Durotech Company Holiday Party (Astorian, held Nov 8 as Tentative at $19,814.29, signed Nov 11 at $26,380 on one proposal).
 

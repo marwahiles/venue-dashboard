@@ -8,8 +8,8 @@ python3 - "$ROOT" <<'PY'
 import sys,glob,shutil,os
 sys.path.insert(0, sys.argv[1]+'/pipeline'); from common import identify
 f = identify()
-shutil.copy(f[('astorian','events')], sys.argv[1]+'/data/baseline/astorian_event.csv')
-shutil.copy(f[('lt','events')], sys.argv[1]+'/data/baseline/lt_event.csv')
+shutil.copy(f[('astorian','events')][0], sys.argv[1]+'/data/baseline/astorian_event.csv')
+shutil.copy(f[('lt','events')][0], sys.argv[1]+'/data/baseline/lt_event.csv')
 print('baseline rolled forward')
 PY
 cp build/out/events_snapshot_*.json data/snapshots/ 2>/dev/null || true
