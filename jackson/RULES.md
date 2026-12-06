@@ -221,3 +221,18 @@ To rebuild the dashboard: run `build.py` on the new export, then swap the `SALES
 - Weekly email headline, fresh each week, no theft framing.
 - Each week provide: this week's Jackson CSV, last week's Jackson CSV, the venue catering extract (or the raw venue exports), and the current dashboard HTML.
 - Current config: snapshot November 29, 2026; `ACTUAL_MONTHS_2026` = 10 (moves to 11 once November closes, at the December 6 update); `SNAPSHOT_DATE` = `new Date(2026,10,29)`; `LIVE_YEAR` = 2026; `THEFT_YEAR` = 2025.
+
+
+## 14. Scripts in the repository (Dec 6 2026)
+`jackson/pipeline/build.py`, `cater.py`, `update.py`, `diff.py`, `compare.py` replace the per-session scripts in section 11.
+build.py was rebuilt from this document and reproduces the Nov 29 2026 published SALES, MIX and TEAM with zero differences.
+Facts the rebuild had to recover, now written down:
+- **Duplicate columns:** the export repeats Name, Status, Lost Reason and Other at the booking level. The LAST occurrence is used
+  (booking status). Example: CNS President's Reception is LOST as an event, its booking CNS 2024 Annual Meeting is CLOSED, so it counts as Closed.
+- **Location:** the place name written in the Offsite Address wins, checked in the order Aperitivo, Astorian (or 2500 Summer), Le Tesserae,
+  707 Hawthorne; a bare 2940 Riverby address splits by suite (500B = Aperitivo, else Le Tesserae); Offsite Venue is used only when the address
+  is blank. "TBD Astorian or Le Tesserae" goes to the Astorian; Le Tesserae's old 3100 Clinton address is Le Tesserae.
+- **Closing ratios order:** Rebekah Wesley, Mallory McNeill, then everyone else by booked revenue (closed + definite Grand Total), ties in export order.
+- **Venue catering (cater.py):** taken from the venue dashboard's own catering split (Aug 1 2026 cutoff, Aperitivo-only exempt, stacked-proposal
+  holds applied), weighted Definite/Closed 100%, Tentative 90%, Prospect 12.5%; Alira Foundation 14th Annual Gala and any name+date match in the
+  Jackson export are excluded.

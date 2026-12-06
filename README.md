@@ -34,6 +34,37 @@ Each email holds a "Download report" link (`https://<account>.tripleseat.com/rep
 6c. **Lost-proposal survey list** (added Dec 2 2026): `python3 pipeline/survey_list.py <this week's Jackson events CSV>` (from `pipeline/`, same REFRESH_DATE) writes `survey_list_<date>.csv`: proposals lost since the last survey send without reaching Tentative, venue and Jackson, minus clients who chose our other venue, anyone with a live or booked record, duplicates and anyone already surveyed (`data/survey_sent.csv`). Send Marwah the file with the counts. Once she confirms the surveys went out, rerun with `--log` and commit `data/survey_sent.csv`.
 7. `pipeline/publish.sh`, then reset `HELD_LAST_WEEK` to `[]`, commit and push. The push republishes Netlify.
 
+## Sales funnel and Jackson & Company (added Dec 6 2026, same Sunday run)
+Both read the same Triple Seat exports. Each publishes from its own folder: Netlify sites linked to this repo with
+Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandcompany), publish directory `site`.
+
+**Sales funnel** (rules: claude.ai project doc `sales_funnel/RULES.md`)
+1. Tours: for each of addie@, courtney@, mallory@astorianevents.com, run Google Calendar `list_events` with
+   `fullText: "tour"`, from 2 days before last week's refresh to today. Write `[[start, summary, status, [attendee emails]], ...]`
+   per person to a JSON file and run `python3 sales_funnel/pipeline/cal_from_json.py that.json` (merges into `data/cal_extra/`).
+   `data/cal_base/` holds the full tour history from the Nov 29 2026 Google exports (tour events only).
+2. Holds: `PENDING_EDITS` in `sales_funnel/pipeline/funnel_prep.py` must match the venue dashboard's holds.
+3. `sales_funnel/run.sh DATE <astorian events> <astorian leads> <lt events> <lt leads> <jackson events>` builds
+   `sales_funnel/build/index.html` from this week's data inside last week's page and prints `weekdiff.txt` (what moved).
+4. Check: 2024 and 2025 cohorts should not move week to week; page loads with no errors.
+5. On approval: copy `build/index.html` to `site/index.html`, keep `pipeline/funnel_data.json` (next week's diff base).
+
+**Jackson & Company** (rules: `jackson/RULES.md`)
+1. `python3 jackson/pipeline/build.py <jackson export> jackson/build` (SALES, MIX, TEAM).
+   Restore check: `build.py jackson/data/baseline/jackson_event.csv /tmp/x && compare.py jackson/site/index.html /tmp/x` must print 0.
+2. `REFRESH_DATE=DATE python3 jackson/pipeline/cater.py <jackson export> jackson/build` (venue catering, from the venue pipeline, holds applied, double-count guard).
+3. `python3 jackson/pipeline/update.py jackson/site/index.html jackson/build DATE jackson/build/index.html` (swaps data, advances the snapshot, SNAPSHOT_DATE, ACTUAL_MONTHS_2026 and the Forecast note).
+4. `python3 jackson/pipeline/diff.py jackson/data/baseline/jackson_event.csv <jackson export>` for the highlights; Catering Side headline written fresh each week, never the theft category.
+5. On approval: copy `build/index.html` to `site/index.html` and the export to `data/baseline/jackson_event.csv`.
+
+**Monday team email**: draft it in the Astorian Gmail (marwah@astorianevents.com) as a reply-style copy of the previous week's
+"Sales Dashboards Updated through ..." email: same 12 recipients, links block, then 2025 - 2026 Comparison, Venue Side,
+Catering Side, Focusing on 2027, Sales Pipeline, Venue Highlights (trimmed), Jackson & Company highlights. Never send it; Marwah sends.
+**Premier email**: when an AV event newly signed, draft "Premier AV at Events - as of M.D.YY" to albert@ and senega@premiersoundandlighting.com,
+cc addie@, courtney@, mallory@astorianevents.com, attaching "AV for Premier M.D.YY.docx". Draft only.
+**Survey emails**: one draft per person on the survey list, subject "A quick favor from <venue>", body as the Dec 2 sends,
+links surveymonkey.com/r/astorian, /r/aperitivohtx, /r/jacksonandco (Le Tesserae: use the link from the Dec 2 sends). Draft only.
+
 ## On the 1st of each month
 `ACTUAL_MONTHS_2026` and the Forecast note move automatically from `REFRESH_DATE`. Call out the rolling-average shift in the highlights.
 
