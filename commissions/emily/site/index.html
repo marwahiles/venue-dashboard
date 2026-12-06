@@ -107,7 +107,7 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   <div class="header-row">
     <div>
       <h1>Emily McDonald</h1>
-      <p>Commission tracker &middot; Aperitivo &amp; Parlor at Hawthorne &middot; Tripleseat snapshot December 1, 2026 &middot; 2026 plan terms</p>
+      <p>Commission tracker &middot; Aperitivo &amp; Parlor at Hawthorne &middot; Tripleseat snapshot December 6, 2026 &middot; 2026 plan terms</p>
     </div>
   </div>
   <div class="nav-row">
@@ -123,10 +123,11 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
     <div class="btn-group" id="r-per-btns"></div>
   </div>
 
-  <div class="note-bar">
-    <strong>How you earn:</strong> 2% on combined Aperitivo and Parlor qualified revenue above $850,000, once Aperitivo reaches $500,000 and Parlor reaches $350,000.<br>
-    <strong>What counts:</strong> events you lead that have run and been paid in full, net of sales tax, card fees and beverage tax. Projections count signed events at 100% and tentatives at 90%.
-    &nbsp;<span class="pill pc">Qualified</span> <span class="pill pd">Contracted</span> <span class="pill pp">Tentative</span>
+  <div class="note-bar" id="how-counted">
+    <strong>How you earn:</strong> 2% of combined Aperitivo and Parlor qualified revenue above $850,000, once Aperitivo reaches $500,000 and Parlor $350,000. Le Tesserae rooms count as Aperitivo.<br>
+    <strong>Qualified revenue:</strong> the grand total, less sales tax, the card fee and 5.36% of beverage (the mixed beverage tax). Planner fees aren't in Triple Seat, so figures run slightly high.<br>
+    <strong>Projection:</strong> qualified plus contracted, plus 90% of tentative.<br>
+    Cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.
   </div>
 
   <div class="note-bar" id="r-credit" style="background:#e8f3ee;color:#14532d;"></div>
@@ -164,7 +165,7 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   <div class="card-sm" style="margin-bottom:1.25rem;">
       <div class="stage-lbl">Earnings ledger</div>
       <table id="r-ledger"></table>
-      <p class="sub" style="margin-top:12px;">Paid in Q1 of the following year, and only to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment. Management may, at its discretion, reduce either venue minimum, particularly while Parlor is getting established.</p>
+      <p class="sub" style="margin-top:12px;">Paid in Q1 of the following year to employees still active at payout. Cancelled, refunded or discounted events may be deducted from a later payment.</p>
     </div>
 </div>
 
@@ -183,8 +184,8 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
 </div>
 
 <footer>
-  Built from the Tripleseat export of December 1, 2026. 2026 terms per the compensation letter of August 9, 2026, signed August 10, 2026. 2027 assumes the same terms, pending the 2027 letter.<br>
-  Working estimates from event records, not a statement of amounts owed. The letter also requires that each event meets profitability requirements, is properly recorded in CRM and is not an internal company event, none of which can be fully checked from the export. Final commission is determined by the Company after events are closed out and reconciled.
+  Built from the Triple Seat export of December 6, 2026, under your compensation letter of August 9, 2026.<br>
+  Working estimates, not a statement of amounts owed. Final commission is set by the Company after events close out.
 </footer>
 
 </div>
@@ -195,11 +196,11 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
    credit card fee (export column "Other"), discount memo, status flags, source,
    amount due, booked (created) date, closed-out date, guests. */
 const VENUES = ['Aperitivo', 'Parlor at Hawthorne', 'Aperitivo'];   // Le Tesserae rooms shown and counted as Aperitivo (same building)
-const EV = [["476", "Fayha Khimani Aperitivo Event", "Fayha Khimani", 0, "2026-01-17", 2348.99, 8035.74, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-12-02", "2026-01-20", 85], ["523", "Cerris Systems Client Event - Aperitivo", "Callie Branum", 0, "2026-03-08", 9048.32, 20790.54, 704.55, 625.47, 0.0, 31, "", 0.0, "2026-01-20", "2026-03-09", 60], ["527", "Dylan Riola Baby Shower - Aperitivo", "Dylan Riola", 0, "2026-03-14", 2913.93, 8086.68, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-11-11", "2026-03-17", 65], ["552", "Junaid Gilani Private Event - Aperitivo", "Junaid Gilani", 0, "2026-03-29", 7085.0, 13965.81, 404.25, 351.56, 0.0, 31, "", 0.0, "2025-12-30", "2026-03-31", 95], ["556", "Roosevelt Holmes Surprise Birthday - Aperitivo", "Roosevelt Holmes", 0, "2026-04-04", 1467.0, 6696.29, 288.75, 257.54, 0.0, 31, "", 0.0, "2026-03-04", "2026-04-07", 50], ["630", "Jason Iype Proposal on Le Tesserae Terrace", "Jason Iype", 2, "2026-05-24", 0.0, 3000.0, 0.0, 0.0, 0.0, 31, "Organic Website", 0.0, "2026-05-08", "2026-05-27", 4], ["651", "Small Girls PR Social Event - Aperitivo", "Sophia Garcia", 0, "2026-06-24", 19855.33, 31108.68, 622.22, 609.97, 0.0, 31, "", 0.0, "2026-05-26", "2026-06-30", 40], ["664", "Engagement Party - Aperitivo", "Holden Oller", 0, "2026-07-11", 207.0, 6696.29, 288.75, 257.54, 0.0, 31, "Tulen Agency", 0.0, "2026-06-25", "2026-07-14", 50], ["691", "Carolina Fernandez Wedding Ceremony", "Carolina Fernandez", 2, "2026-08-23", 650.0, 3750.19, 72.27, 144.24, 8500.0, 31, "Tulen Agency", -0.01, "2026-07-24", "2026-08-26", 40], ["696", "Andrew Lee Terrace Proposal", "Andrew Lee", 0, "2026-08-29", 0.0, 1040.0, 0.0, 40.0, 0.0, 31, "", 0.0, "2026-08-26", "2026-09-01", 2], ["698", "Bryce Thompson Proposal", "Bryce Thompson", 0, "2026-08-30", 0.0, 3420.0, 0.0, 120.0, 0.0, 31, "", 0.0, "2026-07-23", "2026-09-01", 2], ["700", "Evelyn Flores Long Table Dinner - Mosaic Hallway", "Evelyn Flores", 0, "2026-09-02", 760.0, 4150.13, 251.63, 147.0, 635.0, 31, "", 0.0, "2026-04-23", "2026-09-08", 30], ["710", "TotalEnergies Event - Aperitivo", "Briana Cooke", 0, "2026-09-08", 1967.91, 8475.18, 214.91, 256.71, 0.0, 31, "Tulen Agency", 0.0, "2026-08-27", "2026-09-15", 30], ["738", "Candace Metz Photo Session", "Candace Metz", 0, "2026-09-29", 0.0, 520.0, 0.0, 20.0, 0.0, 31, "", 0.0, "2026-09-23", "2026-09-30", 3], ["770", "Basil Hayden Cognac Launch - Aperitivo", "Allison Reynolds", 0, "2026-10-27", 0.0, 7387.71, 315.23, 158.65, 1500.0, 31, "", 0.0, "2026-09-15", "2026-10-28", 25], ["778", "DiscoverU Dinner - Aperitivo", "Lydia Holland", 0, "2026-11-03", 2409.0, 8108.21, 0.0, 118.13, 2550.0, 31, "", 0.0, "2026-08-14", "2026-11-10", 55], ["780", "Random Acts of Kindness - Aperitivo Private Event", "Treveia Dennis", 0, "2026-11-04", 0.0, 4950.75, 0.0, 0.0, 2000.0, 7, "", 1950.75, "2026-10-08", "", 100], ["782", "Soho House Dinner - Aperitivo", "Paige Samuels", 0, "2026-11-05", 2655.0, 7482.88, 395.18, 258.0, 0.0, 31, "", 0.0, "2026-09-15", "2026-11-11", 30], ["785", "Iyeshia Hood Baby Shower", "Iyeshia Hood", 0, "2026-11-08", 2702.0, 9014.25, 404.25, 0.0, 0.0, 31, "Tulen Agency", 0.0, "2026-07-22", "2026-11-10", 55], ["789", "TotalEnergies Happy Hour", "Maricella Ovalle", 0, "2026-11-11", 2756.0, 15646.47, 732.44, 304.09, 0.0, 31, "", 0.0, "2026-10-22", "2026-11-13", 100], ["801", "Shell Private Event - Aperitivo", "Beatriz Espinal", 0, "2026-11-18", 8098.4, 21531.34, 1121.46, 0.0, 0.0, 31, "", 0.0, "2026-10-13", "2026-11-24", 150], ["823", "J2Resources Holiday Party - Aperitivo", "Brenda Gonzalez", 0, "2026-12-02", 1875.0, 14228.29, 606.79, 269.85, 0.0, 3, "", 7212.19, "2026-08-19", "", 100], ["836", "DarkVision End of Year Party - Aperitivo", "Mary Hernandez", 0, "2026-12-09", 3961.0, 13015.31, 586.16, 0.0, 0.0, 3, "", 6576.56, "2026-09-21", "", 40], ["844", "The Chirados Tasting - Aperitivo", "Robin Morgan", 0, "2026-12-15", 0.0, 0.0, 0.0, 0.0, 0.0, 3, "", 0.0, "2026-11-18", "", 3], ["845", "Garden Church Holiday Party - Aperitivo", "Jay Ferguson", 0, "2026-12-15", 2530.0, 11164.79, 490.88, 218.91, 0.0, 3, "", 11164.79, "2026-11-30", "", 75], ["846", "Skin Lab Holiday Party - Aperitivo", "Janai Paz", 0, "2026-12-16", 5665.0, 13087.93, 701.25, 86.68, 0.0, 3, "", 6500.61, "2026-09-11", "", 56], ["850", "Jamie's Hope Angel Tree Celebration - Mosaic Hall", "Christian Levesque", 0, "2026-12-17", 300.0, 3011.8, 123.75, 59.05, 2800.0, 3, "", 1476.37, "2026-11-13", "", 60], ["859", "Jazmine's Dinner in the Dark - Mosaic Hall", "Jazmine Staten", 0, "2026-12-20", 1402.5, 3990.0, 250.8, 0.0, 0.0, 3, "", 1995.0, "2026-09-25", "", 15], ["875", "Kiran Dawood Bridal Shower - Aperitivo", "Kiran Dawood", 0, "2027-01-16", 1792.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-09-14", "", 60], ["884", "Jentry Kelley Holiday Party", "Jentry Kelley", 0, "2027-01-19", 1700.0, 9022.5, 412.5, 0.0, 0.0, 3, "", 4511.25, "2026-10-21", "", 60], ["885", "Robin Morgan Wedding - Aperitivo", "Robin Morgan", 0, "2027-01-23", 1065.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-02", "", 50], ["917", "Jennifer Morales Wedding Reception", "Jennifer Morales", 0, "2027-02-26", 2.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-16", "", 65], ["1035", "Fabie Wedding Reception - Mosaic Hall", "Fabie Viliere", 0, "2027-07-12", 493.0, 3888.0, 198.0, 0.0, 0.0, 3, "", 2916.0, "2026-11-17", "", 30]];
+const EV = [["476", "Fayha Khimani Aperitivo Event", "Fayha Khimani", 0, "2026-01-17", 2348.99, 8035.74, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-12-02", "2026-01-20", 85], ["523", "Cerris Systems Client Event - Aperitivo", "Callie Branum", 0, "2026-03-08", 9048.32, 20790.54, 704.55, 625.47, 0.0, 31, "", 0.0, "2026-01-20", "2026-03-09", 60], ["527", "Dylan Riola Baby Shower - Aperitivo", "Dylan Riola", 0, "2026-03-14", 2913.93, 8086.68, 288.75, 0.0, 0.0, 31, "", 0.0, "2025-11-11", "2026-03-17", 65], ["552", "Junaid Gilani Private Event - Aperitivo", "Junaid Gilani", 0, "2026-03-29", 7085.0, 13965.81, 404.25, 351.56, 0.0, 31, "", 0.0, "2025-12-30", "2026-03-31", 95], ["556", "Roosevelt Holmes Surprise Birthday - Aperitivo", "Roosevelt Holmes", 0, "2026-04-04", 1467.0, 6696.29, 288.75, 257.54, 0.0, 31, "", 0.0, "2026-03-04", "2026-04-07", 50], ["630", "Jason Iype Proposal on Le Tesserae Terrace", "Jason Iype", 2, "2026-05-24", 0.0, 3000.0, 0.0, 0.0, 0.0, 31, "Organic Website", 0.0, "2026-05-08", "2026-05-27", 4], ["651", "Small Girls PR Social Event - Aperitivo", "Sophia Garcia", 0, "2026-06-24", 19855.33, 31108.68, 622.22, 609.97, 0.0, 31, "", 0.0, "2026-05-26", "2026-06-30", 40], ["664", "Engagement Party - Aperitivo", "Holden Oller", 0, "2026-07-11", 207.0, 6696.29, 288.75, 257.54, 0.0, 31, "Tulen Agency", 0.0, "2026-06-25", "2026-07-14", 50], ["691", "Carolina Fernandez Wedding Ceremony", "Carolina Fernandez", 2, "2026-08-23", 650.0, 3750.19, 72.27, 144.24, 8500.0, 31, "Tulen Agency", -0.01, "2026-07-24", "2026-08-26", 40], ["696", "Andrew Lee Terrace Proposal", "Andrew Lee", 0, "2026-08-29", 0.0, 1040.0, 0.0, 40.0, 0.0, 31, "", 0.0, "2026-08-26", "2026-09-01", 2], ["698", "Bryce Thompson Proposal", "Bryce Thompson", 0, "2026-08-30", 0.0, 3420.0, 0.0, 120.0, 0.0, 31, "", 0.0, "2026-07-23", "2026-09-01", 2], ["700", "Evelyn Flores Long Table Dinner - Mosaic Hallway", "Evelyn Flores", 0, "2026-09-02", 760.0, 4150.13, 251.63, 147.0, 635.0, 31, "", 0.0, "2026-04-23", "2026-09-08", 30], ["710", "TotalEnergies Event - Aperitivo", "Briana Cooke", 0, "2026-09-08", 1967.91, 8475.18, 214.91, 256.71, 0.0, 31, "Tulen Agency", 0.0, "2026-08-27", "2026-09-15", 30], ["738", "Candace Metz Photo Session", "Candace Metz", 0, "2026-09-29", 0.0, 520.0, 0.0, 20.0, 0.0, 31, "", 0.0, "2026-09-23", "2026-09-30", 3], ["770", "Basil Hayden Cognac Launch - Aperitivo", "Allison Reynolds", 0, "2026-10-27", 0.0, 7387.71, 315.23, 158.65, 1500.0, 31, "", 0.0, "2026-09-15", "2026-10-28", 25], ["778", "DiscoverU Dinner - Aperitivo", "Lydia Holland", 0, "2026-11-03", 2409.0, 8108.21, 0.0, 118.13, 2550.0, 31, "", 0.0, "2026-08-14", "2026-11-10", 55], ["780", "Random Acts of Kindness - Aperitivo Private Event", "Treveia Dennis", 0, "2026-11-04", 0.0, 4950.75, 0.0, 0.0, 2000.0, 7, "", 1950.75, "2026-10-08", "", 100], ["782", "Soho House Dinner - Aperitivo", "Paige Samuels", 0, "2026-11-05", 2655.0, 7482.88, 395.18, 258.0, 0.0, 31, "", 0.0, "2026-09-15", "2026-11-11", 30], ["785", "Iyeshia Hood Baby Shower", "Iyeshia Hood", 0, "2026-11-08", 2702.0, 9014.25, 404.25, 0.0, 0.0, 31, "Tulen Agency", 0.0, "2026-07-22", "2026-11-10", 55], ["789", "TotalEnergies Happy Hour", "Maricella Ovalle", 0, "2026-11-11", 2756.0, 15646.47, 732.44, 304.09, 0.0, 31, "", 0.0, "2026-10-22", "2026-11-13", 100], ["801", "Shell Private Event - Aperitivo", "Beatriz Espinal", 0, "2026-11-18", 8098.4, 21531.34, 1121.46, 0.0, 0.0, 31, "", 0.0, "2026-10-13", "2026-11-24", 150], ["823", "J2Resources Holiday Party - Aperitivo", "Brenda Gonzalez", 0, "2026-12-02", 1875.0, 14162.66, 602.66, 269.85, 0.0, 15, "", 0.0, "2026-08-19", "", 100], ["836", "DarkVision End of Year Party - Aperitivo", "Mary Hernandez", 0, "2026-12-09", 3286.0, 13015.31, 586.16, 0.0, 0.0, 3, "", 6576.56, "2026-09-21", "", 40], ["844", "The Chirados Tasting - Aperitivo", "Robin Morgan", 0, "2026-12-15", 0.0, 0.0, 0.0, 0.0, 0.0, 3, "", 0.0, "2026-11-18", "", 3], ["845", "Garden Church Holiday Party - Aperitivo", "Jay Ferguson", 0, "2026-12-15", 2530.0, 11164.79, 490.88, 218.91, 0.0, 3, "", 5472.94, "2026-11-30", "", 75], ["846", "Skin Lab Holiday Party - Aperitivo", "Janai Paz", 0, "2026-12-16", 4040.0, 13363.56, 718.58, 86.68, 0.0, 3, "", 6776.24, "2026-09-11", "", 56], ["850", "Jamie's Hope Angel Tree Celebration - Mosaic Hall", "Christian Levesque", 0, "2026-12-17", 300.0, 3011.8, 123.75, 59.05, 2800.0, 3, "", 1476.37, "2026-11-13", "", 60], ["859", "Jazmine's Dinner in the Dark - Mosaic Hall", "Jazmine Staten", 0, "2026-12-20", 1674.0, 5742.84, 360.98, 0.0, 0.0, 3, "", 3747.84, "2026-09-25", "", 15], ["875", "Kiran Dawood Bridal Shower - Aperitivo", "Kiran Dawood", 0, "2027-01-16", 1792.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-09-14", "", 60], ["884", "Jentry Kelley Holiday Party", "Jentry Kelley", 0, "2027-01-19", 1700.0, 9022.5, 412.5, 0.0, 0.0, 3, "", 4511.25, "2026-10-21", "", 60], ["885", "Robin Morgan Wedding - Aperitivo", "Robin Morgan", 0, "2027-01-23", 1065.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-02", "", 50], ["918", "Jennifer Morales Wedding Reception", "Jennifer Morales", 0, "2027-02-26", 2.0, 6567.53, 288.75, 128.78, 0.0, 3, "", 3219.37, "2026-10-16", "", 65], ["1037", "Fabie Wedding Reception - Mosaic Hall", "Fabie Viliere", 0, "2027-07-12", 493.0, 3888.0, 198.0, 0.0, 0.0, 3, "", 2916.0, "2026-11-17", "", 30]];
 
-/* All-booker Aperitivo figures for 2026 from the same export, for comparison only */
-const AP_ALL = { events: 37, revenue: 344299, avg: 9305, median: 7642, guests: 58 };
+/* No all-booker figures on this page (SHARED_RULES 1) */
 const PARLOR_EVENT = 6000;      // 50-person buffet lunch reference price
+const SIGNED_TEXT = "Since then you've signed 18 events worth $134,887, including 8 in October and 6 in November.";
 const CLOSE_P90 = 28;           // 90% of events close out within 28 days of the event date
 
 /* ─── plan terms ─── */
@@ -207,7 +208,7 @@ const COMBINED = 850000, MIN_AP = 500000, MIN_PA = 350000, RATE = 0.02;
 const W_TENT = 0.90;
 const BEV_TAX = 0.80 * 0.067;
 const EFFECTIVE = '2026-08-09';
-const SNAPSHOT = new Date('2026-12-01T00:00:00');
+const SNAPSHOT = new Date('2026-12-06T00:00:00');
 const ML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 const PERIODS = {
@@ -240,7 +241,7 @@ function blockers(e) {
   if (!(f & 2)) o.push('no deposit recorded');
   if (!(f & 4)) o.push('not yet executed');
   else if (!(f & 8)) o.push('balance outstanding');
-  else if (!(f & 16)) o.push('paid but not closed out in Tripleseat');
+  else if (!(f & 16)) o.push('paid, needs closing out in Triple Seat');
   return o;
 }
 function split(list) {
@@ -327,30 +328,27 @@ function renderRep() {
 
   let note;
   if (yr === 2027) {
-    note = '<strong>2027 assumes the same terms as 2026</strong>, pending the 2027 letter. ' + (list.length ? list.length + ' events on the books so far.' : 'No 2027 events on the books yet.') + ' Your events typically book about six weeks out, so 2027 will fill in from late this year.';
+    note = '<strong>2027 uses the 2026 terms</strong> until the 2027 letter is issued. ' + (list.length ? list.length + ' events on the books so far.' : 'No 2027 events on the books yet.');
   } else {
-    note = '<strong>2026 plan year:</strong> all events dated in 2026 at Aperitivo and Parlor where you are lead salesperson.' +
-      (late.length ? ' <br><strong>Close-out timing:</strong> ' + late.length + ' December events (' + fmt(lateAmt) + ') run close enough to year end that payment and close-out could land in January. They are counted here by event date.' : '') +
-'';
+    note = late.length ? '<strong>Close-out timing:</strong> ' + late.length + ' December events (' + fmt(lateAmt) + ') may close out in January. They still count toward 2026.' : '';
   }
-  document.getElementById('r-period-note').innerHTML = note;
+  const pn = document.getElementById('r-period-note');
+  pn.innerHTML = note; pn.style.display = note ? '' : 'none';
   const apYear = list.filter(e => e[3] === 0);
   const credit = document.getElementById('r-credit');
   if (yr === 2026 && apYear.length) {
     credit.style.display = '';
-    credit.innerHTML = '<strong>You started selling Aperitivo full time in September.</strong> Since then you\'ve signed 18 events worth $132,877, including 8 in October and 6 in November.<br>' +
-      '<strong>Your 2026 so far:</strong> ' + apYear.length + ' of Aperitivo\'s ' + AP_ALL.events + ' events this year, ' +
-      Math.round(sum(apYear, rv) / AP_ALL.revenue * 100) + '% of the venue\'s event revenue across all bookers.';
+    credit.innerHTML = '<strong>You started selling Aperitivo full time in September.</strong> ' + SIGNED_TEXT;
   } else credit.style.display = 'none';
 
   document.getElementById('r-kpis').innerHTML = [
-    { l:'Qualified to date', v:fmt(s.qualified), s: list.filter(e => st(e) === 2).length + ' events run, paid in full and closed out' },
+    { l:'Qualified to date', v:fmt(s.qualified), s: list.filter(e => st(e) === 2).length + ' qualified events' },
     { l:'Projected for the year', v:fmt(exp),
       s: fmt(s.contracted) + ' contracted at 100%' + (s.tentative ? ' &middot; ' + fmt(s.tentative) + ' tentative at 90%' : '') },
     { l:'Progress to $850K goal', v:Math.round(exp / COMBINED * 100) + '%',
       s:'Aperitivo at ' + Math.round(expected(ap) / MIN_AP * 100) + '% of $500K &middot; Parlor at ' + Math.round(expected(pa) / MIN_PA * 100) + '% of $350K' },
     { l:'Projected commission', v:fmt(projComm),
-      s: fmt(earned) + ' earned so far &middot; assumes contracted collects in full and tentative converts at 90%' }
+      s: fmt(earned) + ' earned so far' }
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
 
@@ -409,8 +407,8 @@ function renderRep() {
     '<tr><td style="min-width:150px;">Individual commission<span class="sub">' + why(ap.qualified, pa.qualified) + '</span></td>' + money(earned) +
     '<td class="num" style="font-size:15px;' + (projComm > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(projComm) +
     '<span class="sub">' + why(expected(ap), expected(pa)) + '</span></td></tr>' +
-    '<tr><td>New client bonus<span class="sub">No events flagged as originations yet</span></td>' + money(0) +
-    '<td class="num" style="font-size:15px;color:#b4b2a9;">' + fmt(0) + '<span class="sub">Needs an origination list</span></td></tr>' +
+    '<tr><td>New client bonus<span class="sub">2% on first events from clients you bring in</span></td>' + money(0) +
+    '<td class="num" style="font-size:15px;color:#b4b2a9;">' + fmt(0) + '<span class="sub">None recorded yet</span></td></tr>' +
     '<tr class="tot"><td>Total</td>' + money(earned, true) + money(projComm, true) + '</tr></tbody>';
 
 }
@@ -438,17 +436,16 @@ function renderEvents() {
     (list.length ? list.map(e => {
       const b = blockers(e), out = false;
       const flags = [];
-      if (e[4] < EFFECTIVE) flags.push('held before Aug 9');
-      if (lateRisk(e)) flags.push('close-out may fall in January');
+      if (lateRisk(e)) flags.push('may close out in January');
       return '<tr class="dr"' + (out ? ' style="opacity:.6;"' : '') + '><td class="num" style="text-align:left;">' + e[4] + '</td>' +
-        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&mdash;') + ' &middot; ' + e[15] + ' guests</span></td>' +
+        '<td>' + e[1] + '<span class="sub">' + (e[2] ? e[2] + ' &middot; ' : '') + e[15] + ' guests</span></td>' +
         '<td>' + VENUES[e[3]] + '<span class="sub">' + (e[11] || '') + '</span></td>' +
         '<td class="num" style="text-align:left;">' + e[13] + (e[14] ? '<span class="sub">closed ' + e[14] + '</span>' : '') + '</td>' +
         '<td class="num">' + fmt(rv(e)) +
-          '<span class="sub">' + fmt(e[6]) + ' total, less ' + fmt(e[7] + e[8]) + ' tax and card fee' + (liqTax(e) ? ', less ' + fmt(liqTax(e)) + ' beverage tax' : '') + '</span>' +
-          (e[9] ? '<span class="sub">' + fmt(e[9]) + ' discount already in the total</span>' : '') + '</td>' +
+          '<span class="sub">of ' + fmt(e[6]) + ' total</span></td>' +
         '<td>' + pills[st(e)] + (b.length ? '<span class="sub">' + b.join(', ') + (e[12] > 0.01 ? ' (' + fmt(e[12]) + ' due)' : '') + '</span>' : '') +
         (flags.length ? '<span class="sub">' + flags.join(' &middot; ') + '</span>' : '') +
+        (e[16] ? '<span class="sub">' + e[16] + '</span>' : '') +
         (out ? '<span class="sub">Not counted: Le Tesserae is outside the plan</span>' : '') + '</td></tr>';
     }).join('') : '<tr><td colspan="6" style="text-align:center;padding:30px;color:#b4b2a9;">' +
       (eYr === 2027 ? 'No 2027 events on the books yet.' : eVenue === 1 ? 'No Parlor events on the books yet.' : 'No events match these filters.') + '</td></tr>') +
