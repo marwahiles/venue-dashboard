@@ -54,6 +54,7 @@ Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandc
    Restore check: `build.py jackson/data/baseline/jackson_event.csv /tmp/x && compare.py jackson/site/index.html /tmp/x` must print 0.
 2. `REFRESH_DATE=DATE python3 jackson/pipeline/cater.py <jackson export> jackson/build` (venue catering, from the venue pipeline, holds applied, double-count guard).
 3. `python3 jackson/pipeline/update.py jackson/site/index.html jackson/build DATE jackson/build/index.html` (swaps data, advances the snapshot, SNAPSHOT_DATE, ACTUAL_MONTHS_2026 and the Forecast note).
+3b. `REFRESH_DATE=DATE python3 jackson/pipeline/billing.py <jackson export> "jackson_catering_billing M.D.xlsx"` (COO billing workbook, signed catering only, same rows as Tuan's list).
 4. `python3 jackson/pipeline/diff.py jackson/data/baseline/jackson_event.csv <jackson export>` for the highlights; Catering Side headline written fresh each week, never the theft category.
 5. On approval: copy `build/index.html` to `site/index.html` and the export to `data/baseline/jackson_event.csv`.
 
