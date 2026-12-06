@@ -36,3 +36,6 @@ Each email holds a "Download report" link (`https://<account>.tripleseat.com/rep
 
 ## On the 1st of each month
 `ACTUAL_MONTHS_2026` and the Forecast note move automatically from `REFRESH_DATE`. Call out the rolling-average shift in the highlights.
+
+## Leadership dashboards site (decided Dec 6 2026, not built yet)
+One Netlify site, one link and one password for: Addie, Courtney, Mallory, Emily, Rebecca, Rebekah, Melissa, MJ, Marwah, Joe, Romain, Seb, Hamza. Home page plus a dark switcher bar (Home · Venue · Jackson & Company · Sales Pipeline) added to the top of each dashboard, which otherwise stays unchanged. Each dashboard keeps its current address. Mockup: claude.ai artifact "Leadership Dashboards" (Dec 6). Build after the sales funnel and Jackson join the Sunday run. Commission trackers never go on this site (see commissions/SHARED_RULES.md rule 6).
