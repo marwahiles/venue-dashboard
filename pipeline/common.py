@@ -16,6 +16,10 @@ REV_COLS = ['Beverage', 'Venue Rental', 'Staffing', 'Consulting Packages (Staffi
 # once the export shows it, or it double-applies.  Empty as of Oct 26 2026.
 # Nov 15 2026: Catapult 2027 and Durotech both cleared in the CRM (one proposal each); block empty.
 PENDING_EDITS = [
+    # Dec 6 2026, stacked-proposal rule (Definite: signed contract only): Grand Total $33,924 -> $70,172 with the F&B floor
+    # doubling ($10,000 -> $20,000) and Venue Rental $13,500 -> $27,750 at an unchanged 150 guests; deposit unchanged.
+    # Held at the Nov 29 value. NEW this week: awaiting Marwah's confirmation.
+    {'venue': 'astorian', 'name': 'Charlene & Jeffrey Wedding Reception', 'date': '3/13/2027', 'set_gt': 33924.09, 'set_cols': {'Event F&B Min': '10000.00', 'Beverage': '11100.00', 'Venue Rental': '13500.00', 'Staffing': '5077.50'}, 'why': 'proposal stacked on a signed record'},
     # Nov 29 2026, stacked-proposal rule (Definite: signed contract only): Grand Total $84,660 -> $160,165 with the F&B floor
     # doubling ($10,000 -> $20,000). Second time this record has been stacked (held Nov 1-8 at $58,930). Held at the Nov 21 value.
     {'venue': 'astorian', 'name': 'Catapult 2027', 'date': '4/10/2027', 'set_gt': 84660.49, 'set_cols': {'Event F&B Min': '10000.00', 'Beverage': '13095.00', 'Venue Rental': '11500.00', 'Staffing': '6233.00', 'Catering': '42620.00'}, 'why': 'proposal stacked again on a signed record'},

@@ -1,8 +1,8 @@
 const fs=require('fs');const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,LevelFormat}=require('docx');
-const F=JSON.parse(fs.readFileSync('facts.json'));const K=F.kpis,KP=K.prior,KN=K.now;const DATE=process.env.DATE_TAG;
+const F=JSON.parse(fs.readFileSync('facts.json'));const K=JSON.parse(fs.readFileSync('kpis.json')),KP=K.prior,KN=K.now;const DATE=process.env.DATE_TAG;
 const usd=x=>'$'+Math.round(x).toLocaleString('en-US');const sgn=x=>(x>=0?'+':'−')+usd(Math.abs(x));const M=F.moves;
 const VN={astorian:'The Astorian',lt:'Le Tesserae',aperitivo:'Aperitivo'};const norm=k=>k==='new_definite'?'signed':k==='new_tentative'?'sent':k;
-const pick=(b,y,k)=>M.filter(m=>m.bucket===b&&m.year===y&&norm(m.kind)===k);const sum=(a,f='vr')=>a.reduce((s,m)=>s+m[f],0);const top=a=>a.slice().sort((x,y)=>y.gt-x.gt)[0];
+const pick=(b,y,k)=>M.filter(m=>m.bucket===b&&m.year===y&&norm(m.kind)===k);const sum=(a,f='vr')=>a.reduce((s,m)=>s+m[f],0);const top=a=>a.slice().sort((x,y)=>y.vr-x.vr)[0];
 const FONT='Arial';const run=(t,o={})=>new TextRun({text:t,font:FONT,size:o.size||21,bold:o.bold,italics:o.italics,color:o.color});
 const P=(t,o={})=>new Paragraph({spacing:{before:o.before??0,after:o.after??100},children:[run(t,o)]});
 const H=t=>new Paragraph({spacing:{before:220,after:80},keepNext:true,children:[run(t,{bold:true,size:24})]});
@@ -23,72 +23,49 @@ const allS=M.filter(m=>norm(m.kind)==='signed'),allN=M.filter(m=>m.kind==='new_p
 const recS=F.recon.SALES,rv=(b,y,m,t,K='SALES')=>{const r=F.recon[K].find(x=>x[0]===b&&x[1]===y&&x[2]===m&&x[3]===t);return r?r[6]:0;};
 const S27=allS.filter(m=>m.year===2027);const pace=F.pace;const p1=x=>(x*100).toFixed(1)+'%';
 const edit27=cf('astorian','2027')+cf('lt','2027')+cf('aperitivo','2027')-sum(S27);
-const BC={crm:107881.41,held:33465.10,dv:74416.31};
-const LY={astorian:2798165,lt:2516662,aperitivo:182541};const LW={astorian:-101793,lt:437097,aperitivo:174078,all:509382};const CT2={crm:160165.08,held:84660.49,dv:30748.80,dcat:44756.08};const vs=v=>KN[v]['2026'].tot-LY[v];const vsAll=KN.all['2026'].tot-KN.all['2025'].tot;
+
+
 const cancelReal=F.cancel.filter(c=>!/Viana|Nicole & Alec/.test(c.name));const cancelClosed=cancelReal.filter(c=>c.status==='CLOSED');
 const noR=allL.filter(m=>m.lost_reason==='No response');const dual=F.dual;const sib=F.siblings[0];const nofb=F.nofb.slice().sort((a,b)=>b.gt-a.gt);
-const old=F.pastdef.filter(e=>new Date(e.ed)<new Date('2026-10-29'));
+
 const signedCat=sum(allS,'cat'),signedAV=sum(allS,'av');
 const mean=x=>(x).toFixed(1)+'%';
-// HIGHLIGHTS
-const gap=(a,b)=>(Math.round(a*1000)/10-Math.round(b*1000)/10).toFixed(1);
-const jh=ed("Jamie's Hope Gala"),mda=ed('M.D. Anderson'),ch2=ed('Christin Hobbs'),sh=M.find(m=>m.name.startsWith('Shell'));
-const h=[];h.push(P('Weekly Highlights',{bold:true,size:32,after:40}));h.push(P('November 21 to November 29, 2026 · events through November 25, leads through November 29 (Thanksgiving week)',{color:'555555',after:160}));
-for(const b of ['astorian','lt','aperitivo']){h.push(H(VN[b]));const ys=[2026,2027,2028].map(y=>bulletsFor(b,y)).filter(Boolean);ys.length?ys.forEach(t=>h.push(B(t))):h.push(B('Nothing moved.'));}
+// HIGHLIGHTS (Dec 6 2026 refresh). Event changes document retired Nov 30 2026; highlights only.
+const EN=JSON.parse(fs.readFileSync('email_numbers.json'));const AVJ=JSON.parse(fs.readFileSync('av.json'));
+const REF=new Date(DATE+'T12:00:00');const monthAgo=new Date(REF);monthAgo.setMonth(monthAgo.getMonth()-1);
+const old=F.pastdef.filter(e=>new Date(e.ed)<monthAgo);
+const chose=M.filter(m=>m.kind==='lost'&&/^Booking (LT|AST)/.test(m.lost_reason.trim()));
+const realLost=M.filter(m=>m.kind==='lost'&&!chose.includes(m));
+const pickL=(b,y)=>realLost.filter(m=>m.bucket===b&&m.year===y);
+const notTest=m=>!/TEST/i.test(m.name);
+function bullets2(b,y){const parts=[];const one=(a,v,named)=>{if(!a.length)return;const t=top(a);parts.push(`${v} ${a.length}, ${usd(sum(a))}${named?(a.length>1?`, largest ${short(t.name)} at ${usd(t.vr)}`:` (${short(t.name)})`):''}`)};
+ one(pick(b,y,'signed'),'Signed',true);one(pick(b,y,'completed'),'Completed');one(pick(b,y,'sent'),'Sent',true);one(pick(b,y,'new_prospect').filter(notTest),'New prospects',true);one(pickL(b,y),'Lost');return parts.length?`${y}: ${parts.join('. ')}.`:null;}
+const H_=EN.holds,hold=n=>H_.find(x=>x.name.startsWith(n));const CJ=hold('Charlene'),CT=hold('Catapult'),BCh=hold('Becca');
+const pcl=ed('PCL Holiday'),mm=ed('Maddie Miller');const glenLT=F.nofb.find(n=>n.name.startsWith('Glenfarne')&&n.bucket==='lt');
+const av500=AVJ.filter(x=>Math.abs(x.raw-500)<0.01&&(x.status==='Definite'||x.status==='Closed'));const zeroNew=F.zero.filter(z=>!z.name.startsWith('The Chirados'));
+const wk={Payton:13,Abt:13,Mishal:13,'Megan King':11,Delaina:7};const wkOf=n=>Object.entries(wk).find(([k])=>n.includes(k))[1];
+const cmp=EN.cmp,cmpP=EN.cmp_prior,pc=EN.pace,y27=EN.y2027;const ord=n=>['','first','second','third','fourth','fifth'][n]||n+'th';
+const R0=K.prior.roll,R1=K.now.roll,G0=K.prior.goal,G1=K.now.goal;const pct=x=>(x*100).toFixed(1)+'%';
+const h=[];h.push(P('Weekly Highlights',{bold:true,size:32,after:40}));h.push(P('November 29 to December 6, 2026',{color:'555555',after:160}));
+h.push(P(`Structural change: all twelve months of 2026 are now Forecast actuals, so the rolling average moved (The Astorian ${usd(R0.astorian)} to ${usd(R1.astorian)}, Le Tesserae ${usd(R0.lt)} to ${usd(R1.lt)}). % of goal moved partly for that reason alone: The Astorian ${pct(G0.astorian.pct)} to ${pct(G1.astorian.pct)}, Le Tesserae ${pct(G0.lt.pct)} to ${pct(G1.lt.pct)}.`,{after:120}));
+for(const b of ['astorian','lt','aperitivo']){h.push(H(VN[b]));const ys=[2026,2027,2028].map(y=>bullets2(b,y)).filter(Boolean);ys.length?ys.forEach(t=>h.push(B(t))):h.push(B('Nothing moved.'));}
+const jm=chose[0];if(jm)h.push(P(`${short(jm.name)} chose Le Tesserae over The Astorian (lost there as "Booking LT"), so it counts as a sent contract, not a loss.`,{before:80}));
 h.push(H('Numbers to Know'));
-h.push(B(`Confirmed 2027 rose ${usd(cf('astorian','2027')+cf('lt','2027')+cf('aperitivo','2027'))}, to ${usd(KN.all['2027'].conf)}, all of it three signings, the largest Riley Bookout at The Astorian. No price edits moved signed 2027 revenue once Catapult is held (see Needs Action).`));
-h.push(B(`2027 is ${p1(pace.all.cover)} of a 2026-sized year against ${p1(pace.all.ly)} for 2026 at this date last year, ${gap(pace.all.cover,pace.all.ly)} points ahead, up from 1.7 last week. Le Tesserae ${p1(pace.lt.cover)} against ${p1(pace.lt.ly)}, The Astorian ${p1(pace.astorian.cover)} against ${p1(pace.astorian.ly)} (Le Tesserae excludes Aperitivo-only events).`));
-h.push(B(`2026 against full-year 2025, confirmed plus weighted pipeline: ahead by ${usd(vsAll)} (${sgn(vsAll-LW.all)} on the week). The Astorian is behind ${usd(-vs('astorian'))}, Le Tesserae ahead ${usd(vs('lt'))}, Aperitivo ahead ${usd(vs('aperitivo'))}. Aperitivo's gain is the Shell private event closing at ${usd(sh.gt)}, up from ${usd(sh.gt-8516.03)}.`));
-h.push(B(`${dual.length} inquiries are quoted at both venues, overstating prospect value by ${usd(F.dual_gross)} gross and ${usd(F.dual_wtd)} weighted, unchanged in count from last week.`));
-h.push(B(`Closing ratios: nothing moved 3 points. 2027 is ${KN.close.astorian2027}% at The Astorian and ${KN.close.lt2027}% at Le Tesserae. No structural changes this week. The Forecast window moves on December 1, so next week's % of goal will shift for that reason alone.`));
+h.push(B(`Confirmed 2027 rose ${usd(y27.net)} to ${usd(y27.now)}: ${usd(y27.signings)} from ${EN.signed.by_year['2027'][0]} signings and ${sgn(y27.edits)} from price edits on signed events (largest Tessa & Max at Le Tesserae, ${sgn(7173.38)}).`.replace(sgn(7173.38),sgn(y27.edit_list.find(x=>x[0].startsWith('Tessa'))[1]))));
+h.push(B(`2027 is ${pc.all.cover.toFixed(1)}% of a 2026-sized year against ${pc.all.ly.toFixed(1)}% for 2026 at this date last year, ${pc.all.gap.toFixed(1)} points ahead. Le Tesserae ${pc.lt.cover.toFixed(1)}% against ${pc.lt.ly.toFixed(1)}%; The Astorian ${pc.astorian.cover.toFixed(1)}% against ${pc.astorian.ly.toFixed(1)}%, up from ${pc.astorian.last_week.toFixed(1)}% last week.`));
+h.push(B(`2026 (weighted) against full-year 2025: ahead ${usd(cmp.all)}, down ${usd(cmpP.all-cmp.all)} on the week. The Astorian is behind ${usd(-cmp.astorian)}, mostly because PCL Holiday Party (December 12) came down ${usd(-pcl.dv)} in venue revenue. Le Tesserae ahead ${usd(cmp.lt)}, Aperitivo ${usd(cmp.aperitivo)}.`));
+h.push(B(`${F.dual.length} clients are quoted at both venues (7 last week), overstating prospect value by ${usd(F.dual_gross)} gross and ${usd(F.dual_wtd)} weighted. New pairs include DMG Events, Jackie Xu and Rachel May.`));
+h.push(B(`Closing ratios: nothing moved 3 points. 2027 is ${K.now.close.astorian2027}% at The Astorian and ${K.now.close.lt2027}% at Le Tesserae.`));
 h.push(H('Needs Action'));
-h.push(B(`Catapult 2027 (The Astorian, signed) has a second proposal stacked on it again: ${usd(CT2.held)} to ${usd(CT2.crm)}, with catering, venue rental, deposit and floor all roughly doubled at the same 300 guests. The dashboard holds it at last week's ${usd(CT2.held)}, keeping ${usd(CT2.dv)} of venue revenue out of confirmed 2027. This is the second time this record has been stacked.`));
-h.push(B(`Becca & Chad's Wedding (Le Tesserae, signed) is still stacked at ${usd(BC.crm)} and held at ${usd(BC.held)} (third week).`));
-h.push(B(`M.D. Anderson Holiday Party (out for signature, December 6) rose to ${usd(mda.gt1)} and still has no F&B floor. The Chirados Tasting is still signed at $0 (second week).`));
-h.push(B(`${cancelClosed.map(c=>short(c.name.replace(/CANCELLED:? ?| CANCELLED/g,''))).join(', ')} are CANCELLED but still Closed at full value, ${usd(sum(cancelClosed,'gt'))} (twelfth week). Megan King is CANCELLING but Definite (tenth week); Delaina & Nathan is CANCELLING but an open Prospect (sixth week).`));
-h.push(B(`${old.length} events more than a month past their date are still Definite, ${usd(sum(old,'gt'))}, now including TSU Alumni (October 23). ${F.nofb.length} live proposals over $75,000 have no F&B minimum. Houston MedTech Day 1 and Day 2 still match to the cent, two sample records remain, and the $1,000 of outside AV fees owed to Premier is still unrecorded.`));
+h.push(B(`New stacked proposal: Charlene & Jeffrey Wedding Reception (The Astorian, signed, 3/13/2027) went from ${usd(CJ.held)} to ${usd(CJ.crm)}, floor ${usd(CJ.fb_held)} to ${usd(CJ.fb_crm)}, same 150 guests. Held at the signed ${usd(CJ.held)}, keeping ${usd(CJ.dv)} out of confirmed 2027.`));
+h.push(B(`Still held: Catapult 2027 at ${usd(CT.held)} (Triple Seat ${usd(CT.crm)}, ${usd(CT.dv)} venue kept out, second week) and Becca & Chad's at ${usd(BCh.held)} (Triple Seat ${usd(BCh.crm)}, ${usd(BCh.dv)} kept out, fourth week).`));
+h.push(B(`Maddie Miller Wedding (The Astorian, 2/19/2028) moved back from Lost to Prospect at ${usd(mm.gt1)}, floor ${usd(mm.fb0)} to ${usd(mm.fb1)}: possibly a stacked proposal, flagged only.`));
+h.push(B(`Glenfarne Gastech Cocktail Party signed at The Astorian; the client's Le Tesserae prospect (${usd(glenLT.gt)}) is still open.`));
+h.push(B(`${cancelReal.filter(c=>c.status==='CLOSED').map(c=>short(c.name.replace(/CANCELLED:? ?| CANCELLED/g,''))).join(', ')} are CANCELLED but still Closed at full value, ${usd(sum(cancelClosed,'gt'))} (week ${wk.Payton}). Megan King is CANCELLING but Definite (week ${wk['Megan King']}); Delaina & Nathan is CANCELLING but an open Prospect (week ${wk.Delaina}).`));
+h.push(B(`${old.length} events more than a month past their date are still Definite, ${usd(sum(old,'gt'))}. ${F.nofb.length} live proposals over $75,000 have no F&B floor.`));
+h.push(B(`Delete TEST - Pulse Fields (new, $35,000 Prospect) and two sample records. At $0: The Chirados Tasting (signed, third week) and ${zeroNew.map(z=>`${z.name} (${z.venue}, ${z.year})`).join(', ')}. Houston MedTech Day 1 and Day 2 still match to the cent.`));
+h.push(B(`Premier: ${av500.map(x=>`${short(x.name)} (${x.venue})`).join(' and ')} are signed with an AV line of exactly $500, possibly the buyout fee; the $1,000 of September 18 and October 6 buyout fees is still unrecorded.`));
 h.push(H('Bottom Line'));
-h.push(P(`A Thanksgiving week: ${allS.length} contracts signed for ${usd(sum(allS))} of venue revenue, ${allT.length} went out for signature, ${comp.length} events completed and ${allN.length} new prospects came in worth ${usd(sum(allN))} of venue revenue, led by Hunton Group Holiday Party and Lauren Leck at Le Tesserae. ${allL.length} prospects came off, ${usd(sum(allL,'gt'))} gross.`));
-h.push(P(`2027 extended its lead over last year's pace. The Astorian picked up a point but remains ${gap(pace.astorian.ly,pace.astorian.cover)} points behind its own pace from a year ago.`));
-h.push(P('Event names, amounts and the full reconciliation are in the event changes document.',{italics:true,before:120}));
-// EVENT CHANGES
-const e=[];const rowM=m=>[m.venue,m.name,m.ed,usd(m.gt),usd(m.vr)];
-e.push(P('Event Changes',{bold:true,size:32,after:40}));e.push(P(`November 29, 2026 refresh, vs November 21 baseline · ${M.length} events moved`,{color:'555555',after:60}));
-e.push(P("Last week's exports reproduce the published November 21 dashboard to the cent, so every record below was compared one by one. The stage stamps agree: the November 21 dashboard matches these exports as they stood at the end of November 20 to 22, with zero count residuals. New stamps run to November 25 on the events reports; leads run through November 29. One consistent pull was used. No structural changes; the Forecast window moves on December 1.",{after:120}));
-e.push(H('What Moved, At a Glance'));
-const gl=[['Prospects gained','new_prospect'],['Contracts sent','sent'],['Contracts signed','signed'],['Events completed','completed'],['Prospects lost','lost']];
-e.push(table([2700,1600,1600,1600,1900],['Movement','Astorian','Le Tesserae','Aperitivo','Total Grand Total'],gl.map(([l,k])=>{const a=M.filter(m=>norm(m.kind)===k);return [l,...['astorian','lt','aperitivo'].map(b=>String(a.filter(m=>m.bucket===b).length)),usd(sum(a,'gt'))];})));
-const W5=[1500,4100,1300,1550,1550],H5=['Venue','Event','Event date','Grand Total','Venue revenue'];
-e.push(H('Prospects Gained'));for(const y of [2026,2027,2028]){const a=allN.filter(m=>m.year===y).sort((x,z)=>z.gt-x.gt);if(!a.length)continue;e.push(P(`${y} events`,{bold:true,before:80,after:60}));e.push(table(W5,H5,a.map(rowM),['Total',`${a.length} events`,'',usd(sum(a,'gt')),usd(sum(a))]));}
-e.push(P('Venue revenue is Grand Total less Jackson catering and Premier AV. Hunton Group Holiday Party, at $229,028, is the largest new quote this week.',{before:80,size:19}));
-e.push(H('Contracts Sent'));e.push(table(W5,H5,allT.map(rowM),['Total',`${allT.length} event`,'',usd(sum(allT,'gt')),usd(sum(allT))]));
-e.push(P(`Weighting jumps from 12.5% to 90%. Grace and Cody went out at the lower figure left after a stacked proposal came off last week.`,{before:80,size:19}));
-e.push(H('Contracts Signed'));e.push(table([1400,3300,1150,1250,1250,1100,950],['Venue','Event','Event date','Grand Total','Venue rev.','Catering','AV'],allS.map(m=>[m.venue,m.name,m.ed,usd(m.gt),usd(m.vr),m.cat?usd(m.cat):'—',m.av?usd(m.av):'—']),['Total','','',usd(sum(allS,'gt')),usd(sum(allS)),usd(signedCat),usd(signedAV)]));
-e.push(P(`This is the real revenue gain, ${usd(sum(allS))} at the venue. Fabie Wedding Reception went straight from Prospect to signed at ${usd(3888)}, down from the ${usd(9923)} first quoted. ${usd(signedCat)} of signed catering goes to Jackson & Company and ${usd(signedAV)} of AV to Premier.`,{before:80,size:19}));
-e.push(H('Events Completed'));e.push(table(W5,H5,comp.map(rowM),['Total',`${comp.length} events`,'',usd(sum(comp,'gt')),usd(sum(comp))]));e.push(P(`Definite to Closed. Confirmed revenue does not move here, except Shell Private Event, which closed ${usd(8516)} above its contract value.`,{before:80,size:19}));
-e.push(H('Prospects Lost'));e.push(table([1400,3500,1200,1300,2600],['Venue','Event','Event date','Grand Total','Lost reason'],allL.map(m=>[m.venue,m.name,m.ed,usd(m.gt),m.lost_reason||'—']),['Total',`${allL.length} events`,'',usd(sum(allL,'gt')),'']));
-e.push(B(`Maddie Miller (${usd(128528)}) is the largest loss, recorded as "Other". 10 year anniversary / 50th birthday, flagged last week for a stacked proposal, was lost.`));
-e.push(B(`Sysco's repeat dinner (December 9) was lost on date availability; the client's November 17 dinner went ahead.`));
-e.push(B(`Four of the nine were recorded as "Other", which tells us nothing about why.`));
-e.push(H('Changes Ahead of the CRM'));
-e.push(P(`Catapult 2027 (The Astorian, Definite, 4/10/2027). Last week ${usd(CT2.held)}, one proposal with the client's chosen menu. This week ${usd(CT2.crm)}: catering ($42,620 to $81,535), venue rental ($11,500 to $23,000), the deposit and the F&B floor ($10,000 to $20,000) all roughly doubled at an unchanged 300 guests. Under the stacked-proposal rule (a signed record counts the signed contract only), the dashboard holds it at ${usd(CT2.held)}, keeping ${usd(CT2.dv)} of venue revenue and ${usd(CT2.dcat)} of catering out. This record was stacked and held from November 1 to 8 as well. New this week.`));
-e.push(P(`Becca & Chad's Wedding C & R (Le Tesserae, Definite, 3/13/2027) still reads ${usd(BC.crm)} and is held at the signed ${usd(BC.held)}, keeping ${usd(BC.dv)} out of confirmed 2027. Third week.`));
-e.push(H('Grand Total Edits, No Status Change'));
-e.push(table([1150,3250,950,1650,1000,1000,1250],['Venue','Event','Tier','Grand Total','Venue rev.','Catering','F&B floor'],plain.slice().sort((a,b)=>Math.abs(b.dv)-Math.abs(a.dv)).map(x=>[VN[x.bucket],x.name.length>38?x.name.slice(0,36)+'…':x.name,x.status[0]+x.status.slice(1).toLowerCase(),`${usd(x.gt0)} → ${usd(x.gt1)}`,sgn(x.dv),Math.abs(x.dcat)>=1?sgn(x.dcat):'—',x.fb0===x.fb1?usd(x.fb1):`${usd(x.fb0)} → ${usd(x.fb1)}`]),['Net',`${plain.length} records`,'','',sgn(plain.reduce((a,x)=>a+x.dv,0)),sgn(plain.reduce((a,x)=>a+x.dcat,0)),'']));
-e.push(B(`Jamie's Hope Gala at The Astorian halved, from ${ch("Jamie's Hope Gala")}, mostly catering coming out. It has no F&B floor, so the stacked-proposal test cannot read it. It is half of a dual-venue pair.`));
-e.push(B(`Christin Hobbs (Le Tesserae, Prospect) fell ${usd(ch2.gt0-ch2.gt1)} with its floor down from $20,000 to $17,500, a smaller package rather than a proposal removed.`));
-e.push(B(`M.D. Anderson Holiday Party (Tentative) rose ${usd(mda.gt1-mda.gt0)}, almost all of it catering, and still has no floor. Its purchase order number in the name changed.`));
-e.push(P(`Records that changed value as they moved status: Shell Private Event, Fabie Wedding Reception and Jennifer Morales, all at Aperitivo. Catapult 2027 is held and does not appear here.`,{before:80,size:19}));
-e.push(H('Records That Do Not Reconcile'));e.push(P("None. All 2,447 records from last week pair to a record this week, the 9 additions are the new prospects listed above, and nothing left the export. No re-dates, room changes, owner reassignments or backward moves. Venue + catering + AV reconstructs the Grand Total in all populated buckets, with Catapult 2027 and Becca & Chad's at their held values."));
-e.push(H('Duplicate Proposals'));e.push(P(`Same client quoted at both venues: ${dual.length} pairs, overstating prospect value by ${usd(F.dual_gross)} gross and ${usd(F.dual_wtd)} weighted (smaller side of each pair). Last week: 7 pairs, $467,857 and $58,482.`,{after:80}));
-e.push(table([2100,3600,1300,1300,1400],['Contact','Event','Astorian','Le Tesserae','Overstates'],dual.map(d=>[d.contact,d.ast.length>38?d.ast.slice(0,36)+'…':d.ast,usd(d.ast_gt),usd(d.lt_gt),usd(d.over)]),['Total',`${dual.length} pairs`,'','',usd(F.dual_gross)]));
-e.push(P(`Identical-value siblings: ${sib.map(s=>s.name).join(' and ')} both carry ${usd(sib[0].gt)}, with matching catering and AV.`,{before:100}));
-e.push(H('Data Hygiene Flags'));const wk=[['Payton','Week 12'],['Abt','Week 12'],['Mishal','Week 12'],['Megan King','Week 10'],['Delaina','Week 6']];const wkOf=n=>(wk.find(([k])=>n.includes(k))||[,''])[1];
-e.push(table([1500,4500,1300,1400,1100],['Venue','Event','Status','Grand Total','Flagged'],cancelReal.map(c=>[c.venue,c.name,c.status,usd(c.gt),wkOf(c.name)])));
-e.push(P(`Jennifer Viana + Alec Folk and Nicole & Alec are held at a $15,000 retained amount on purpose and are not errors. The three Closed records above overstate confirmed revenue by ${usd(sum(cancelClosed,'gt'))}.`,{before:80,size:19}));
-e.push(P('Event date passed, still Definite',{bold:true,before:140,after:60}));e.push(table([1500,4500,1500,2300],['Venue','Event','Event date','Grand Total'],F.pastdef.map(n=>[n.venue,n.name,n.ed,usd(n.gt)])));
-e.push(P('The November ones are just settling. The older ones need moving to Closed or Lost; if they did not happen, confirmed revenue is overstated.',{before:80,size:19}));
-e.push(P('Live proposals over $75,000 with no F&B minimum',{bold:true,before:140,after:60}));e.push(table([1500,4400,1500,2400],['Venue','Event','Status','Grand Total'],nofb.map(n=>[n.venue,n.name,n.status[0]+n.status.slice(1).toLowerCase(),usd(n.gt)])));
-e.push(P(`Zero-value record: The Chirados Tasting - Aperitivo (Definite, 12/15/2026, $0), second week. Sample records for deletion: ${F.tests.map(t=>`${t.name} (${t.venue}, Lost)`).join(' and ')}.`,{before:100}));
-e.push(H('How This Was Built'));e.push(P("Built from the four Triple Seat exports uploaded November 29, compared record by record against the November 21 exports, which reproduce the published dashboard exactly with the Becca & Chad's hold applied. Records were paired on Contact + Event Date, then Contact + Date Created, then Name + Date Created, then Event Date + Date Created. The Astorian report's second Prospect Date column is read for the catering and AV cutoffs, as before. Catering quoted from August 1 2026 (Aperitivo-only rooms exempt) and AV quoted from September 1 2026 come out of venue revenue pro rata, Deposit excluded from the category sum (median category sum 86.2% of Grand Total at The Astorian, 86.4% at Le Tesserae). Catapult 2027 and Becca & Chad's are held at their signed contracts under the stacked-proposal rule. Every month through September 2026 matches the published dashboard exactly.",{size:19}));
+h.push(P(`${EN.signed.n} contracts signed for ${usd(EN.signed.total)} of venue revenue, ${EN.sent.n} went out for signature, and ${EN.new_prospects.n} new prospects came in worth ${usd(EN.new_prospects.total)}, led by ${short(EN.new_prospects.largest[0])} at ${EN.new_prospects.largest[1]}. Confirmed 2027 is now ${usd(y27.now)} and ${pc.all.gap.toFixed(1)} points ahead of last year's pace.`));
+h.push(P(`Against that, PCL Holiday Party came down ${usd(pcl.gt0-pcl.gt1)} six days out with its floor unchanged (scope, not a stacked proposal), leaving The Astorian further behind 2025, and a third signed record now carries a stacked proposal.`));
 (async()=>{fs.writeFileSync(`${process.env.OUT_DIR}/highlights_${DATE}.docx`,await Packer.toBuffer(doc(h,1440)));console.log('ok')})();
