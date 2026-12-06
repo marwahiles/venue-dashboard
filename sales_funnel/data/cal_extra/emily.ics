@@ -1,0 +1,258 @@
+BEGIN:VCALENDAR
+X-WR-CALNAME:emily
+BEGIN:VEVENT
+DTSTART:20241025T100000
+SUMMARY: Jennifer Allen LT Tour - confirmed 
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20241025T130000
+SUMMARY:Rusti Bellue LT Tour | confirmed
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20241027T150000
+SUMMARY:Citlalli Martinez LT Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@letesseraeevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20241101T120000
+SUMMARY:Akin LT Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:addie@letesseraeevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250116T153000
+SUMMARY:TTE Private Tour of Le Tessarae
+STATUS:CONFIRMED
+ATTENDEE:mailto:info@thetiffanyeffect.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:chelsear@thetiffanyeffect.com
+ATTENDEE:mailto:amberk@thetiffanyeffect.com
+ATTENDEE:mailto:social@thetiffanyeffect.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250124T133000
+SUMMARY:Le Tess + JCO Open house Final Meeting @ LT - SEE NOTES
+STATUS:CONFIRMED
+ATTENDEE:mailto:danny@astorianevents.com
+ATTENDEE:mailto:byron@astorianevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:addie@astorianevents.com
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+ATTENDEE:mailto:almendra@jacksonandcompany.com
+ATTENDEE:mailto:deborah@astorianevents.com
+ATTENDEE:mailto:joe@astorianevents.com
+ATTENDEE:mailto:sebastien@jacksonandcompany.com
+ATTENDEE:mailto:mallory@jacksonandcompany.com
+ATTENDEE:mailto:rebekah@jacksonandcompany.com
+ATTENDEE:mailto:romain@astorianevents.com
+ATTENDEE:mailto:dani@astorianevents.com
+ATTENDEE:mailto:adam@jacksonandcompany.com
+ATTENDEE:mailto:astrid@jacksonandcompany.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250127T100000
+SUMMARY:Make LT Tour Packets
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250306T143000
+SUMMARY:AME Tour of La Tesserae
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:tayler@alyssameeks.com
+ATTENDEE:mailto:addie@letesseraeevents.com
+ATTENDEE:mailto:katelyn@alyssameeks.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250407T090000
+SUMMARY:Please ensure LT is as clean as possible for 3:30pm tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:dani@astorianevents.com
+ATTENDEE:mailto:deborah@astorianevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250724T150000
+SUMMARY:emily out apt tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250730T141500
+SUMMARY:NAN: Moontower Rentals - LT Tour - confirmed
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250820T110000
+SUMMARY:NAN: NXT LVL Weddings walkthrough
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20250910T133000
+SUMMARY:The Post Oak Hotel Tour and Lunch 
+STATUS:CONFIRMED
+ATTENDEE:mailto:deborah@astorianevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:addie@astorianevents.com
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:mallory@jacksonandcompany.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+ATTENDEE:mailto:dani@astorianevents.com
+ATTENDEE:mailto:meghan.smith@thepostoak.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20251002T133000
+SUMMARY:NAN: Fatima Safia | AST Tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20251014T140000
+SUMMARY:Farhana Khan | LT Tour - confirmed
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20251119T120000
+SUMMARY:Fayha Khimani | Aperitivo Tour w Rico - confirmed
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260513T110000
+SUMMARY:Venue Tour - Le Tesserae
+STATUS:CONFIRMED
+ATTENDEE:mailto:forevertate624@gmail.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:diana@dianaelaineevents.com
+ATTENDEE:mailto:diana@plannedwith.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260617T143000
+SUMMARY:Schedule Send Tour Confs
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260706T113000
+SUMMARY:Hannah Crawford Late AST Tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260721T163000
+SUMMARY:Tour of the Astorian with Emily McDonald (832-460-6695)
+STATUS:CONFIRMED
+ATTENDEE:mailto:dlopez@visithouston.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:kalmanza@visithouston.com
+ATTENDEE:mailto:lgonzalez@visithouston.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260723T093000
+SUMMARY:Send tour counts for JCO
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260731T100000
+SUMMARY:Schedule Send Mon. Tour Conf
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260807T130000
+SUMMARY:schedule send mon tours
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260817T083000
+SUMMARY:Eliza Poggi Sept tour AST&LT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260820T093000
+SUMMARY:Colene Albert-Philips | APT Tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260821T113000
+SUMMARY:Schedule Send Monday Tours
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260826T143000
+SUMMARY:Shelby Showers | APT Tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260827T100000
+SUMMARY:Briana Cooke | APT Tour confirmed
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260828T141500
+SUMMARY:Self Guieded Chris Normandeau | AST Tour
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20260928T100000
+SUMMARY:Agaphe Dawson - APT Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:adawson@gtt-na.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261101T130000
+SUMMARY:Jennifer Morales Tour - Aperitivo
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:jmorales_365@yahoo.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261102T120000
+SUMMARY:Four seasons tour of Le Tesserae 
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:addie@astorianevents.com
+ATTENDEE:mailto:mallory@astorianevents.com
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:marwah@astorianevents.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261102T130000
+SUMMARY:Four Seasons Tour at Four Seasons 
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@letesseraeevents.com
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:addie@astorianevents.com
+ATTENDEE:mailto:mallory@astorianevents.com
+ATTENDEE:mailto:marwah@astorianevents.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+ATTENDEE:mailto:courtney@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261110T103000
+SUMMARY:Devan Mathis Aperitivo Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:devanmathis@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T120000
+SUMMARY:Tiffany Onyeugo Aperitivo Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261118T130000
+SUMMARY: Christian Levesque Aperitivo Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:christianl@jamieshope.org
+END:VEVENT
+END:VCALENDAR

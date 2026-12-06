@@ -12,9 +12,11 @@ for person, evs in src.items():
         for b in open(f).read().split('BEGIN:VEVENT')[1:]:
             k = re.search(r'DTSTART:(\S+)', b).group(1) + '|' + re.search(r'SUMMARY:(.*)', b).group(1)
             have[k] = 'BEGIN:VEVENT' + b.split('END:VEVENT')[0] + 'END:VEVENT\n'
-    for start, summ, status, att in evs:
+    for ev in evs:
+        start, summ, status, att = ev[:4]; recurring = len(ev) > 4 and ev[4]
         ds = re.sub(r'[-:]', '', start[:19])
-        blk = f'BEGIN:VEVENT\nDTSTART:{ds}\nSUMMARY:{esc(summ)}\nSTATUS:{status.upper()}\n' + ''.join(f'ATTENDEE:mailto:{a}\n' for a in att) + 'END:VEVENT\n'
+        blk = (f'BEGIN:VEVENT\nDTSTART:{ds}\nSUMMARY:{esc(summ)}\nSTATUS:{status.upper()}\n' + ('RRULE:FREQ=WEEKLY\n' if recurring else '')
+               + ''.join(f'ATTENDEE:mailto:{a}\n' for a in att) + 'END:VEVENT\n')
         have[ds + '|' + esc(summ)] = blk
     open(f, 'w').write(f'BEGIN:VCALENDAR\nX-WR-CALNAME:{person}\n' + ''.join(have[k] for k in sorted(have)) + 'END:VCALENDAR\n')
     print(person, len(have))

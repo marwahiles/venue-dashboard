@@ -36511,7 +36511,7 @@
    "apo": 1,
    "rt": 1,
    "rd": 1,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -40938,7 +40938,7 @@
    "apo": 1,
    "rt": 1,
    "rd": 1,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -43161,7 +43161,7 @@
    "apo": 0,
    "rt": 0,
    "rd": 0,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -43541,7 +43541,7 @@
    "apo": 1,
    "rt": 0,
    "rd": 0,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -44890,7 +44890,7 @@
    "apo": 1,
    "rt": 1,
    "rd": 1,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -48139,7 +48139,7 @@
    "apo": 1,
    "rt": 0,
    "rd": 0,
-   "tour": 0
+   "tour": 1
   },
   {
    "v": "lt",
@@ -67521,7 +67521,7 @@
    "n": "Jennifer Allen",
    "date": "2024-10-25",
    "v": "lt",
-   "cal": "Courtney",
+   "cal": "Courtney/Emily",
    "rid": 1661
   },
   {
@@ -67535,7 +67535,14 @@
    "n": "Rusti Bellue",
    "date": "2024-10-25",
    "v": "lt",
-   "cal": "Courtney",
+   "cal": "Courtney/Emily",
+   "rid": null
+  },
+  {
+   "n": "Citlalli Martinez",
+   "date": "2024-10-27",
+   "v": "lt",
+   "cal": "Emily",
    "rid": null
   },
   {
@@ -68155,6 +68162,13 @@
    "rid": null
   },
   {
+   "n": "TTE Private",
+   "date": "2025-01-16",
+   "v": null,
+   "cal": "Emily",
+   "rid": null
+  },
+  {
    "n": "Khalid Mahmood",
    "date": "2025-01-17",
    "v": "astorian",
@@ -68740,6 +68754,13 @@
    "date": "2025-04-03",
    "v": "astorian",
    "cal": "Addie",
+   "rid": null
+  },
+  {
+   "n": "Please ensure LT is as clean as possible for 3",
+   "date": "2025-04-07",
+   "v": "lt",
+   "cal": "Emily",
    "rid": null
   },
   {
@@ -69674,6 +69695,13 @@
    "rid": 2038
   },
   {
+   "n": "emily out apt",
+   "date": "2025-07-24",
+   "v": null,
+   "cal": "Emily",
+   "rid": null
+  },
+  {
    "n": "Kiara McFail",
    "date": "2025-07-24",
    "v": "lt",
@@ -70297,6 +70325,13 @@
    "rid": 1759
   },
   {
+   "n": "Farhana Khan",
+   "date": "2025-10-14",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": null
+  },
+  {
    "n": "Julie Earley",
    "date": "2025-10-14",
    "v": "astorian",
@@ -70582,6 +70617,13 @@
    "v": "astorian",
    "cal": "Addie",
    "rid": 659
+  },
+  {
+   "n": "Fayha Khimani",
+   "date": "2025-11-19",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 1754
   },
   {
    "n": "Hope Warren",
@@ -72789,6 +72831,13 @@
    "rid": 2304
   },
   {
+   "n": "Hannah Crawford Late",
+   "date": "2026-07-06",
+   "v": "astorian",
+   "cal": "Emily",
+   "rid": null
+  },
+  {
    "n": "Kat Creech",
    "date": "2026-07-07",
    "v": "astorian",
@@ -73125,6 +73174,13 @@
    "rid": null
   },
   {
+   "n": "Eliza Poggi Sept",
+   "date": "2026-08-17",
+   "v": null,
+   "cal": "Emily",
+   "rid": null
+  },
+  {
    "n": "Ann Njaravelil",
    "date": "2026-08-18",
    "v": "astorian",
@@ -73151,6 +73207,13 @@
    "v": "lt",
    "cal": "Addie",
    "rid": 2025
+  },
+  {
+   "n": "Colene Albert-Philips",
+   "date": "2026-08-20",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 2124
   },
   {
    "n": "Jessica Sanchez",
@@ -73258,6 +73321,13 @@
    "rid": null
   },
   {
+   "n": "Shelby Showers",
+   "date": "2026-08-26",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 2366
+  },
+  {
    "n": "Tara Cava",
    "date": "2026-08-26",
    "v": "lt",
@@ -73279,6 +73349,13 @@
    "rid": 1239
   },
   {
+   "n": "Briana Cooke",
+   "date": "2026-08-27",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 1987
+  },
+  {
    "n": "Ellecia Centeno",
    "date": "2026-08-27",
    "v": "lt",
@@ -73298,6 +73375,13 @@
    "v": "astorian",
    "cal": "Addie",
    "rid": 1205
+  },
+  {
+   "n": "Self Guieded Chris Normandeau",
+   "date": "2026-08-28",
+   "v": "astorian",
+   "cal": "Emily",
+   "rid": null
   },
   {
    "n": "Aaminah Shamoon",
@@ -73690,6 +73774,13 @@
    "v": "astorian",
    "cal": "Mallory",
    "rid": 1237
+  },
+  {
+   "n": "Agaphe Dawson",
+   "date": "2026-09-28",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": null
   },
   {
    "n": "Angela Douglas",
@@ -74252,6 +74343,13 @@
    "rid": 1258
   },
   {
+   "n": "Jennifer Morales",
+   "date": "2026-11-01",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 2195
+  },
+  {
    "n": "Danitra Key",
    "date": "2026-11-02",
    "v": "astorian",
@@ -74262,7 +74360,7 @@
    "n": "Four seasons",
    "date": "2026-11-02",
    "v": "lt",
-   "cal": "Addie/Courtney/Mallory",
+   "cal": "Addie/Courtney/Emily/Mallory",
    "rid": null
   },
   {
@@ -74420,6 +74518,13 @@
    "rid": null
   },
   {
+   "n": "Devan Mathis",
+   "date": "2026-11-10",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": 2104
+  },
+  {
    "n": "Raquel Weisfeld",
    "date": "2026-11-10",
    "v": "lt",
@@ -74551,6 +74656,13 @@
    "v": "astorian",
    "cal": "Addie",
    "rid": 1173
+  },
+  {
+   "n": "Tiffany Onyeugo",
+   "date": "2026-11-18",
+   "v": "lt",
+   "cal": "Emily",
+   "rid": null
   },
   {
    "n": "Christin Hobbs",
@@ -75052,14 +75164,14 @@
     }
    },
    "2026": {
-    "tours": 287,
+    "tours": 289,
     "estimates": 152,
     "contracts": 24,
     "signed": 20,
     "open_prospect": 33,
     "open_tentative": 2,
     "lost": 97,
-    "no_estimate": 135,
+    "no_estimate": 137,
     "with_lead": 188,
     "time": {
      "lead_to_tour": {
@@ -75153,14 +75265,14 @@
     }
    },
    "t12": {
-    "tours": 305,
+    "tours": 307,
     "estimates": 165,
     "contracts": 30,
     "signed": 26,
     "open_prospect": 33,
     "open_tentative": 2,
     "lost": 104,
-    "no_estimate": 140,
+    "no_estimate": 142,
     "with_lead": 200,
     "time": {
      "lead_to_tour": {
@@ -75256,20 +75368,20 @@
   },
   "lt": {
    "2024": {
-    "tours": 151,
+    "tours": 152,
     "estimates": 88,
     "contracts": 27,
     "signed": 26,
     "open_prospect": 0,
     "open_tentative": 0,
     "lost": 62,
-    "no_estimate": 63,
-    "with_lead": 78,
+    "no_estimate": 64,
+    "with_lead": 79,
     "time": {
      "lead_to_tour": {
-      "n": 78,
-      "med": 13.0,
-      "p75": 26.5
+      "n": 79,
+      "med": 13,
+      "p75": 26.0
      },
      "tour_to_est": {
       "n": 78,
@@ -75357,14 +75469,14 @@
     }
    },
    "2025": {
-    "tours": 216,
-    "estimates": 134,
-    "contracts": 38,
-    "signed": 33,
+    "tours": 219,
+    "estimates": 135,
+    "contracts": 39,
+    "signed": 34,
     "open_prospect": 0,
     "open_tentative": 0,
     "lost": 101,
-    "no_estimate": 82,
+    "no_estimate": 84,
     "with_lead": 126,
     "time": {
      "lead_to_tour": {
@@ -75373,19 +75485,19 @@
       "p75": 29.2
      },
      "tour_to_est": {
-      "n": 113,
-      "med": 1,
+      "n": 114,
+      "med": 1.0,
       "p75": 3.0
      },
      "tour_to_contract": {
-      "n": 35,
-      "med": 16,
+      "n": 36,
+      "med": 17.5,
       "p75": 35.0
      },
      "tour_to_signed": {
-      "n": 32,
-      "med": 25.5,
-      "p75": 47.2
+      "n": 33,
+      "med": 26,
+      "p75": 47.0
      }
     },
     "by_cal": {
@@ -75458,35 +75570,35 @@
     }
    },
    "2026": {
-    "tours": 277,
-    "estimates": 163,
-    "contracts": 34,
-    "signed": 33,
-    "open_prospect": 28,
+    "tours": 284,
+    "estimates": 168,
+    "contracts": 36,
+    "signed": 35,
+    "open_prospect": 29,
     "open_tentative": 1,
-    "lost": 101,
-    "no_estimate": 114,
-    "with_lead": 193,
+    "lost": 103,
+    "no_estimate": 116,
+    "with_lead": 198,
     "time": {
      "lead_to_tour": {
-      "n": 193,
-      "med": 12,
+      "n": 198,
+      "med": 12.0,
       "p75": 19.0
      },
      "tour_to_est": {
-      "n": 149,
+      "n": 153,
       "med": 0,
       "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 29,
+      "n": 31,
       "med": 10,
-      "p75": 20.0
+      "p75": 19.5
      },
      "tour_to_signed": {
-      "n": 31,
+      "n": 33,
       "med": 27,
-      "p75": 41.5
+      "p75": 40.0
      }
     },
     "by_cal": {
@@ -75559,35 +75671,35 @@
     }
    },
    "t12": {
-    "tours": 283,
-    "estimates": 165,
-    "contracts": 35,
-    "signed": 34,
-    "open_prospect": 28,
+    "tours": 290,
+    "estimates": 170,
+    "contracts": 37,
+    "signed": 36,
+    "open_prospect": 29,
     "open_tentative": 1,
-    "lost": 102,
-    "no_estimate": 118,
-    "with_lead": 194,
+    "lost": 104,
+    "no_estimate": 120,
+    "with_lead": 199,
     "time": {
      "lead_to_tour": {
-      "n": 194,
-      "med": 12.0,
-      "p75": 19.0
+      "n": 199,
+      "med": 12,
+      "p75": 19.5
      },
      "tour_to_est": {
-      "n": 151,
+      "n": 155,
       "med": 0,
       "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 30,
+      "n": 32,
       "med": 10.5,
-      "p75": 18.5
+      "p75": 19.2
      },
      "tour_to_signed": {
-      "n": 32,
-      "med": 27.0,
-      "p75": 40.8
+      "n": 34,
+      "med": 26.5,
+      "p75": 40.0
      }
     },
     "by_cal": {
@@ -75662,19 +75774,19 @@
   },
   "both": {
    "2024": {
-    "tours": 334,
+    "tours": 335,
     "estimates": 201,
     "contracts": 59,
     "signed": 57,
     "open_prospect": 0,
     "open_tentative": 0,
     "lost": 144,
-    "no_estimate": 133,
-    "with_lead": 155,
+    "no_estimate": 134,
+    "with_lead": 156,
     "time": {
      "lead_to_tour": {
-      "n": 155,
-      "med": 13,
+      "n": 156,
+      "med": 13.0,
       "p75": 27.0
      },
      "tour_to_est": {
@@ -75763,14 +75875,14 @@
     }
    },
    "2025": {
-    "tours": 414,
-    "estimates": 255,
-    "contracts": 64,
-    "signed": 54,
+    "tours": 419,
+    "estimates": 256,
+    "contracts": 65,
+    "signed": 55,
     "open_prospect": 0,
     "open_tentative": 0,
     "lost": 201,
-    "no_estimate": 159,
+    "no_estimate": 163,
     "with_lead": 225,
     "time": {
      "lead_to_tour": {
@@ -75779,19 +75891,19 @@
       "p75": 30.0
      },
      "tour_to_est": {
-      "n": 225,
-      "med": 0,
+      "n": 226,
+      "med": 0.0,
       "p75": 3.0
      },
      "tour_to_contract": {
-      "n": 61,
-      "med": 18,
-      "p75": 38.0
+      "n": 62,
+      "med": 18.5,
+      "p75": 37.5
      },
      "tour_to_signed": {
-      "n": 53,
-      "med": 26,
-      "p75": 54.0
+      "n": 54,
+      "med": 26.5,
+      "p75": 53.0
      }
     },
     "by_cal": {
@@ -75864,35 +75976,35 @@
     }
    },
    "2026": {
-    "tours": 572,
-    "estimates": 315,
-    "contracts": 58,
-    "signed": 53,
-    "open_prospect": 61,
+    "tours": 582,
+    "estimates": 320,
+    "contracts": 60,
+    "signed": 55,
+    "open_prospect": 62,
     "open_tentative": 3,
-    "lost": 198,
-    "no_estimate": 257,
-    "with_lead": 381,
+    "lost": 200,
+    "no_estimate": 262,
+    "with_lead": 386,
     "time": {
      "lead_to_tour": {
-      "n": 381,
-      "med": 10,
-      "p75": 17.0
+      "n": 386,
+      "med": 10.0,
+      "p75": 17.8
      },
      "tour_to_est": {
-      "n": 288,
+      "n": 292,
       "med": 0.0,
       "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 53,
+      "n": 55,
       "med": 11,
-      "p75": 22.0
+      "p75": 21.5
      },
      "tour_to_signed": {
-      "n": 51,
+      "n": 53,
       "med": 27,
-      "p75": 45.0
+      "p75": 44.0
      }
     },
     "by_cal": {
@@ -75965,34 +76077,34 @@
     }
    },
    "t12": {
-    "tours": 596,
-    "estimates": 330,
-    "contracts": 65,
-    "signed": 60,
-    "open_prospect": 61,
+    "tours": 606,
+    "estimates": 335,
+    "contracts": 67,
+    "signed": 62,
+    "open_prospect": 62,
     "open_tentative": 3,
-    "lost": 206,
-    "no_estimate": 266,
-    "with_lead": 394,
+    "lost": 208,
+    "no_estimate": 271,
+    "with_lead": 399,
     "time": {
      "lead_to_tour": {
-      "n": 394,
-      "med": 10.0,
+      "n": 399,
+      "med": 10,
       "p75": 18.0
      },
      "tour_to_est": {
-      "n": 303,
+      "n": 307,
       "med": 0,
       "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 60,
+      "n": 62,
       "med": 13.0,
-      "p75": 27.2
+      "p75": 25.8
      },
      "tour_to_signed": {
-      "n": 58,
-      "med": 28.0,
+      "n": 60,
+      "med": 27.0,
       "p75": 47.0
      }
     },
@@ -76112,28 +76224,28 @@
     "not_open": 0
    },
    "2025": {
-    "toured": 137,
-    "toured_signed": 37,
+    "toured": 138,
+    "toured_signed": 38,
     "toured_open": 0,
-    "not": 294,
-    "not_signed": 64,
+    "not": 293,
+    "not_signed": 63,
     "not_open": 0
    },
    "2026": {
-    "toured": 157,
-    "toured_signed": 34,
-    "toured_open": 28,
-    "not": 249,
-    "not_signed": 73,
-    "not_open": 32
+    "toured": 162,
+    "toured_signed": 36,
+    "toured_open": 29,
+    "not": 244,
+    "not_signed": 71,
+    "not_open": 31
    },
    "t12": {
-    "toured": 163,
-    "toured_signed": 38,
-    "toured_open": 28,
-    "not": 258,
-    "not_signed": 74,
-    "not_open": 32
+    "toured": 168,
+    "toured_signed": 40,
+    "toured_open": 29,
+    "not": 253,
+    "not_signed": 72,
+    "not_open": 31
    }
   },
   "both": {
@@ -76146,28 +76258,28 @@
     "not_open": 0
    },
    "2025": {
-    "toured": 255,
-    "toured_signed": 55,
+    "toured": 256,
+    "toured_signed": 56,
     "toured_open": 0,
-    "not": 564,
-    "not_signed": 116,
+    "not": 563,
+    "not_signed": 115,
     "not_open": 1
    },
    "2026": {
-    "toured": 315,
-    "toured_signed": 52,
-    "toured_open": 61,
-    "not": 445,
-    "not_signed": 112,
-    "not_open": 49
+    "toured": 320,
+    "toured_signed": 54,
+    "toured_open": 62,
+    "not": 440,
+    "not_signed": 110,
+    "not_open": 48
    },
    "t12": {
-    "toured": 332,
-    "toured_signed": 60,
-    "toured_open": 61,
-    "not": 461,
-    "not_signed": 114,
-    "not_open": 49
+    "toured": 337,
+    "toured_signed": 62,
+    "toured_open": 62,
+    "not": 456,
+    "not_signed": 112,
+    "not_open": 48
    }
   }
  },
@@ -76175,17 +76287,18 @@
   "calendars": [
    "Addie",
    "Courtney",
+   "Emily",
    "Mallory"
   ],
-  "total_tours": 1493,
-  "matched": 849,
+  "total_tours": 1509,
+  "matched": 855,
   "cross_venue": 43,
   "venue_ai": 152,
   "first_tour": "Dec 2021",
   "last30": {
    "astorian": 32,
-   "lt": 34,
-   "both": 69
+   "lt": 36,
+   "both": 71
   }
  },
  "outlook": {

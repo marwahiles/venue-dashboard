@@ -39,7 +39,7 @@ Both read the same Triple Seat exports. Each publishes from its own folder: Netl
 Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandcompany), publish directory `site`.
 
 **Sales funnel** (rules: claude.ai project doc `sales_funnel/RULES.md`)
-1. Tours: for each of addie@, courtney@, mallory@astorianevents.com, run Google Calendar `list_events` with
+1. Tours: for each of addie@, courtney@, mallory@astorianevents.com and emily@letesseraeevents.com (added Dec 6 2026, history backfilled from Oct 2024), run Google Calendar `list_events` with
    `fullText: "tour"`, from 2 days before last week's refresh to today. Write `[[start, summary, status, [attendee emails]], ...]`
    per person to a JSON file and run `python3 sales_funnel/pipeline/cal_from_json.py that.json` (merges into `data/cal_extra/`).
    `data/cal_base/` holds the full tour history from the Nov 29 2026 Google exports (tour events only).
