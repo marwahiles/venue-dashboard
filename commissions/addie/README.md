@@ -24,11 +24,25 @@ python3 build.py /home/claude/exports/2026-12-06 2026-12-06       # this week's 
 | `build.py` | Fills `template.html` with Addie's rows (`EV`), company progress as percentages (`CO`), data quality notes (`DQ`) and the snapshot date, then runs the privacy check. |
 | `template.html` | The page. Made once from the Dec 1 published page by `make_template.py`. Change the page by changing that script, not by hand. |
 | `make_template.py` | One-time conversion of the Dec 1 page under the shared rules (privacy restructure of the Company tab, rule 3/4 wording, data quality bar). Already applied; it refuses to run on its own output. |
-| `restore_check.py` | Shared rule 7. `python3 restore_check.py <export folder> <snapshot> [published page]`. |
+| `restore_check.py` | Shared rule 7. `python3 restore_check.py <export folder> <snapshot> [published page]`. Its company percentages are venue-exports-only, to attribute rule effects against the old page. |
+| `../company.py` | The shared company figure (see below). |
 
 ## What the page carries (shared rule 1)
 
-Only Addie's events. The Company tab shows the company's qualified and projected revenue as a **percentage of the team threshold**, the threshold, and whether her own quota gate is met. The ledger's team commission line reads in percent too. No other booker's name, rows or totals and no company dollar figures are in the page or its data. Her team commission dollars are carried (`CO.teamQ` / `teamP`); they are $0 in every year today.
+Only Addie's events. The Company tab shows the company's qualified and projected revenue as a **percentage of the team threshold** (one decimal), the threshold, and whether her own quota gate is met. **Team commission is a percentage only, never dollars** (Marwah, Dec 6 2026): the ledger's team row shows the company percentages, and the ledger totals and the "Projected commission" KPI are individual commission plus bonus only. No other booker's name, rows or totals and no company dollar figures are in the page or its data.
+
+## Company figure: `../company.py`, shared with Courtney's tracker
+
+`company_progress(export_dir, snapshot)` is the one company-revenue figure behind every tracker's team percentage (Marwah, Dec 6 2026). It counts:
+
+- every owner's events in the two venue exports, on the Grand Total method with the shared rules (`tracker.py`). That already includes catering on combined venue invoices.
+- **plus** Jackson & Company catering billed separately through the Jackson portal for events at our venues. Only Astorian, Le Tesserae and Aperitivo locations are kept, using `location()` from `jackson/pipeline/build.py`. The booking-level (last) Status is read. Stages are the same as the venue side. The value is Grand Total minus Sales Tax minus the card fee (Convenience Fee plus the last Other column), with no beverage tax.
+
+**Double-count guard.** A Jackson record is dropped only when it matches a venue record on normalised name plus event date **and** that venue record carries catering. Alira Foundation 14th Annual Gala is also dropped. Every other name plus date match (47 on Dec 6, $1,471,738) is a venue record with no catering, paired with separately billed Jackson catering for the same event, so those records are kept. `guard='any'` drops every match instead, for comparison.
+
+Dollar components are returned under `_dollars` for build logs only. `build.py` writes only `q`, `c`, `t` and `p` into the page and asserts that none of the dollar components appear in it.
+
+`python3 ../company.py <export folder> <snapshot> [catering|any]` prints the percentages, the dollar components and every dropped Jackson record.
 
 ## Restore check, Dec 1, 2026 exports against `site/index.html`
 
@@ -48,7 +62,7 @@ python3 restore_check.py /home/claude/exports/2026-12-01 2026-12-01
 
 Addie, Dec 1: **2026** qualified $1,859,552, contracted $822,347, tentative $0, projected $2,681,899, projected commission $13,638 (all unchanged, and equal to the RULES.md snapshot history). **2027** contracted $1,920,498 → $1,850,508, projection $2,118,781 → $2,048,790, projected commission $2,376 → $976 (all from the Becca & Chad hold). **2028** unchanged.
 
-Company figures (now shown only as percentages): holds take $143,866 off the projected basis (Becca & Chad plus Catapult 2027, Courtney's); rule 4 adds $495 (two Definite records without a deposit move from Tentative at 90% to Contracted). 2027 projected progress 34.9% → 33.5%; 2026 unchanged at 65.8% qualified and 87.8% projected.
+Company figures, venue exports only (the old page's basis; the page now also adds Jackson catering through `company.py`): holds take $143,866 off the projected basis (Becca & Chad plus Catapult 2027, Courtney's); rule 4 adds $495 (two Definite records without a deposit move from Tentative at 90% to Contracted). 2027 projected progress 34.9% → 33.5%; 2026 unchanged at 65.8% qualified and 87.8% projected.
 
 **Rule 1 removals:** 155 rows of other bookers, the 10-name owner list, the Company tab's dollar KPIs, the all-bookers by-venue chart and the by-booker table.
 

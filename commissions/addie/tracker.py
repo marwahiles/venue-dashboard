@@ -175,6 +175,7 @@ def rows_from(folder, snapshot, rules=ALL_RULES):
             elif held:
                 pass                                                 # export already shows the held value
 
+            cat_export = cat                                         # catering on the record (after any hold)
             if canc:
                 tax = fee = bev = cat = 0.0
                 notes.append(f'Cancelled. Client forfeited ${gt:,.0f}, counted at that amount with no deductions, '
@@ -206,7 +207,7 @@ def rows_from(folder, snapshot, rules=ALL_RULES):
             out.append(dict(id=eid, name=name, contact=first(h, x, 'Contact').strip(), owner=owner, venue=vid,
                             date=d.isoformat(), gt=gt, tax=tax, fee=fee, bev=bev, disc=disc, flags=flags,
                             source=first(h, x, 'Campaign Source'), note='. '.join(notes), cat=cat,
-                            status=status, canc=canc))
+                            status=status, canc=canc, cat_export=cat_export))
     out.sort(key=lambda e: (e['date'], e['name']))
     return out, dq
 
@@ -232,8 +233,8 @@ def project(s):
 
 
 def company(events):
-    """Per year: progress to the team threshold as percentages only (shared rule 1), plus the team commission.
-    Only these derived numbers leave this module; no company dollar totals are written to the page."""
+    """Venue-exports-only company percentages, used by restore_check.py to attribute shared-rule effects.
+    The page takes its company figure from commissions/company.py (venue exports plus Jackson catering)."""
     out = {}
     for y in YEARS:
         ev = [e for e in events if e['date'][:4] == str(y)]

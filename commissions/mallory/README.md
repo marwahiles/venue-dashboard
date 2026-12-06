@@ -27,7 +27,7 @@ Example: `python3 commissions/mallory/build.py /home/claude/exports/2026-12-06 2
 
 | File | Job |
 |---|---|
-| `extract.py` | Reads the exports, applies holds, filters to her rows, builds the `EV` rows, the data quality notes and the team-threshold percentages |
+| `extract.py` | Reads the exports, applies holds, filters to her rows, builds the `EV` rows and the data quality notes, and takes the team-threshold percentages from `../company.py` |
 | `build.py` | Swaps the data into the template and applies the shared-rule patches |
 | `restore_check.py` | Rebuilds from an export folder and diffs every embedded value against a published page |
 | `check_independent.py` | Recompute of qualified, earned and projected from the raw CSVs, sharing no code with the build (RULES.md 12.1) |
@@ -35,10 +35,11 @@ Example: `python3 commissions/mallory/build.py /home/claude/exports/2026-12-06 2
 
 ## What the build applies from SHARED_RULES.md
 
-1. **Privacy.** Only rows with Owner = Mallory McNeill are written. Company revenue becomes two percentages of the
-   $10.5M team threshold per year (`TEAM`): qualified, and qualified + contracted + tentative (90% venue, 100% catering,
-   prospects out). It covers every owner at The Astorian, Le Tesserae, Aperitivo and Jackson & Company. No company
-   dollars and no other booker's rows reach the page.
+1. **Privacy.** Only rows with Owner = Mallory McNeill are written. Company revenue comes from the shared
+   `commissions/company.py` (`company_progress(export_dir, snapshot)`, the same figure on every tracker: venue
+   exports for all owners plus Jackson catering at our venues, no double counting). Only its `q` and `p`
+   percentages for 2027 and 2028 go into the page (`TEAM`). Her 2026 plan has no team commission. Its dollar keys are
+   never written. If `company.py` is missing, the page shows no team percentage. Nothing is computed locally.
 2. **Holds** from `pipeline/common.py` apply to venue records (none touch her rows as of Dec 6 2026).
 3. **Cancelled** (name contains cancel, postpone, resched, refund or void): Closed/Definite with Grand Total > 0 count at
    the Grand Total with no deductions, with a note in the events table. Tentative/Prospect and $0 are dropped and
@@ -49,14 +50,37 @@ Example: `python3 commissions/mallory/build.py /home/claude/exports/2026-12-06 2
    2026 (her component rule) and stays in from 2027. Card fee: Jackson `Convenience Fee`; venue exports use the
    **last** column named `Other`.
 
+## Decisions by Marwah, Dec 6 2026 (after the shared rules)
+
+- **Mis-filed production fee.** On her Jackson book, a non-empty grand-total `Other` (the last `Other` column)
+  that is 20% of Event Actual, within 0.5% or $1, is a production fee entered in the wrong column. It is
+  treated as the production fee, which means it is excluded under her 2026 plan and included from 2027. The event row carries a note and the
+  Events tab lists it under "Data quality". Any other value in that column stays in the grand total and is flagged in
+  the report only. Records it touches (Dec 1 and Dec 6 exports): **Samuel and Caitlin Wedding C&R, 9/26/2026,
+  $2,518.40** (2026 qualified −$2,518.40). Not touched: the $30.00 on Victoria Nguyen Wedding Tasting, 4/16/2026,
+  which is a 4% card fee and stays flagged.
+- **Venue credit where she sold both.** "Mallory's should include venue on any where she did both." A venue record
+  counts in every year, 2026 included, when **she owns the venue record** and catering is on it (Catering or Food > 0)
+  or she owns the matching Jackson record (normalised name + date, or contact + date). The venue side uses the venue
+  team's Grand Total method (GT − Sales Tax − card fee − 5.36% × Beverage, so the venue service charge stays in even
+  in 2026). These rows carry source `B` in 2026. When a venue record with catering also matches her Jackson record,
+  the venue side drops its catering share pro rata so catering is never counted twice. No such case exists today.
+  Added in the Dec 1 and Dec 6 exports: **Sysco Private Dinner, The Astorian, 11/17/2026, Closed, paid**, grand total
+  $16,939.58, counted at **$16,116.60** (2026 qualified). From 2027, every venue booking she leads already counted.
+  Events where she sold the catering but another salesperson owns the venue record (for example Twin Eagle, Lone Star,
+  Shell) are not credited with the venue.
+
 Rules carried from the published build: zero-revenue rows are dropped only when `Type` = Tasting (other $0 records
 stay, as published). Catering rows are listed by date then name, then venue rows in export order. 2024–2025
 catering and 2026 venue rows are out of scope.
 
 ## Restore check, Dec 1 2026
 
-`python3 commissions/mallory/restore_check.py /home/claude/exports/2026-12-01 2026-12-01`: 171 rows rebuilt against
-171 published, with two differences. Both come from shared rules.
+`python3 commissions/mallory/restore_check.py /home/claude/exports/2026-12-01 2026-12-01` now reports 172 rebuilt rows
+against 171 published. The two shared-rule differences below were the only ones before Marwah's Dec 6 decisions.
+Those decisions add two more: Samuel and Caitlin, with PF $0 → $2,518.40 plus a note, and Sysco Private Dinner, a new `B`
+row. The effect on Dec 1: 2026 qualified $1,520,880 → $1,534,478, earned $15,626 → $16,034, projected
+$1,668,096 → $1,681,694, projected commission $20,043 → $20,451, 2027 guaranteed minimum $15,032 → $15,338.
 
 | Difference | Dollars | Rule |
 |---|---|---|
@@ -65,7 +89,7 @@ catering and 2026 venue rows are out of scope.
 
 The rendered page also changes in three ways. The 2027/2028 note bar no longer says "with a deposit on record", and
 event rows lose "no deposit on record" (shared rule 4, no dollar effect: no 2027 event has qualified yet). The team
-line now shows the threshold percentage (shared rule 1). All 2026 and 2027 figures match the published page exactly:
+line now shows the threshold percentage (shared rule 1). Before Marwah's Dec 6 decisions, all 2026 and 2027 figures matched the published page exactly:
 qualified $1,520,880, earned $15,626, projected $1,668,096 / $20,043, 2027 projected $1,068,392, guaranteed minimum
 $15,032. Same-date events can appear in a different order in the events table. The published build's tie order came
 from a non-stable sort and cannot be reproduced. No figure depends on it.

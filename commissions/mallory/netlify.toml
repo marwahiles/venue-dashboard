@@ -1,0 +1,8 @@
+# Netlify site for mallory's own commission tracker: Base directory = commissions/mallory, publish = site. Only mallory's data is in this folder's site/.
+[build]
+  publish = "site"
+  command = ""
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

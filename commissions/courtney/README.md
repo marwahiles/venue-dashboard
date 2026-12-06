@@ -31,10 +31,12 @@ What the build does, in order:
 3. Cancellations (shared rule 3): CLOSED/DEFINITE with a grand total > 0 count the grand total with no deductions and
    a note; TENTATIVE/PROSPECT and grand total <= 0 are dropped and listed in the build log.
 4. Stages (shared rule 4): qualified = CLOSED, Amount Due <= 0, event date on or before the snapshot.
-5. Computes the company's progress to each year's team threshold from every booker's events, as whole percentages
-   only (shared rule 1). Only Courtney's rows and those percentages are written into the page.
+5. Takes the company's progress to each year's team threshold from `commissions/company.py` (Dec 6 2026): every booker
+   in the venue exports plus Jackson & Company catering billed separately at our venues, the same figure Addie's
+   tracker uses. Percentages to one decimal only (shared rule 1). Only Courtney's rows and those percentages are
+   written into the page; the dollar components appear in the build log only.
 6. Privacy check before writing: every row is hers, no staff name from any Owner/Lead Owner/Managers column appears,
-   `TEAM` holds whole numbers only, the company dollar views are gone. A failure stops the build.
+   `TEAM` holds q/c/t/p percentages (one decimal) only, the company dollar views are gone. A failure stops the build.
 7. Prints a build log: her totals by year, team percentages, card-fee sanity check (fee never negative or above 4% of
    the grand total), holds applied, dropped cancellations, CLOSED events with no deposit recorded.
 

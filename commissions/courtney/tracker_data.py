@@ -5,8 +5,9 @@ Two rule sets:
             (used only by restore_check.py to prove the parser reproduces the published page)
   shared  - RULES.md as overridden by commissions/SHARED_RULES.md (Dec 6 2026). This is what build.py publishes.
 
-Every event of every booker is returned (owner flag 0 = Courtney, 1 = other) because the team-threshold
-percentage needs the company total. Only Courtney's rows are ever written into the page.
+Every event of every booker is returned (owner flag 0 = Courtney, 1 = other). Only Courtney's rows are ever written
+into the page. Since Dec 6 2026 the team-threshold percentage comes from commissions/company.py (venue exports plus
+Jackson catering at our venues), shared with Addie's tracker, not from these rows.
 """
 import csv, glob, hashlib, os, sys
 from datetime import date, datetime

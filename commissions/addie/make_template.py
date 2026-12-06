@@ -4,8 +4,10 @@ Usage: python3 make_template.py [source page] [out template]
 
 Layout, styling and the commission tab are kept.  Changes, each asserted to apply exactly once:
   rule 1  privacy: OWNERS/REPS hold Addie only; every row in EV is hers; the Company tab shows progress to the team
-          threshold as percentages only (CO block computed in the build); company dollar KPIs, the all-bookers
-          venue chart and the by-booker table are gone; ledger team lines read in percent.
+          threshold as percentages only (CO block from commissions/company.py, shared with every tracker: venue
+          exports plus Jackson catering at our venues); company dollar KPIs, the all-bookers venue chart and the
+          by-booker table are gone.  Team commission is a percentage only, never dollars (Marwah, Dec 6 2026): the
+          ledger's team row reads in percent and the totals and the projected-commission KPI exclude it.
   rule 3  note bar explains the cancellation rule; rule 4 status wording; a data-quality note bar on Events (DQ).
 Data blocks become placeholders that build.py fills: EV, CO, DQ, snapshot date (header, SNAPSHOT, footer).
 Already applied: re-running it on template.html fails its own assertions rather than editing twice.
@@ -33,7 +35,7 @@ def resub(pat, new):
 
 # ---- data placeholders ----------------------------------------------------------------------------------------
 resub(r'const OWNERS=\[.*?\];\nconst REPS=\[.*?\];\n', 'const OWNERS=["Addie Ford"];\nconst REPS=["Addie Ford"];\n')
-resub(r'const EV=\[.*?\];\n', 'const EV=/*EV*/[];\n/* Company progress to the team threshold, in percent of the threshold, and the team commission (shared rule 1:\n   no company dollar totals in the page). Computed by build.py from every booker\'s events. */\nconst CO=/*CO*/{};\nconst DQ=/*DQ*/[];\n')
+resub(r'const EV=\[.*?\];\n', 'const EV=/*EV*/[];\n/* Company progress to the team threshold in percent of the threshold, one decimal: q qualified, c contracted,\n   t tentative, p projected (tentative at 90%). From commissions/company.py, the same figure on every tracker\n   (venue exports plus Jackson & Company catering billed separately at our venues). No company dollars (rule 1). */\nconst CO=/*CO*/{};\nconst DQ=/*DQ*/[];\n')
 sub("const SNAPSHOT = new Date('2026-12-01T00:00:00');", "const SNAPSHOT = new Date('/*SNAPISO*/T00:00:00');")
 sub('Tripleseat snapshot December 1, 2026', 'Tripleseat snapshot /*SNAPLABEL*/')
 sub('Built from the Tripleseat exports dated December 1, 2026.', 'Built from the Tripleseat exports dated /*SNAPLABEL*/.')
@@ -51,7 +53,7 @@ sub("const isRep  = e => e[3] < REPS.length;\n", '')
 sub('''function coQualified(year) {
   return sum(pick(year).filter(e => st(e) === 2), e => rv(e));
 }
-''', '''const CO0 = { qPct:0, pPct:0, teamQ:0, teamP:0 };
+''', '''const CO0 = { q:0, c:0, t:0, p:0 };
 const coOf = y => CO[y] || CO0;
 const pct  = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
 ''')
@@ -60,21 +62,41 @@ sub('''  const coQ = coQualified(rYr);
   const team = teamOK ? Math.max(0, coQ - P.co) * TEAM_RATE : 0;''',
 '''  const C = coOf(rYr);
   const teamOK = !P.gate || s.qualified >= QUOTA;
-  const team = teamOK ? C.teamQ : 0;''')
+  const team = 0;   // team commission is shown as a percentage only, never dollars (Marwah, Dec 6 2026)''')
+sub('''    { l:'Projected commission', v:fmt(projComm + team),
+      s: fmt(earned) + ' earned so far &middot; projection assumes contracted collects in full and tentative converts at 90%' }''',
+'''    { l:'Projected commission', v:fmt(projComm),
+      s: fmt(earned) + ' earned so far &middot; individual commission; team commission is shown as a percentage on the Company tab &middot; projection assumes contracted collects in full and tentative converts at 90%' }''')
 sub('''  const coAll  = split(pick(rYr));
   const coProj = project(coAll);
   const teamProjOK = !P.gate || weighted >= QUOTA;
   const teamProj = teamProjOK ? Math.max(0, coProj - P.co) * TEAM_RATE : 0;''',
-'''  const teamProjOK = !P.gate || weighted >= QUOTA;
-  const teamProj = teamProjOK ? C.teamP : 0;''')
-sub('''      d: !teamOK ? 'Needs your own quota met first' : coQ > P.co ? fmt(coQ - P.co) + ' above ' + coK + ' &times; 0.5%' : 'Company is ' + fmt(P.co - coQ) + ' short of ' + coK,''',
-'''      d: !teamOK ? 'Needs your own quota met first' : 'Company qualified revenue is at ' + pct(C.qPct) + ' of the ' + coK + ' threshold' + (C.qPct >= 100 ? '; 0.5% above it' : ''),''')
-sub(''': coProj > P.co ? fmt(coProj - P.co) + ' above ' + coK + ' &times; 0.5%' : 'Company projects ' + fmt(P.co - coProj) + ' short' }''',
-''': 'Company projects ' + pct(C.pPct) + ' of the ' + coK + ' threshold' + (C.pPct >= 100 ? '; 0.5% above it' : '') }''')
+'''  const teamProjOK = !P.gate || weighted >= QUOTA;''')
+sub('''    { n:'Team commission',
+      d: !teamOK ? 'Needs your own quota met first' : coQ > P.co ? fmt(coQ - P.co) + ' above ' + coK + ' &times; 0.5%' : 'Company is ' + fmt(P.co - coQ) + ' short of ' + coK,
+      v: team, p: teamProj,
+      pd: !teamProjOK ? 'Needs your own quota met first' : coProj > P.co ? fmt(coProj - P.co) + ' above ' + coK + ' &times; 0.5%' : 'Company projects ' + fmt(P.co - coProj) + ' short' }
+  ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
+    '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
+    fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
+    '<tr class="tot"><td>Total</td>' + money(earned, true) + money(projComm + bonus + teamProj, true) + '</tr></tbody>';''',
+'''  ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
+    '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
+    fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
+    '<tr><td>Team commission<span class="sub">0.5% of qualified company revenue above the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your own quota gate is met' : '. Needs your own quota met first') : '. Paid even if you miss your own quota') +
+      '. Shown as a percentage only; the amount is set by the Company at payout</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '<span class="sub">company qualified, of the threshold</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">company projected, of the threshold' +
+      (P.gate && !teamProjOK ? '. Needs your own quota met first' : '') + '</span></td></tr>' +
+    '<tr class="tot"><td>Total<span class="sub">Individual commission and bonus. Team commission is shown as a percentage only</span></td>' +
+    money(earned, true) + money(projComm + bonus, true) + '</tr></tbody>';''')
+sub("Company revenue now includes Jackson &amp; Company venue catering, which is not in these exports, so the company figures here run low.",
+    "Company revenue includes Jackson &amp; Company catering billed separately for events at our venues, and the percentages here include it.")
 
 # ---- company tab: percentages only (rule 1) ---------------------------------------------------------------------
 resub(r'    <strong>Qualified revenue:</strong> same method as the commission tab\. Grand total less sales tax, the credit card fee and 5\.36% of beverage, for every booker across all three venues\.\n',
-      '    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.\n')
+      '    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues (including catering on combined venue invoices), plus Jackson &amp; Company catering billed separately for events at our venues, net of sales tax and card fees. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.\n')
 sub('''        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
         <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
       </div>
@@ -95,8 +117,8 @@ function renderCompany() {
   document.getElementById('c-rail-scale').innerHTML = '<span>0%</span><span>50%</span><span>100% = ' + fmtK(P.co) + ' threshold</span>';
 
   document.getElementById('c-kpis').innerHTML = [
-    { l:'Company qualified revenue', v:pct(C.qPct), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
-    { l:'Company projected at year end', v:pct(C.pPct), s:'Qualified and contracted in full, tentative at 90%' },
+    { l:'Company qualified revenue', v:pct(C.q), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
+    { l:'Company projected at year end', v:pct(C.p), s:'Qualified and contracted in full, tentative at 90%' },
     { l:'Team threshold', v:'$' + P.co.toLocaleString(), s:'0.5% of qualified company revenue above it' },
     { l:'Your quota gate', v: !P.gate ? 'Not required' : qMet ? 'Met' : 'Not yet met',
       s: !P.gate ? 'The 2026 letter pays team commission even if you miss your own quota'
@@ -105,8 +127,8 @@ function renderCompany() {
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
 
-  const pQ = Math.min(100, C.qPct);
-  const pP = Math.max(0, Math.min(100 - pQ, C.pPct - C.qPct));
+  const pQ = Math.min(100, C.q);
+  const pP = Math.max(0, Math.min(100 - pQ, C.p - C.q));
   document.getElementById('c-rail').innerHTML =
     '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
     '<div class="rail-seg" style="width:' + pP + '%;background:#378ADD;"></div>';
@@ -130,9 +152,9 @@ sub('''  const pills = ['<span class="pill pp">Tentative</span>',''',
 
   const pills = ['<span class="pill pp">Tentative</span>',''')
 
-for leftover in ('coQualified', 'coProj', 'c-booker-table', 'c-chart', 'Courtney', 'OWNERS[e[3]]'):
+for leftover in ('coQualified', 'coProj', 'c-booker-table', 'c-chart', 'Courtney', 'OWNERS[e[3]]', 'teamQ', 'teamP', 'teamProj', 'C.qPct'):
     if leftover == 'OWNERS[e[3]]':
         continue                       # the events table still prints the booker; OWNERS is Addie only
-    assert leftover not in h, f'{leftover} still in the template'
+    assert not re.search(r'(?<![\w.])' + re.escape(leftover) + r'(?!\w)', h), f'{leftover} still in the template'
 open(out, 'w').write(h)
 print('wrote', out, len(h), 'bytes')

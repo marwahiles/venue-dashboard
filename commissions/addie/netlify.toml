@@ -1,0 +1,8 @@
+# Netlify site for addie's own commission tracker: Base directory = commissions/addie, publish = site. Only addie's data is in this folder's site/.
+[build]
+  publish = "site"
+  command = ""
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

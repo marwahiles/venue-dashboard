@@ -20,6 +20,8 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tracker_data as TD  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..'))
+import company as CO  # noqa: E402  the one shared company-revenue figure for every tracker (Marwah, Dec 6 2026)
 
 PRIVACY_MARK = '/* privacy: SHARED_RULES.md rule 1 applied */'
 THRESHOLDS = {2026: 6500000, 2027: 10500000, 2028: 10500000}   # TERMS[y].co on the page; checked against it below
@@ -43,7 +45,7 @@ COMPANY_HTML = '''<!-- ===================== COMPANY ===================== -->
   <div class="note-bar">
     <strong>Team commission:</strong>
     &nbsp;<span id="c-team-note"></span><br>
-    <strong>Shown as a percentage:</strong> company revenue is all bookers at all three venues on the same method as hers (net of sales tax, credit card fees and the 5.36% beverage tax). Only its progress to the threshold is shown, as a percentage.
+    <strong>Shown as a percentage:</strong> company revenue is all bookers at all three venues on the same method as hers (net of sales tax, credit card fees and the 5.36% beverage tax), which includes catering on combined venue invoices, plus Jackson &amp; Company catering billed separately for events at our venues (net of sales tax and card fees). Only its progress to the threshold is shown, as a percentage.
   </div>
 
   <div class="kpi-grid" id="c-kpis"></div>
@@ -97,7 +99,7 @@ function renderCompany() {
     '<div class="rail-seg" style="width:' + pC + '%;background:#378ADD;"></div>' +
     '<div class="rail-seg" style="width:' + pT + '%;background:#EF9F27;"></div>';
   document.getElementById('c-liq').innerHTML =
-    'Qualified ' + tp.q + '%, contracted ' + tp.c + '%, tentative ' + tp.t + '% of the threshold, each rounded to the nearest percent.';
+    'Qualified ' + tp.q + '%, contracted ' + tp.c + '%, tentative ' + tp.t + '% of the threshold, to one decimal.';
 }
 
 '''
@@ -115,10 +117,14 @@ def privatise(h):
 /* Row: id, name, contact, owner (always 0, Courtney), venue, date,
    beverage, event grand total, sales tax, credit card fee (the second "Other" column),
    discount memo, status flags, source, note, catering. Courtney's events only.
-   TEAM: company progress to the year's team threshold, whole percentages computed in the build
+   TEAM: company progress to the year's team threshold, percentages to one decimal computed in the build
+   by commissions/company.py, the same figure on every tracker
    (q qualified, c contracted, t tentative, p projected with tentative at 90%). No company dollars. */
 const TEAM = {};''')
-    h = once(h, "so the company number here runs low.", "so the percentage here runs low.")
+    h = once(h, "The letter counts Jackson &amp; Company venue catering in the company figure; that revenue is not in these exports, so the company number here runs low.",
+             "The letter counts Jackson &amp; Company venue catering in the company figure, and the percentage here includes it.")
+    h = once(h, "Le Tesserae and Aperitivo. Jackson &amp; Company catering not included'",
+             "Le Tesserae and Aperitivo, plus Jackson &amp; Company catering billed separately'")
     # commission tab: team commission as a percentage, never dollars
     h = once(h, '''function coQualified(year) {
   return sum(pick(year).filter(e => st(e) === 2), e => rv(e));
@@ -168,14 +174,12 @@ const TEAM = {};''')
 
 
 # ─────────────────────────── data ───────────────────────────
-def team_block(rows):
-    out = {}
-    for y, th in THRESHOLDS.items():
-        s = TD.split([e for e in rows if int(e['date'][:4]) == y])
-        pct = lambda v: int(round(v / th * 100))
-        out[y] = dict(q=pct(s['qualified']), c=pct(s['contracted']), t=pct(s['tentative']),
-                      p=pct(s['qualified'] + s['contracted'] + s['tentative'] * W_TENT))
-    return out
+def team_block(export_dir, snap):
+    """Company progress to each threshold from commissions/company.py (venue exports plus Jackson catering at our
+    venues), so Courtney's and Addie's trackers show the same percentages.  Only q/c/t/p reach the page."""
+    pr = CO.company_progress(export_dir, snap)
+    assert CO.THRESHOLD == THRESHOLDS, 'company.py thresholds differ from this tracker'
+    return {y: {k: pr[y][k] for k in ('q', 'c', 't', 'p')} for y in THRESHOLDS}, pr
 
 
 def label(d):
@@ -283,7 +287,8 @@ def privacy_check(h, folder):
     for w in ('by booker', 'other bookers', '">by venue</div>', 'team commission per rep', 'qualified company revenue\', v:fmt'):
         assert w not in low, f'"{w}" still on the page'
     t = json.loads(re.search(r'const TEAM = (\{.*?\});', h).group(1))
-    assert all(isinstance(v, int) for y in t.values() for v in y.values()), 'TEAM must hold whole percentages only'
+    assert all(isinstance(v, (int, float)) and round(v, 1) == v for y in t.values() for v in y.values()) and \
+        all(set(y) == {'q', 'c', 't', 'p'} for y in t.values()), 'TEAM must hold percentages (one decimal) only'
     assert 'c-venue-table' not in h and 'c-chart' not in h, 'company dollar views still on the page'
     print(f'privacy check passed: {len(ev)} rows all hers, none of {len(staff_names(folder))} staff names present, team figures are percentages only')
 
@@ -304,7 +309,7 @@ def main():
     rows, checks = TD.load(a.export_dir, snap, 'shared')
     mine = [e for e in rows if e['owner'] == 0]
     EV = [TD.to_row(e) for e in mine]
-    TEAM = team_block(rows)
+    TEAM, company_log = team_block(a.export_dir, snap)
 
     h = privatise(tpl)
     for y, th in THRESHOLDS.items():
@@ -347,6 +352,10 @@ def main():
     nodep = [e for e in mine if e['status'] == 'CLOSED' and e['dep'] <= 0]
     print(f'data quality: {len(nodep)} of her CLOSED events have no deposit recorded (shared rule 4: noted, not a blocker)'
           + ''.join(f'\n  {e["name"]} {e["date"]}' for e in nodep))
+    for y in THRESHOLDS:   # dollars for the log only, never the page
+        dd = company_log[y]['_dollars']
+        print(f"  company {y}: venue P {usd(dd['venue']['p'])} + Jackson P {usd(dd['jackson']['p'])} "
+              f"({dd['jackson']['n']} records); venue-only {dd['venue_only_pct']['q']}% / {dd['venue_only_pct']['p']}%")
     print('wrote', a.out)
 
 

@@ -195,7 +195,7 @@ footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-hei
   <div class="note-bar">
     <strong>Team commission:</strong>
     &nbsp;<span id="c-team-note"></span><br>
-    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.
+    <strong>Qualified revenue:</strong> same method as the commission tab, for every booker across all three venues (including catering on combined venue invoices), plus Jackson &amp; Company catering billed separately for events at our venues, net of sales tax and card fees. Company progress is shown as a percentage of the threshold only; this page carries no company dollar totals.
   </div>
 
   <div class="kpi-grid" id="c-kpis"></div>
@@ -245,8 +245,9 @@ const OWNERS=["Addie Ford"];
 const REPS=["Addie Ford"];
 const VENUES=["The Astorian", "Le Tesserae", "Aperitivo"];
 const EV=/*EV*/[];
-/* Company progress to the team threshold, in percent of the threshold, and the team commission (shared rule 1:
-   no company dollar totals in the page). Computed by build.py from every booker's events. */
+/* Company progress to the team threshold in percent of the threshold, one decimal: q qualified, c contracted,
+   t tentative, p projected (tentative at 90%). From commissions/company.py, the same figure on every tracker
+   (venue exports plus Jackson & Company catering billed separately at our venues). No company dollars (rule 1). */
 const CO=/*CO*/{};
 const DQ=/*DQ*/[];
 
@@ -262,7 +263,7 @@ const PLAN = {
           teamNote: '0.5% on qualified company revenue above $6,500,000, paid to each rep even if they miss their personal quota.' },
   2027: { co: 10500000, gate: true, label: '2027 plan terms',
           payout: 'Paid twice a year: the last payday of July 2027 for revenue above quota that has qualified by June 30 (nothing in July if quota is not yet met), and the last payday of January 2028 for the rest. Only to employees still active on the payout date. Cancelled, refunded or discounted events may be recovered from a later payment.',
-          teamNote: '0.5% on qualified company revenue above $10,500,000, and only if the rep has also met their own $2,000,000 quota. Company revenue now includes Jackson &amp; Company venue catering, which is not in these exports, so the company figures here run low.' },
+          teamNote: '0.5% on qualified company revenue above $10,500,000, and only if the rep has also met their own $2,000,000 quota. Company revenue includes Jackson &amp; Company catering billed separately for events at our venues, and the percentages here include it.' },
   2028: { co: 10500000, gate: true, label: '2027 plan terms assumed (no 2028 letter yet)',
           payout: 'No 2028 letter yet. Shown on 2027 terms: paid twice a year, only to employees still active on the payout date.',
           teamNote: '0.5% on qualified company revenue above $10,500,000, only if the rep has met their own quota. 2027 terms assumed until a 2028 letter exists.' }
@@ -340,7 +341,7 @@ function yearFrac(year) {
   const s = new Date(year,0,1), t = new Date(year+1,0,1);
   return (SNAPSHOT - s) / (t - s);
 }
-const CO0 = { qPct:0, pPct:0, teamQ:0, teamP:0 };
+const CO0 = { q:0, c:0, t:0, p:0 };
 const coOf = y => CO[y] || CO0;
 const pct  = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
 
@@ -384,7 +385,7 @@ function renderRep() {
   document.getElementById('r-payout').innerHTML = P.payout;
   const C = coOf(rYr);
   const teamOK = !P.gate || s.qualified >= QUOTA;
-  const team = teamOK ? C.teamQ : 0;
+  const team = 0;   // team commission is shown as a percentage only, never dollars (Marwah, Dec 6 2026)
   const earned = over * RATE + bonus + team;
 
   document.getElementById('r-kpis').innerHTML = [
@@ -397,8 +398,8 @@ function renderRep() {
       s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Nothing pays on the individual track until this reaches zero' },
     { l:'Contracted, not qualified', v:fmt(s.contracted),
       s:'Signed and deposited. Counts once the event runs and the client pays in full' },
-    { l:'Projected commission', v:fmt(projComm + team),
-      s: fmt(earned) + ' earned so far &middot; projection assumes contracted collects in full and tentative converts at 90%' }
+    { l:'Projected commission', v:fmt(projComm),
+      s: fmt(earned) + ' earned so far &middot; individual commission; team commission is shown as a percentage on the Company tab &middot; projection assumes contracted collects in full and tentative converts at 90%' }
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
 
@@ -472,7 +473,6 @@ function renderRep() {
     '</td><td class="num">' + fmt(s.qualified) + '</td><td class="num">' + fmt(weighted) + '</td></tr></tbody>';
 
   const teamProjOK = !P.gate || weighted >= QUOTA;
-  const teamProj = teamProjOK ? C.teamP : 0;
   const coK = fmtK(P.co);
   const money = (v, big) => '<td class="num" style="font-size:' + (big ? '17px;' : '15px;') +
     (v > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(v) + '</td>';
@@ -485,14 +485,17 @@ function renderRep() {
       p: projComm,
       pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short at 90% weighting' },
     { n:'New client bonus', d:'No events flagged as originations yet', v: bonus, p: bonus, pd:'Needs an origination list' },
-    { n:'Team commission',
-      d: !teamOK ? 'Needs your own quota met first' : 'Company qualified revenue is at ' + pct(C.qPct) + ' of the ' + coK + ' threshold' + (C.qPct >= 100 ? '; 0.5% above it' : ''),
-      v: team, p: teamProj,
-      pd: !teamProjOK ? 'Needs your own quota met first' : 'Company projects ' + pct(C.pPct) + ' of the ' + coK + ' threshold' + (C.pPct >= 100 ? '; 0.5% above it' : '') }
   ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
     '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
     fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
-    '<tr class="tot"><td>Total</td>' + money(earned, true) + money(projComm + bonus + teamProj, true) + '</tr></tbody>';
+    '<tr><td>Team commission<span class="sub">0.5% of qualified company revenue above the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your own quota gate is met' : '. Needs your own quota met first') : '. Paid even if you miss your own quota') +
+      '. Shown as a percentage only; the amount is set by the Company at payout</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '<span class="sub">company qualified, of the threshold</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">company projected, of the threshold' +
+      (P.gate && !teamProjOK ? '. Needs your own quota met first' : '') + '</span></td></tr>' +
+    '<tr class="tot"><td>Total<span class="sub">Individual commission and bonus. Team commission is shown as a percentage only</span></td>' +
+    money(earned, true) + money(projComm + bonus, true) + '</tr></tbody>';
 
   // catering credit, September 2026 onward
   document.getElementById('r-cat-lbl').textContent = rYr === 2026 ? 'Catering credit, September 2026 onward' : 'Catering credit';
@@ -535,8 +538,8 @@ function renderCompany() {
   document.getElementById('c-rail-scale').innerHTML = '<span>0%</span><span>50%</span><span>100% = ' + fmtK(P.co) + ' threshold</span>';
 
   document.getElementById('c-kpis').innerHTML = [
-    { l:'Company qualified revenue', v:pct(C.qPct), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
-    { l:'Company projected at year end', v:pct(C.pPct), s:'Qualified and contracted in full, tentative at 90%' },
+    { l:'Company qualified revenue', v:pct(C.q), s:'of the ' + fmtK(P.co) + ' threshold. All bookers, all three venues' },
+    { l:'Company projected at year end', v:pct(C.p), s:'Qualified and contracted in full, tentative at 90%' },
     { l:'Team threshold', v:'$' + P.co.toLocaleString(), s:'0.5% of qualified company revenue above it' },
     { l:'Your quota gate', v: !P.gate ? 'Not required' : qMet ? 'Met' : 'Not yet met',
       s: !P.gate ? 'The 2026 letter pays team commission even if you miss your own quota'
@@ -545,8 +548,8 @@ function renderCompany() {
   ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
     '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
 
-  const pQ = Math.min(100, C.qPct);
-  const pP = Math.max(0, Math.min(100 - pQ, C.pPct - C.qPct));
+  const pQ = Math.min(100, C.q);
+  const pP = Math.max(0, Math.min(100 - pQ, C.p - C.q));
   document.getElementById('c-rail').innerHTML =
     '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
     '<div class="rail-seg" style="width:' + pP + '%;background:#378ADD;"></div>';

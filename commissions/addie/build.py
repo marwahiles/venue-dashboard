@@ -14,6 +14,8 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tracker as T
+sys.path.insert(0, os.path.join(HERE, '..'))
+import company as CP   # the one shared company-revenue figure for every tracker (Marwah, Dec 6 2026)
 
 folder, snap = sys.argv[1], date.fromisoformat(sys.argv[2])
 out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 'build', 'index.html')
@@ -21,8 +23,8 @@ label = snap.strftime('%B ') + str(snap.day) + snap.strftime(', %Y')
 
 ev, dq = T.rows_from(folder, snap)
 mine = [e for e in ev if e['owner'] == T.REP]
-co = T.company(ev)
-co_page = {y: {k: v for k, v in c.items() if not k.startswith('_')} for y, c in co.items()}
+co = CP.company_progress(folder, snap)
+co_page = {y: {k: co[y][k] for k in ('q', 'c', 't', 'p')} for y in T.YEARS}   # percentages only, no team dollars
 
 h = open(os.path.join(HERE, 'template.html')).read()
 J = lambda o: json.dumps(o, separators=(',', ':'), ensure_ascii=False)
@@ -37,9 +39,10 @@ h = h.replace('/*SNAPLABEL*/', label)
 others = sorted({e['owner'] for e in ev} - {T.REP}) + T.OWNERS[1:]
 leaks = sorted({o for o in others if o and o in h})
 co_dollars = []
-for y, c in co.items():
-    for k in ('_coQ', '_coP'):
-        v = c[k]
+for y in T.YEARS:
+    d = co[y]['_dollars']
+    for v in [d[part][k] for part in ('venue', 'jackson', 'total') for k in ('q', 'c', 't', 'p')] + \
+             [max(0.0, d['total'][k] - d['threshold']) * CP.TEAM_RATE for k in ('q', 'p')]:
         if v >= 1000:
             co_dollars += [f'{round(v):,}', str(round(v)), f'{v:.2f}', f'{round(v / 1000)}K']
 leaks += [s for s in co_dollars if re.search(r'(?<![\d.,])' + re.escape(s) + r'(?![\d,])', h)]
@@ -56,4 +59,7 @@ for y in T.YEARS:
     p = T.project(s)
     print(f"  {y}: qualified {s['qualified']:,.0f}  contracted {s['contracted']:,.0f}  tentative {s['tentative']:,.0f}  "
           f"projected {p:,.0f}  projected commission {max(0, p - T.QUOTA) * T.RATE:,.0f}  "
-          f"company {co[y]['qPct']}% qualified / {co[y]['pPct']}% projected of ${T.THRESHOLD[y]:,}")
+          f"company {co[y]['q']}% qualified / {co[y]['p']}% projected of ${T.THRESHOLD[y]:,}")
+    d = co[y]['_dollars']        # log only, never the page
+    print(f"        company dollars (log only): venue P {d['venue']['p']:,.0f} + Jackson P {d['jackson']['p']:,.0f} "
+          f"({d['jackson']['n']} records); venue-only {d['venue_only_pct']['q']}% / {d['venue_only_pct']['p']}%")

@@ -50,6 +50,9 @@ def render(template, payload, snap):
     # ---- data constants ----
     for k in ('VENUES', 'EV', 'DROPPED', 'CANCELLED', 'LOSTN'):
         h = set_const(h, k, payload[k])
+    if 'const DQ=' not in h:
+        h = h.replace('const LOSTN=', 'const DQ=[];\nconst LOSTN=', 1)
+    h = set_const(h, 'DQ', payload['DQ'])
     if 'const TEAM=' not in h:
         h = h.replace('const LOSTN=', 'const TEAM={};\nconst LOSTN=', 1)
     h = set_const(h, 'TEAM', payload['TEAM'])
@@ -99,6 +102,28 @@ def render(template, payload, snap):
               "    '&#37; counting contracted and tentative business). Individual quota: '+(met?'met.':'not yet met.');\n"
               "}\n\n/* ============ EVENTS ============ */",
               'teamLine function')
+    # ---- Marwah, Dec 6 2026: venue credit where she sold both the venue and the catering, 2026 included ----
+    # SRC 'B' = her venue record for such an event in 2026 (from 2027 every venue booking she leads already counts).
+    # The venue side uses the venue team's Grand Total method, so its service charge is not taken out in 2026.
+    h = patch(h, "const isVenueBooking = e => e[F.SRC]==='V';",
+              "const isVenueBooking = e => e[F.SRC]==='V' || e[F.SRC]==='B';", 'B rows are venue bookings')
+    h = patch(h, "return EV.filter(e => yrOf(e)===year && (pl.venue || !isVenueBooking(e)));",
+              "return EV.filter(e => yrOf(e)===year && (pl.venue || !isVenueBooking(e) || e[F.SRC]==='B'));",
+              'B rows count in 2026')
+    h = patch(h, "  if (!pl.pf) v -= e[F.PF];", "  if (!pl.pf && !isVenueBooking(e)) v -= e[F.PF];", 'venue side keeps service charge')
+    h = patch(h, "return e[F.TAX] + e[F.CF] + e[F.BEV]*MBT + ((pl||PL).pf ? 0 : e[F.PF]);",
+              "return e[F.TAX] + e[F.CF] + e[F.BEV]*MBT + ((pl||PL).pf || isVenueBooking(e) ? 0 : e[F.PF]);",
+              'excl matches qual')
+    h = patch(h, "const pf=sum(src,e=>e[F.PF]), cf=",
+              "const pf=sum(src,e=>(PL.pf||!isVenueBooking(e))?e[F.PF]:0), cf=", 'treatment table: catering fee only in 2026')
+    h = patch(h, ": 'Qualified revenue is catering only, with the service charge excluded. ')+",
+              ": 'Qualified revenue is catering only, with the service charge excluded'+(hasVenue?', plus the venue on events where she sold both the venue and the catering (venue grand total method, service charge included)':'')+'. ')+",
+              '2026 note: both events')
+    h = patch(h, ": 'Catering only. ')+", ": (pick(eYr).some(isVenueBooking)?'Catering, plus the venue where she sold both. ':'Catering only. '))+",
+              'events note: both events')
+    h = patch(h, "DROPPED+' zero-revenue tastings.';",
+              "DROPPED+' zero-revenue tastings.'+(DQ.length?'<br><strong>Data quality.</strong> '+DQ.join(' '):'');",
+              'data-quality notes on the events tab')
     return h
 
 

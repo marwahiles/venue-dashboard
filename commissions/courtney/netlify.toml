@@ -1,0 +1,8 @@
+# Netlify site for courtney's own commission tracker: Base directory = commissions/courtney, publish = site. Only courtney's data is in this folder's site/.
+[build]
+  publish = "site"
+  command = ""
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -32,6 +32,10 @@ MBT = 0.0536
 FIRST_YEAR = 2026            # 2024 and 2025 have no plan terms (RULES.md 7.4)
 FIRST_VENUE_YEAR = 2027      # 2026 is her catering book only (RULES.md 7.1)
 TEAM_THRESHOLD = 10_500_000  # 2027 letter; 2028 carries 2027 terms
+MISFILED_PF_RATE = 0.20      # Marwah, Dec 6 2026: a grand-total "Other" of ~20% of Event Actual is the production fee
+MISFILED_PF_TOL = 0.005      # within 0.5% of Event Actual (or $1)
+VENUE_REV_COLS = ['Beverage', 'Venue Rental', 'Staffing', 'Consulting Packages (Staffing)', 'Misc/Rentals/Third Party',
+                  'Hpd Officers', 'Catering', 'Audio/Visual', 'Other', 'Beverage Forecast', 'Food']   # never Deposit
 MENU_CATS = ['Menu', 'Beverages', 'Rentals', 'Staff Services', 'Additional Items', 'Security', 'Valet', 'Other']
 
 
@@ -133,7 +137,12 @@ def norm(row, kind, h):
     gt = money(d['Event Grand Total'])
     tax = money(d.get('Sales Tax'))
     if kind == 'jackson':
-        cf = money(d.get('Convenience Fee'))   # the grand-total-level Other is not deducted (published behaviour); flagged instead
+        cf = money(d.get('Convenience Fee'))
+        # Grand-total "Other": a mis-filed production fee when it is ~20% of Event Actual (Marwah, Dec 6 2026).
+        # It then joins the production fee, which her 2026 plan excludes. Anything else there is left in the
+        # grand total (not deducted) and flagged.
+        go, ea = money(d.get(last_other(h))), money(d.get('Event Actual'))
+        misfiled_pf = go > 0 and ea > 0 and abs(go - MISFILED_PF_RATE * ea) <= max(1.0, MISFILED_PF_TOL * ea)
         bev = money(d.get('Beverages'))
         pf = money(d.get('Production Fee'))
         ven = (d.get('Offsite Venue') or '').strip()
@@ -147,7 +156,10 @@ def norm(row, kind, h):
             ven = VEN_IX['Aperitivo']
         else:
             ven = VEN_IX['The Astorian'] if kind == 'astorian' else VEN_IX['Le Tesserae']
-    return dict(kind=kind, src='C' if kind == 'jackson' else 'V', name=name, ed=ed, status=status,
+        go, misfiled_pf = 0.0, False
+    if misfiled_pf:
+        pf += go
+    return dict(misfiled_pf=go if misfiled_pf else 0.0, note='',kind=kind, src='C' if kind == 'jackson' else 'V', name=name, ed=ed, status=status,
                 owner=' '.join((d.get('Owner') or '').replace('*', '').split()),
                 gt=gt, tax=tax, cf=cf, bev=bev, pf=pf, due=money(d.get('Amount Due')),
                 dep=money(d.get('Deposit')), typ=(d.get('Type') or '').strip(), ven=ven,
@@ -192,7 +204,7 @@ def build(folder, snapshot):
     # RULES.md 8.3.3 expects this column empty on her book. It is not always: report rather than silently deduct.
     rep['jackson_other_nonempty'] = [(r['name'], r['ed'].isoformat() if r['ed'] else '', r['status'], money(r['raw'].get(lo)))
                                      for r in mine_j if money(r['raw'].get(lo)) != 0]
-    gt_fail = [r for r in mine_j if r['status'] != 'LOST' and abs(r['gt'] - (money(r['raw'].get('Event Actual')) + r['pf'] +
+    gt_fail = [r for r in mine_j if r['status'] != 'LOST' and abs(r['gt'] - (money(r['raw'].get('Event Actual')) + money(r['raw'].get('Production Fee')) +
                money(r['raw'].get('Convenience Fee')) + r['tax'] + money(r['raw'].get(lo)))) > 0.02]
     rep['gt_identity_failures_her_rows'] = len(gt_fail)
     statuses = sorted({r['status'] for r in mine_j})
@@ -201,9 +213,20 @@ def build(folder, snapshot):
         if s not in statuses:
             rep['dq'].append(f'Status {s} is missing from her Jackson rows; check the saved report.')
 
+    # ---- events where she sold both the venue and the catering (Marwah, Dec 6 2026) ----
+    # She owns the venue record, and catering is on it (Catering or Food > 0) or she owns the matching Jackson
+    # record (normalised name + date, or contact + date). Such venue records count in 2026 too.
+    nn = lambda t: re.sub(r'[^a-z0-9]', '', re.sub(r'\(.*?\)', '', (t or '').lower()))
+    cn = lambda r: ' '.join((r['raw'].get('Contact') or '').lower().split())
+    her_j = [r for r in mine_j if r['status'] in ST_IX and r['ed']]
+    def jackson_match(v):
+        return [j for j in her_j if j['ed'] == v['ed'] and (nn(j['name']) == nn(v['name']) or
+                (cn(v) and cn(j) == cn(v)))]
+
     # ---- her rows, filtered in the published order: lost, cancelled, zero revenue, out of scope ----
     removed = dict(lost=0, cancelled=0, zero=0, early=0)
-    out, notes = [], {}
+    out = []
+    rep['both_added'] = []
     for kind in ('jackson', 'astorian', 'lt'):
         for r in rows[kind]:
             if r['owner'] != PERSON or r['ed'] is None:
@@ -224,15 +247,32 @@ def build(folder, snapshot):
                 # zero-revenue tastings are dropped; tastings with real charges and other $0 records stay (as published)
                 removed['zero'] += kind == 'jackson'
                 continue
-            if y < (FIRST_YEAR if kind == 'jackson' else FIRST_VENUE_YEAR):
+            both = False
+            if kind != 'jackson':
+                cat_on = money(r['raw'].get('Catering')) + money(r['raw'].get('Food'))
+                jm = jackson_match(r)
+                both = cat_on > 0 or bool(jm)
+                if jm and cat_on > 0:
+                    # never count catering twice: the venue record's catering share comes out, pro rata
+                    cats = sum(money(r['raw'].get(c)) for c in VENUE_REV_COLS)
+                    k = 1 - cat_on / cats if cats else 1
+                    r = dict(r, gt=r['gt'] * k, tax=r['tax'] * k, cf=r['cf'] * k, bev=r['bev'] * k, pf=r['pf'] * k)
+                    rep['dq'].append(f'Venue record {r["name"]} ({r["ed"].isoformat()}) carries catering also on her '
+                                     f'Jackson record {jm[0]["name"]}; venue side counted without its catering share.')
+            if y < FIRST_YEAR or (kind != 'jackson' and y < FIRST_VENUE_YEAR and not both):
                 removed['early'] += kind == 'jackson'
                 continue
-            st = ST_IX[r['status']]
+            if kind != 'jackson' and y < FIRST_VENUE_YEAR:
+                r = dict(r, src='B')
+                rep['both_added'].append(r)
             if canc:   # shared rule 3: retained amount, counted with no deductions
-                r = dict(r, tax=0.0, cf=0.0, bev=0.0, pf=0.0)
-                notes[len(out)] = 'cancelled; grand total is the retained amount, counted with no deductions'
+                r = dict(r, tax=0.0, cf=0.0, bev=0.0, pf=0.0,
+                         note='cancelled; grand total is the retained amount, counted with no deductions')
                 rep['dq'].append(f'Cancelled event counted at its retained amount: {r["name"]} '
                                  f'({r["ed"].isoformat()}), ${r["gt"]:,.2f}.')
+            if r['misfiled_pf']:
+                r = dict(r, note=(r['note'] + '; ' if r['note'] else '') +
+                         f'production fee of {"$"}{r["misfiled_pf"]:,.2f} was entered in the Other column; treated as the production fee')
             if r['held']:
                 rep['holds_applied'].append(f'{r["name"]} ({r["ed"].isoformat()}) held at ${r["gt"]:,.2f}')
             out.append(r)
@@ -251,59 +291,51 @@ def build(folder, snapshot):
             rep['dq'].append(f'Zero-value {r["status"]} record kept in the book at $0: {tag}.')
         if r['due'] < 0:
             rep['dq'].append(f'Credit balance of ${-r["due"]:,.2f}: {tag}.')
+    page_dq = []
+    for r in out:
+        if r['misfiled_pf']:
+            m = (f'{r["name"]} ({r["ed"].isoformat()}): ${r["misfiled_pf"]:,.2f} in the grand-total Other column is '
+                 f'{MISFILED_PF_RATE:.0%} of the menu items, so it is a mis-filed production fee and is treated as one'
+                 + (' (excluded under the 2026 plan).' if r['ed'].year < 2027 else ' (included from 2027).'))
+            rep['dq'].append(m); page_dq.append(m)
     for n, dt, st, v in rep['jackson_other_nonempty']:
-        if st in ST_IX and dt >= f'{FIRST_YEAR}':
-            rep['dq'].append(f'Jackson grand-total "Other" column holds ${v:,.2f} on {n} ({dt}), {st}. RULES.md expects it empty; '
-                             'not deducted, so qualified revenue may be overstated by up to that amount.')
+        if st in ST_IX and dt >= f'{FIRST_YEAR}' and not any(r['misfiled_pf'] and r['name'] == n for r in out):
+            rep['dq'].append(f'Jackson grand-total "Other" column holds ${v:,.2f} on {n} ({dt}), {st}. Not a production '
+                             'fee (not 20% of the menu items); left in the grand total, so qualified revenue may run high by that amount.')
     no_dep_2026 = sum(1 for r in out if r['status'] == 'CLOSED' and r['dep'] <= 0)
     rep['closed_no_deposit'] = no_dep_2026
 
     # ---- page rows: catering by date, then venue rows in export order (as published) ----
     cat = sorted([r for r in out if r['src'] == 'C'], key=lambda r: (r['ed'], r['name']))
-    ven = [r for r in out if r['src'] == 'V']
+    ven = [r for r in out if r['src'] in ('V', 'B')]
     order = cat + ven
-    note_of = {id(out[i]): n for i, n in notes.items()}
     EV = []
     for r in order:
         row = [r['name'], r['ven'], r['ed'].isoformat(), r2(r['gt']), r2(r['tax']), r2(r['cf']), r2(r['bev']),
                r2(r['pf']), ST_IX[r['status']], r2(r['due']), r['typ'], r2(r['dep']), r['src']]
-        if id(r) in note_of:
-            row.append(note_of[id(r)])
+        if r['note']:
+            row.append(r['note'])
         EV.append(row)
 
     # ---- team threshold, as a percentage only (shared rule 1) ----
-    rep['team'] = team_progress(rows, snap)
+    rep['team'] = team_progress(folder, snap)
     payload = dict(VENUES=VENUES, EV=EV, DROPPED=removed['zero'], CANCELLED=removed['cancelled'],
-                   LOSTN=removed['lost'], TEAM=rep['team']['page'])
+                   LOSTN=removed['lost'], TEAM=rep['team']['page'], DQ=page_dq)
     return payload, rep, out
 
 
-def team_progress(rows, snap):
-    """Company qualified revenue for the team commission, every owner, The Astorian + Le Tesserae + Aperitivo
-    (venue exports) + Jackson & Company catering (the 2027 letter includes catering), same method and rules as her
-    own figures (shared rules 2-5). q = qualified; p = qualified + contracted + tentative (90% venue, 100% catering),
-    prospects excluded. Only percentages of the threshold leave this function for the page."""
-    page, detail = {}, {}
-    for y in (2027, 2028):
-        q = p = 0.0
-        for k in ('astorian', 'lt', 'jackson'):
-            for r in rows[k]:
-                if r['ed'] is None or r['ed'].year != y or r['status'] not in ST_IX:
-                    continue
-                # no de-duplication between portals: a venue record and a Jackson record on the same name and
-                # date are separate contracts (venue and catering sold separately before Aug 2026)
-                canc = is_cancelled(r)
-                if r['gt'] <= 0 or (canc and r['status'] in ('TENTATIVE', 'PROSPECT')):
-                    continue
-                v = qual_amount(r, pf_in=True, deduct=not canc)
-                st = r['status']
-                if st == 'CLOSED' and r['due'] <= 0 and r['ed'] <= snap:
-                    q += v; p += v
-                elif st in ('CLOSED', 'DEFINITE'):
-                    p += v
-                elif st == 'TENTATIVE':
-                    p += v * (1.0 if k == 'jackson' else 0.90)
-                # prospects are left out of the company figure, as on the venue team's trackers
-        page[str(y)] = dict(q=round(q / TEAM_THRESHOLD * 100, 1), p=round(p / TEAM_THRESHOLD * 100, 1))
-        detail[str(y)] = dict(qualified=q, projected=p)
-    return dict(page=page, detail=detail)
+def team_progress(folder, snap):
+    """Team-threshold progress from the shared commissions/company.py (one figure for every tracker).
+    Only the percentages q (qualified) and p (qualified + contracted + 90% tentative) for 2027 and 2028 reach the
+    page; her 2026 plan has no team commission. company.py's dollar keys (underscore) never leave this function."""
+    import importlib.util
+    path = os.path.join(HERE, '..', 'company.py')
+    if not os.path.exists(path):
+        # HOOK: commissions/company.py missing. Nothing is computed locally; the page shows no team percentage.
+        return dict(page={}, detail='commissions/company.py not found; team percentage omitted')
+    spec = importlib.util.spec_from_file_location('_commissions_company', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    pub = mod.public(mod.company_progress(folder, snap))
+    page = {str(y): dict(q=pub[y]['q'], p=pub[y]['p']) for y in (2027, 2028) if y in pub}
+    return dict(page=page, detail=page)
