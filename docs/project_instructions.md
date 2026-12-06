@@ -55,7 +55,7 @@ Marwah sends one email every Monday morning covering three dashboards. Only the 
 | Sales Pipeline | Sales funnel dashboard (separate chat in this project) |
 | Venue Highlights | This dashboard's highlights doc, trimmed |
 
-Email order: greeting, links (Venue Dashboard, Jackson & Company Dashboard, Sales Pipeline), 2025–2026 Comparison, Venue Side, Catering Side, Focusing on 2027, Sales Pipeline, Venue Highlights, Jackson & Company highlights.
+Email order: greeting, one link to the password-protected leadership site (https://lexington-sales-dashboards.netlify.app/, which holds the Venue, Jackson & Company and Sales Pipeline dashboards; replaced the three separate links Dec 6 2026) with a "Password: [add password]" line Marwah fills in, 2025–2026 Comparison, Venue Side, Catering Side, Focusing on 2027, Sales Pipeline, Venue Highlights, Jackson & Company highlights.
 
 ## Deliverable 2: the weekly email text
 
