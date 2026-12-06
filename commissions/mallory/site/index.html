@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Catering Commission Tracker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+.page { max-width: 1140px; margin: 0 auto; padding: 1.5rem; }
+
+header { margin-bottom: 1.5rem; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+header h1 { font-size: 21px; font-weight: 500; color: #1a1a18; }
+header p  { font-size: 12px; color: #73726c; margin-top: 3px; }
+
+.nav-row { display: flex; gap: 6px; margin-top: 1rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); padding-bottom: 0; flex-wrap: wrap; }
+.nav-btn { padding: 8px 20px; font-size: 13px; border: none; background: transparent; color: #73726c; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: all 0.15s; }
+.nav-btn.active { color: #1a1a18; border-bottom-color: #1a1a18; font-weight: 500; }
+.nav-btn:hover:not(.active) { color: #1a1a18; }
+
+.section { display: none; padding-top: 1.25rem; }
+.section.active { display: block; }
+
+.top-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn-group-label { font-size: 11px; color: #b4b2a9; text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+
+.venue-btn, .yr-btn {
+  padding: 6px 16px; font-size: 13px; border-radius: 8px;
+  border: 0.5px solid #bbb; background: #fff; color: #73726c;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.venue-btn.active { background: #dbeafe; color: #1e40af; border-color: transparent; font-weight: 500; }
+.yr-btn.active    { background: #f0efe9; color: #1a1a18; border-color: #888; font-weight: 500; }
+button:hover:not(.active) { background: #f0efe9; }
+
+.note-bar { background: #edecea; border-radius: 8px; padding: 9px 14px; margin-bottom: 1.25rem; font-size: 12px; color: #73726c; line-height: 1.6; }
+.note-bar strong { color: #1a1a18; font-weight: 500; }
+.note-bar.warn { background: #fef3c7; color: #78350f; }
+.note-bar.warn strong { color: #78350f; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-card { background: #edecea; border-radius: 8px; padding: 1rem; }
+.kpi-label { font-size: 12px; color: #73726c; margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: #1a1a18; line-height: 1.2; }
+.kpi-sub   { font-size: 12px; color: #b4b2a9; margin-top: 3px; line-height: 1.45; }
+
+.card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.card-pad { padding: 14px 16px; }
+.two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+.card-sm { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #73726c; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.ldash { width: 14px; height: 0; border-top: 2px dashed #1a1a18; display: inline-block; flex-shrink: 0; }
+.lmark { width: 2px; height: 12px; background: #1a1a18; display: inline-block; flex-shrink: 0; }
+.lline { width: 14px; height: 0; border-top: 2px solid #1a1a18; display: inline-block; flex-shrink: 0; }
+.chart-h { position: relative; width: 100%; height: 250px; }
+.chart-sm { position: relative; width: 100%; height: 195px; }
+
+.stage-lbl { font-size:11px;font-weight:500;color:#73726c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px; }
+
+/* quota rail */
+.rail-wrap { margin-bottom: 4px; }
+.rail { position: relative; height: 26px; background: #edecea; border-radius: 6px; display: flex; overflow: hidden; }
+.rail-seg { height: 100%; transition: width .5s cubic-bezier(.22,1,.36,1); }
+.rail-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1a1a18; }
+.rail-scale { display: flex; justify-content: space-between; font-size: 11px; color: #b4b2a9; margin-top: 6px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 500; color: #73726c; text-align: left; padding: 8px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.1); white-space: nowrap; }
+td { font-size: 13px; color: #1a1a18; padding: 9px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.dr:hover td { background: #f5f4f0; }
+tr.tot td { font-weight: 500; background: #f5f4f0; border-top: 0.5px solid rgba(0,0,0,0.12); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 11.5px; color: #b4b2a9; display: block; margin-top: 2px; line-height: 1.35; }
+
+.pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 1px; white-space: nowrap; }
+.pc { background:#dcfce7;color:#14532d; } .pd { background:#dbeafe;color:#1e3a5f; }
+.pp { background:#fef3c7;color:#78350f; } .pl { background:#f0efe9;color:#444441; }
+
+.up   { color:#0f6e56;font-size:12px;font-weight:500; }
+.down { color:#993c1d;font-size:12px;font-weight:500; }
+.muted { color:#b4b2a9; }
+
+footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-height:1.6; }
+</style>
+
+<style>
+.rail-note { font-size:12px;color:#73726c;margin-top:8px;line-height:1.5; }
+.badge { display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;background:#f0efe9;color:#73726c;margin-left:6px;vertical-align:middle; }
+.big-num { font-size:26px;font-weight:500;line-height:1.15; }
+.sel { padding:6px 12px;font-size:13px;border-radius:8px;border:0.5px solid #bbb;background:#fff;color:#1a1a18; }
+.split-row { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px; }
+@media (max-width:780px){ .split-row{grid-template-columns:1fr;} }
+</style>
+
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Commission tracker &middot; Mallory McNeill</h1>
+      <p>Sales &amp; Events Manager &middot; The Astorian, Le Tesserae and Jackson &amp; Company &middot; Tripleseat snapshot December 1, 2026</p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn active" onclick="setSection('rep',this)">Commission</button>
+    <button class="nav-btn" onclick="setSection('events',this)">Events</button>
+  </div>
+</header>
+
+<div id="sec-rep" class="section active">
+  <div class="top-controls">
+    <div class="btn-group" id="r-yr-btns"></div>
+  </div>
+  <div class="note-bar" id="r-note"></div>
+  <div class="kpi-grid" id="r-kpis"></div>
+
+  <div class="card card-pad">
+    <div class="stage-lbl">Progress to threshold</div>
+    <div class="rail-wrap">
+      <div class="rail" id="r-rail"></div>
+      <div class="rail-scale" id="r-rail-scale"></div>
+    </div>
+    <div class="legend" id="r-rail-legend" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card card-pad">
+    <div class="stage-lbl">Monthly qualified revenue and cumulative pace</div>
+    <div class="legend" id="r-chart-legend"></div>
+    <div class="chart-h"><canvas id="r-chart"></canvas></div>
+  </div>
+
+  <div class="card card-pad">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div class="stage-lbl" style="margin-bottom:0">Earnings ledger</div>
+        <div class="btn-group" id="r-grain-btns"></div>
+      </div>
+      <div class="table-scroll"><table id="r-ledger"></table></div>
+      <div class="rail-note" id="r-ledger-note"></div>
+  </div>
+
+  <div class="card-sm" style="margin-bottom:1.25rem">
+      <div class="stage-lbl" id="r-cat-lbl">Qualified revenue by category</div>
+      <div class="chart-sm"><canvas id="r-cat"></canvas></div>
+  </div>
+
+  <div class="card card-pad">
+    <div class="stage-lbl">Pipeline by stage</div>
+    <div class="table-scroll"><table id="r-stage"></table></div>
+  </div>
+
+  <div class="card card-pad">
+    <div class="stage-lbl">Treatment of add-on charges</div>
+    <div class="table-scroll"><table id="r-excl"></table></div>
+    <div class="rail-note" id="r-excl-note"></div>
+  </div>
+</div>
+
+<div id="sec-events" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="e-filters"></div>
+  </div>
+  <div class="note-bar" id="e-note"></div>
+  <div class="card"><div class="table-scroll"><table id="e-table"></table></div></div>
+</div>
+
+<footer>
+  Built from the Tripleseat exports pulled December 1, 2026. 2026 terms per the compensation letter of July 3, 2024; 2027 terms per the signed letter of November 25, 2026.<br>
+  2026 counts catering only, with the service charge excluded. From 2027 the venue and catering functions are combined and the 20&#37; service charge is included.<br>
+  Qualified revenue is the event grand total, less sales tax, the credit card fee and the mixed beverage tax on beverage. Discounts are already in the grand total and are not deducted again.<br>
+  Working estimates from event records, not a statement of amounts owed.
+</footer>
+
+</div>
+<script>
+const VENUES=["The Astorian", "Le Tesserae", "Aperitivo", "Jackson & Company", "Unassigned"];
+const EV=[["Anna and Jackson Wedding Reception", 0, "2026-01-03", 19333.67, 1473.47, 0.0, 462.5, 2976.7, 3, 0.0, "Buffet Dinner", 4833.42, "C"], ["Grace and Dawson Wedding Reception", 1, "2026-01-03", 34984.67, 2666.27, 0.0, 300.0, 5386.4, 3, 0.0, "Seated Dinner", 6835.99, "C"], ["Erin Buckley Wedding Reception", 1, "2026-01-10", 26815.35, 1974.56, 906.8, 300.0, 3989.0, 3, 0.0, "Buffet Dinner", 5754.31, "C"], ["Priya Hedge Engagement Party", 0, "2026-01-17", 33495.36, 2552.76, 0.0, 0.0, 5157.1, 3, 0.0, "Food Stations", 8373.84, "C"], ["Shannon and Chris Wedding C&R", 0, "2026-01-24", 41766.42, 3183.12, 0.0, 793.75, 6430.55, 3, 0.0, "Seated Dinner", 9846.42, "C"], ["Emily and Drew Wedding Reception", 1, "2026-01-31", 38685.97, 2948.35, 0.0, 0.0, 5956.27, 3, 0.0, "Seated Dinner", 9893.95, "C"], ["Caitlyn and Zack Wedding Reception", 0, "2026-02-07", 22277.11, 1640.38, 753.33, 262.5, 3313.9, 3, 0.0, "Buffet Dinner", 5394.67, "C"], ["Victoria and Ryan Wedding Reception", 4, "2026-02-14", 26883.92, 1979.6, 909.12, 0.0, 3999.2, 3, 0.0, "Buffet Dinner", 4900.58, "C"], ["Rentals for Galentines @ LT/Aperitivo", 2, "2026-02-15", 0.0, 0.0, 0.0, 0.0, 0.0, 3, 0.0, "Seated Dinner", 0.0, "C"], ["Redfin Breakfast and Lunch Delivery", 4, "2026-02-18", 1648.17, 120.78, 63.39, 0.0, 244.0, 3, 0.0, "Box Meal", 925.41, "C"], ["Michelle and Kyle Wedding C&R", 0, "2026-02-21", 28255.28, 2080.58, 955.49, 500.0, 4203.2, 3, 0.0, "Seated Dinner", 6430.05, "C"], ["Catherine and John Wedding C&R", 1, "2026-02-21", 25436.94, 1873.06, 860.19, 553.75, 3783.95, 3, 0.0, "Buffet Dinner", 6493.35, "C"], ["Cakes x Jackson Demo Day", 3, "2026-03-06", 0.0, 0.0, 0.0, 0.0, 0.0, 3, 0.0, "", 0.0, "C"], ["Jordan and Ian Wedding C&R", 0, "2026-03-07", 23440.41, 1726.04, 792.67, 693.75, 3486.95, 3, 0.0, "Seated Dinner", 5711.88, "C"], ["Ashley and Austin Wedding C&R", 0, "2026-03-14", 24951.19, 1901.59, 0.0, 0.0, 3841.6, 3, 0.0, "Buffet Dinner", 5500.0, "C"], ["Nghi and Michael Wedding C&R", 0, "2026-03-21", 21293.86, 1622.86, 0.0, 262.5, 3278.5, 3, 0.0, "Food Stations", 16000.0, "C"], ["Grace and Evan Wedding Reception", 1, "2026-03-21", 25885.17, 1972.77, 0.0, 0.0, 3985.4, 3, 0.0, "Seated Dinner", 6848.98, "C"], ["Bright Events Showcase", 1, "2026-03-26", 6242.56, 457.46, 240.1, 0.0, 0.0, 3, 0.0, "Food Stations", 1560.64, "C"], ["Amy Wolf Wedding Reception", 1, "2026-03-28", 32929.65, 2509.65, 0.0, 1200.0, 5070.0, 3, -272.79, "Seated Dinner", 8797.48, "C"], ["Jose and Justin's Wedding C&R", 0, "2026-04-04", 20464.12, 1559.62, 0.0, 393.75, 3150.75, 3, 0.0, "Buffet Dinner", 4958.53, "C"], ["Tina and Clayton Wedding C&R", 1, "2026-04-11", 38612.78, 2942.78, 0.0, 0.0, 5945.0, 3, 0.0, "Seated Dinner", 12608.42, "C"], ["Jordan and Jill Wedding C&R", 0, "2026-04-11", 26115.56, 1923.03, 883.13, 437.5, 3884.9, 3, 0.0, "Food Stations", 6304.7, "C"], ["Victoria Nguyen Wedding Tasting (11/21/26 AST)", 3, "2026-04-16", 841.88, 61.88, 0.0, 0.0, 0.0, 3, 0.0, "Tasting", 10148.44, "C"], ["The Women's Fund Gala", 0, "2026-04-23", 45210.0, 0.0, 0.0, 760.0, 7535.0, 3, 0.0, "Seated Dinner", 12670.5, "C"], ["Caitlin and Adam Wedding C&R", 1, "2026-04-24", 36737.67, 2692.18, 1412.99, 393.75, 5438.75, 3, 0.0, "Seated Dinner", 7234.39, "C"], ["Ashley and Christian Wedding Reception", 0, "2026-04-24", 45598.28, 3341.5, 1753.78, 262.5, 6750.5, 3, 0.0, "Seated Dinner", 19421.74, "C"], ["Reagan and Alex Wedding C&R", 0, "2026-04-25", 20842.46, 1588.46, 0.0, 1365.0, 3209.0, 3, 0.0, "Buffet Dinner", 3905.12, "C"], ["Yasmeen and Joshua Wedding Reception", 1, "2026-04-25", 17376.17, 1324.13, 2.04, 0.0, 2675.0, 3, 0.0, "Buffet Dinner", 4790.06, "C"], ["Twanna and Thomas Wedding C&R", 0, "2026-04-26", 31114.95, 2371.35, 0.0, 0.0, 4790.6, 3, 0.0, "Seated Dinner", 7664.1, "C"], ["Gabriela and Liam Wedding Reception", 1, "2026-05-02", 39590.27, 3017.27, 0.0, 262.5, 6095.5, 3, 0.0, "Seated Dinner", 9485.14, "C"], ["Laurel and Matt Wedding C&R", 0, "2026-05-02", 23844.44, 1817.24, 0.0, 525.0, 3671.2, 3, 0.0, "Buffet Dinner", 6516.11, "C"], ["Rebecca's Baby Shower", 0, "2026-05-06", 0.0, 0.0, 0.0, 0.0, 0.0, 3, 0.0, "Al Fresco Meal", 0.0, "C"], ["Krystal and Roy Wedding C&R", 1, "2026-05-09", 45058.41, 3434.01, 0.0, 561.0, 6937.4, 3, 0.0, "Seated Dinner", 10448.83, "C"], ["Kristine and Bennett Wedding Reception", 0, "2026-05-16", 25248.66, 1924.26, 0.0, 300.0, 3887.4, 3, 0.0, "Buffet Dinner", 5131.05, "C"], ["Amy and Niel Wedding C&R", 1, "2026-05-17", 18684.95, 1410.5, 177.45, 382.5, 2849.5, 3, 0.0, "Buffet Dinner", 8918.68, "C"], ["Kasey and Devin Wedding C&R", 1, "2026-05-23", 44031.24, 3341.55, 186.09, 0.0, 6750.6, 3, 0.0, "Seated Dinner", 9304.09, "C"], ["Alaina and Damien Wedding C&R", 0, "2026-05-24", 21685.51, 1652.71, 0.0, 0.0, 3338.8, 3, -610.53, "Buffet Dinner", 4546.5, "C"], ["Jordan and Nick Wedding Reception", 0, "2026-05-30", 23544.38, 1794.38, 0.0, 525.0, 3625.0, 3, 0.0, "Buffet Dinner", 6852.23, "C"], ["Christina and Mina Wedding Reception", 1, "2026-05-30", 43798.38, 3337.98, 0.0, 400.0, 6743.4, 3, 0.0, "Seated Dinner", 11106.45, "C"], ["Ruth and Alex Wedding C&R", 1, "2026-05-31", 23947.51, 1770.12, 721.39, 0.0, 3576.0, 3, 0.0, "Seated Dinner", 5191.13, "C"], ["Colby and Jenna Wedding C&R", 1, "2026-06-06", 59900.79, 4565.19, 0.0, 875.0, 9222.6, 3, 0.0, "Seated Dinner", 8000.0, "C"], ["Marcia and Courtney Wedding C&R", 0, "2026-06-06", 26070.92, 1986.93, 0.0, 242.99, 4014.0, 3, 0.0, "Buffet Dinner", 6517.73, "C"], ["Lauren and Preston Wedding C&R", 1, "2026-06-12", 31606.05, 2316.13, 1215.62, 331.25, 4679.05, 3, 0.0, "Food Stations", 7725.38, "C"], ["Ashley and Brandon Wedding Reception", 0, "2026-06-13", 23320.3, 1777.3, 0.0, 262.5, 3590.5, 3, 0.0, "Food Stations", 6024.93, "C"], ["Gracie and Will Wedding Reception", 1, "2026-06-13", 19711.68, 1502.28, 0.0, 0.0, 3034.9, 3, 0.0, "Buffet Dinner", 5500.0, "C"], ["Mackenzie and Garrett Wedding C&R", 1, "2026-06-20", 28721.81, 2114.94, 971.27, 0.0, 4272.6, 3, 0.0, "Buffet Dinner", 7125.67, "C"], ["Isabella and Lane Wedding C&R", 0, "2026-06-20", 15945.23, 1215.23, 0.0, 370.0, 2455.0, 3, 0.0, "Buffet Dinner", 7844.34, "C"], ["Calynne and AJ Wedding C&R", 0, "2026-06-27", 15828.32, 1206.32, 0.0, 0.0, 2437.0, 3, 0.0, "Hors d'oeuvre Reception", 5981.9, "C"], ["KaLyn and Aric Wedding C&R", 1, "2026-06-28", 25232.92, 1858.03, 853.29, 0.0, 3753.6, 3, 0.0, "Buffet Dinner", 2000.0, "C"], ["Mason and Madeline Wedding C&R", 1, "2026-07-12", 15974.45, 1217.45, 0.0, 0.0, 2459.5, 3, 0.0, "Buffet Dinner", 3931.91, "C"], ["Laura and Andres Wedding C&R", 0, "2026-07-18", 17879.44, 1362.64, 0.0, 0.0, 2752.8, 3, 0.0, "Buffet Dinner", 3846.67, "C"], ["Greg and Fawn Wedding C&R", 0, "2026-07-25", 17953.48, 1368.28, 0.0, 0.0, 2764.2, 3, 0.0, "Seated Dinner", 4333.79, "C"], ["Daniel and Karla Wedding C&R", 1, "2026-08-01", 15962.76, 1216.56, 0.0, 210.0, 2457.7, 3, 0.0, "Buffet Dinner", 3397.7, "C"], ["Rigwan and Abdul Wedding Reception", 1, "2026-08-08", 35655.89, 2612.91, 1371.38, 0.0, 5278.6, 3, 0.0, "Seated Dinner", 8181.75, "C"], ["Jennifer and Eric Wedding C&R", 1, "2026-08-22", 22664.3, 1727.3, 0.0, 262.5, 3489.5, 3, 0.0, "Buffet Dinner", 5493.15, "C"], ["Kate and Clark Wedding C&R", 1, "2026-09-12", 29428.85, 2242.85, 0.0, 0.0, 4531.0, 3, 0.0, "Seated Dinner", 8670.83, "C"], ["Rachael and Nic Wedding Reception", 1, "2026-09-19", 49801.06, 3795.46, 0.0, 1580.0, 7667.6, 3, 0.0, "Seated Dinner", 11160.04, "C"], ["Samuel and Caitlin Wedding C&R", 1, "2026-09-26", 16149.24, 1038.84, 0.0, 0.0, 0.0, 3, 0.0, "Food Stations", 4037.31, "C"], ["Alexcia and Jeff Wedding C&R", 1, "2026-10-03", 18873.7, 1414.02, 320.08, 0.0, 2856.6, 3, 0.0, "Buffet Dinner", 4002.22, "C"], ["Kourtney and Brandon's Wedding C&R", 0, "2026-10-03", 27965.85, 2131.35, 0.0, 0.0, 4305.75, 3, 0.0, "Buffet Dinner", 6007.88, "C"], ["Hannah and Austin Wedding C&R", 0, "2026-10-10", 23937.32, 1824.32, 0.0, 462.5, 3685.5, 3, 0.0, "Buffet Dinner", 5131.05, "C"], ["Victoria and Gunnar Wedding C&R", 1, "2026-10-10", 17611.19, 1342.19, 0.0, 200.0, 2711.5, 3, 0.0, "Seated Dinner", 4419.85, "C"], ["Gabby and Beau Wedding C&R", 1, "2026-10-17", 69307.5, 5282.1, 0.0, 850.0, 10670.9, 3, 0.0, "Seated Dinner", 17528.38, "C"], ["Taylor and Benjamin Wedding Reception", 0, "2026-10-17", 28813.77, 2195.97, 0.0, 262.5, 4436.3, 3, 0.0, "Seated Dinner", 8977.23, "C"], ["Ashley and Chase Wedding C&R", 1, "2026-10-18", 9884.42, 753.32, 0.0, 231.25, 1521.85, 3, 0.0, "Hors d'oeuvre Reception", 2867.54, "C"], ["Emily and Jay Wedding Reception", 1, "2026-10-24", 34142.92, 2602.12, 0.0, 0.0, 5256.8, 3, 0.0, "Seated Dinner", 6761.3, "C"], ["Sarah and Victor Wedding Reception", 0, "2026-10-24", 42563.03, 3243.83, 0.0, 0.0, 6553.2, 3, 0.0, "Seated Dinner", 8789.36, "C"], ["Katelyn and Roberto Wedding C&R", 0, "2026-10-30", 19557.74, 1490.54, 0.0, 0.0, 3011.2, 3, 0.0, "Buffet Dinner", 3935.97, "C"], ["Missy and Logan Wedding C&R", 0, "2026-11-07", 20117.61, 1533.21, 0.0, 200.0, 3097.4, 3, 0.0, "Buffet Dinner", 4241.24, "C"], ["Ashley and Jeremy Wedding C&R", 1, "2026-11-07", 29870.18, 2276.48, 0.0, 393.75, 4598.95, 3, 0.0, "Seated Dinner", 7512.69, "C"], ["New Hope Housing Gala", 0, "2026-11-12", 61938.0, 0.0, 0.0, 1260.0, 10323.0, 3, 0.0, "Seated Dinner", 16865.4, "C"], ["Abby and Jake Wedding Reception", 1, "2026-11-14", 35789.61, 2652.61, 984.2, 0.0, 5358.8, 3, 0.0, "Seated Dinner", 10200.4, "C"], ["Miranda and Ryan Wedding Reception", 0, "2026-11-14", 26032.35, 1942.95, 538.5, 943.75, 3925.15, 3, 0.0, "Buffet Dinner", 6144.27, "C"], ["Nicole and Will Wedding C&R", 1, "2026-11-21", 19368.8, 1476.14, 0.0, 0.0, 2982.11, 3, 0.0, "Buffet Dinner", 5244.71, "C"], ["Shayan and Devon Wedding C&R", 0, "2026-11-28", 19685.05, 1500.25, 0.0, 1150.0, 3030.8, 2, -513.1, "Buffet Dinner", 6550.21, "C"], ["Lone Star Holiday Party", 1, "2026-12-03", 19601.91, 1493.91, 0.0, 210.0, 3018.0, 2, 10619.32, "Buffet Dinner", 9800.96, "C"], ["Twin Eagle Christmas Party", 0, "2026-12-05", 57388.78, 4205.52, 2207.26, 2005.0, 8496.0, 2, 33844.92, "Food Stations", 23543.86, "C"], ["Shell Holiday Party", 0, "2026-12-10", 30025.09, 2200.28, 1154.81, 0.0, 4445.0, 1, 22518.82, "Buffet Dinner", 7506.27, "C"], ["Reveur Events Client Wedding C&R", 0, "2026-12-20", 76043.46, 5795.46, 0.0, 0.0, 11708.0, 0, 76043.46, "Seated Dinner", 19010.86, "C"], ["Taylor and Ryan Wedding C&R", 1, "2026-12-31", 58650.5, 4469.9, 0.0, 382.5, 9030.1, 1, 28650.5, "Food Stations", 13363.79, "C"], ["Sydney and Robert Wedding C&R", 1, "2027-01-02", 19764.29, 1506.29, 0.0, 150.0, 3043.0, 1, 14535.81, "Seated Dinner", 5228.48, "C"], ["Bailie and Hunter Wedding C&R", 1, "2027-01-09", 33092.03, 2522.03, 0.0, 0.0, 5095.0, 1, 13649.1, "Seated Dinner", 5942.93, "C"], ["Emily and Evan Wedding C&R", 0, "2027-01-16", 24024.68, 1830.98, 0.0, 393.75, 3698.95, 1, 18413.0, "Food Stations", 6006.17, "C"], ["Bukhari Wedding", 1, "2027-01-16", 26005.98, 1981.98, 0.0, 0.0, 4004.0, 0, 26005.98, "Buffet Dinner", 6501.5, "C"], ["Nick and Rebecca Wedding Reception", 1, "2027-02-13", 42795.56, 3261.56, 0.0, 0.0, 6589.0, 1, 32096.67, "Buffet Dinner", 10698.89, "C"], ["Alexis and Devin Wedding C&R", 1, "2027-02-14", 15412.64, 1174.64, 0.0, 0.0, 2373.0, 1, 11924.82, "Buffet Dinner", 3853.16, "C"], ["David and Jennifer Wedding C&R", 1, "2027-02-20", 45159.74, 3441.74, 0.0, 0.0, 6953.0, 1, 33963.98, "Seated Dinner", 11195.76, "C"], ["Kim and Thanh Wedding Reception", 1, "2027-02-27", 52138.61, 3973.61, 0.0, 462.5, 8027.5, 1, 17343.69, "Seated Dinner", 11794.92, "C"], ["Maddy and Tyler Wedding C&R", 0, "2027-02-27", 15743.88, 1199.88, 0.0, 0.0, 2424.0, 1, 11668.27, "Buffet Dinner", 4075.61, "C"], ["Brianna and Jake Wedding C&R", 0, "2027-03-06", 40370.32, 3076.72, 0.0, 1508.0, 6215.6, 1, 30887.62, "Seated Dinner", 9482.7, "C"], ["Charlene & Jeffrey Wedding Reception", 0, "2027-03-13", 18444.93, 1405.73, 0.0, 0.0, 2599.2, 1, 13833.7, "Wedding", 4611.23, "C"], ["Becca and Chad Wedding C&R", 1, "2027-03-13", 23947.07, 1825.07, 0.0, 0.0, 3687.0, 1, 18354.87, "Seated Dinner", 5592.2, "C"], ["Alex and Neil Wedding C&R", 1, "2027-03-20", 15724.4, 1198.4, 0.0, 0.0, 2421.0, 1, 11793.3, "Buffet Dinner", 3931.1, "C"], ["Christian and Judy Wedding Reception", 0, "2027-03-20", 26597.03, 2027.03, 0.0, 0.0, 4095.0, 1, 20020.84, "Food Stations", 6576.19, "C"], ["SAMPLE Classic Buffet Menu", 0, "2027-03-24", 7036.25, 536.25, 0.0, 0.0, 0.0, 0, 7036.25, "Buffet Dinner", 1759.06, "C"], ["Mariah and Neel Wedding C&R", 1, "2027-03-29", 29253.48, 2229.48, 0.0, 0.0, 4504.0, 1, 21940.11, "Buffet Dinner", 7313.37, "C"], ["Ayala and Jonathan Wedding C&R", 0, "2027-04-03", 18309.41, 1395.41, 0.0, 0.0, 2819.0, 0, 18309.41, "Buffet Dinner", 4577.35, "C"], ["Christina Darby Wedding Reception", 1, "2027-04-10", 73890.42, 5414.78, 2841.94, 2089.75, 10938.95, 1, 55417.81, "Seated Dinner", 18472.61, "C"], ["Katherine and Patrick Wedding C&R", 1, "2027-04-16", 36872.12, 2810.12, 0.0, 0.0, 5677.0, 0, 36872.12, "Seated Dinner", 9218.03, "C"], ["Nicole and Tomas Wedding Reception", 0, "2027-04-17", 26025.47, 1983.47, 0.0, 0.0, 4007.0, 1, 19519.1, "Buffet Dinner", 6506.37, "C"], ["Francesca Riviere Wedding Reception", 1, "2027-04-17", 36154.28, 2733.89, 282.39, 0.0, 5523.0, 1, 28085.81, "Food Stations", 8068.47, "C"], ["Kandace and Davion Wedding C&R", 1, "2027-04-18", 16484.31, 1256.31, 0.0, 0.0, 2538.0, 1, 12363.23, "Buffet Dinner", 4121.08, "C"], ["Marisa and Isaiah Wedding C&R", 1, "2027-04-23", 17367.63, 1323.63, 0.0, 0.0, 2674.0, 1, 13025.72, "Buffet Dinner", 4341.91, "C"], ["Lili Ferrell Wedding C&R", 0, "2027-04-24", 23089.73, 1759.73, 0.0, 0.0, 3555.0, 0, 23089.73, "Buffet Dinner", 5772.43, "C"], ["Macie and Phillip Wedding C&R", 1, "2027-04-24", 35904.36, 2736.36, 0.0, 0.0, 5528.0, 0, 35904.36, "Seated Dinner", 8976.09, "C"], ["Sarah Jeffries Wedding Reception", 1, "2027-05-01", 16562.25, 1262.25, 0.0, 0.0, 2550.0, 1, 12421.69, "Buffet Dinner", 4140.56, "C"], ["Clayton and Lennox Wedding Reception", 0, "2027-05-13", 22540.21, 1675.95, 549.76, 0.0, 3385.75, 1, 12351.92, "Seated Dinner", 5188.29, "C"], ["Katy and Michael Wedding Reception", 1, "2027-06-05", 23557.37, 1795.37, 0.0, 0.0, 3627.0, 0, 23557.37, "Food Stations", 5889.34, "C"], ["Vanessa and Julio Wedding Reception", 0, "2027-06-10", 7600.23, 579.23, 0.0, 0.0, 1071.0, 0, 7600.23, "Buffet Dinner", 1900.06, "C"], ["Lauren and Dylan Wedding C&R", 1, "2027-06-12", 32934.52, 2510.02, 0.0, 393.75, 5070.75, 1, 24700.89, "Seated Dinner", 8233.63, "C"], ["Gabby and Ryan Wedding Reception", 0, "2027-06-12", 51417.54, 3767.94, 1977.6, 0.0, 7612.0, 1, 40261.99, "Seated Dinner", 11155.55, "C"], ["Amber and Robert Wedding Ceremony & Reception", 1, "2027-07-10", 16051.74, 1223.34, 0.0, 0.0, 2471.4, 0, 16051.74, "Buffet Dinner", 4012.94, "C"], ["Ashley Terrell Wedding Reception", 1, "2027-07-23", 13178.36, 1004.36, 0.0, 0.0, 2029.0, 0, 13178.36, "Buffet Dinner", 3294.59, "C"], ["Chloe and Rohit Wedding Reception", 1, "2027-07-24", 22574.54, 1654.29, 868.25, 525.0, 3342.0, 0, 22574.54, "Seated Dinner", 0.0, "C"], ["Reecha Martis Wedding C&R", 0, "2027-08-21", 26694.45, 2034.45, 0.0, 0.0, 4110.0, 0, 26694.45, "Food Stations", 6673.61, "C"], ["Emma Allen Wedding C&R", 0, "2027-09-04", 19017.36, 1449.36, 0.0, 0.0, 2928.0, 0, 19017.36, "Buffet Dinner", 4754.34, "C"], ["Shannon and Evan Wedding C&R", 1, "2027-09-04", 35371.77, 2695.77, 0.0, 0.0, 5446.0, 0, 35371.77, "Seated Dinner", 8842.94, "C"], ["Mariah Carter Wedding C&R", 1, "2027-09-18", 21777.74, 1659.74, 0.0, 0.0, 3353.0, 0, 21777.74, "Buffet Dinner", 5444.44, "C"], ["Kaelee and Gabriel Wedding Reception", 0, "2027-09-18", 35949.83, 2739.83, 0.0, 0.0, 5535.0, 0, 35949.83, "Food Stations", 8987.46, "C"], ["Ellecia Centeno Wedding C&R", 1, "2027-09-23", 27470.6, 2093.6, 0.0, 0.0, 4229.5, 0, 27470.6, "Wedding", 6867.65, "C"], ["Gracelyn Keener Wedding C&R", 1, "2027-09-25", 40359.93, 3075.93, 0.0, 0.0, 6214.0, 0, 40359.93, "Seated Dinner", 10089.98, "C"], ["Kate and John Wedding C&R", 1, "2027-10-02", 25018.74, 1906.74, 0.0, 0.0, 3852.0, 1, 18764.05, "Wedding", 6254.69, "C"], ["Debra Wawi Wedding Reception", 0, "2027-10-08", 52200.32, 3978.32, 0.0, 0.0, 8037.0, 0, 52200.32, "Buffet Dinner", 13050.08, "C"], ["Dione Friends & Danika Scott Wedding C&R", 1, "2027-10-09", 46893.91, 3573.91, 0.0, 1850.0, 7220.0, 0, 46893.91, "Seated Dinner", 11723.48, "C"], ["Nick Pagley Wedding C&R", 0, "2027-10-16", 21355.56, 1627.56, 0.0, 0.0, 3288.0, 0, 21355.56, "Seated Dinner", 5338.89, "C"], ["Addison Gray Wedding Reception", 0, "2027-10-16", 60072.26, 4578.26, 0.0, 0.0, 9249.0, 0, 60072.26, "Seated Dinner", 15018.07, "C"], ["Tammy and Dalton Wedding C&R", 1, "2027-10-16", 66690.66, 5082.66, 0.0, 0.0, 10268.0, 0, 66690.66, "Seated Dinner", 16672.67, "C"], ["Raelee Wilkins Wedding C&R", 0, "2027-10-23", 22193.42, 1691.42, 0.0, 0.0, 3417.0, 0, 22193.42, "Seated Dinner", 5548.36, "C"], ["Morgan Kloesel Wedding Reception", 1, "2027-10-23", 99496.92, 7582.92, 0.0, 0.0, 15319.0, 0, 99496.92, "Wedding", 24874.24, "C"], ["DeJerria Wainright Wedding C&R", 1, "2027-10-24", 48348.78, 3684.78, 0.0, 0.0, 7444.0, 0, 48348.78, "Food Stations", 2208.3, "C"], ["Gabby Meyer Wedding C&R", 1, "2027-10-30", 71410.36, 5442.36, 0.0, 0.0, 8028.0, 0, 71410.36, "Buffet Dinner", 17852.59, "C"], ["New Hope Housing Gala", 0, "2027-11-04", 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, "Seated Dinner", 0.0, "C"], ["Arianna and Zach Wedding Reception", 1, "2027-11-06", 39281.76, 2993.76, 0.0, 0.0, 6048.0, 0, 39281.76, "Seated Dinner", 9820.44, "C"], ["Alex and Ramy Wedding C&R", 1, "2027-11-13", 36051.15, 2747.55, 0.0, 0.0, 5550.6, 0, 36051.15, "Seated Dinner", 9012.79, "C"], ["Elizabeth & Ethan Wedding C&R", 1, "2027-11-13", 47725.26, 3637.26, 0.0, 0.0, 7348.0, 0, 47725.26, "Buffet Dinner", 11931.31, "C"], ["Allison and Stephen Wedding C&R", 0, "2027-11-14", 56233.71, 4285.71, 0.0, 0.0, 8658.0, 0, 56233.71, "Food Stations", 0.0, "C"], ["Cortney and Nick Wedding C&R", 0, "2027-11-20", 146916.9, 11196.9, 0.0, 0.0, 22620.0, 0, 146916.9, "Seated Dinner", 36729.23, "C"], ["Alex Diefenderfer Wedding C&R", 1, "2027-11-20", 43646.4, 3326.4, 0.0, 0.0, 6720.0, 0, 43646.4, "Seated Dinner", 10911.6, "C"], ["Lindsey and Austin Reception", 0, "2027-11-27", 13654.11, 1040.61, 0.0, 0.0, 2102.25, 0, 13654.11, "", 0.0, "C"], ["Shamoon Ahmed Wedding Reception", 1, "2027-12-15", 32500.98, 2476.98, 0.0, 0.0, 5004.0, 0, 32500.98, "Food Stations", 8125.25, "C"], ["Kendall and Kohl Wedding Reception", 0, "2028-01-08", 15802.34, 1204.34, 0.0, 0.0, 2433.0, 1, 11851.75, "Buffet Dinner", 3950.59, "C"], ["Jenni and Jack Wedding C&R", 1, "2028-03-11", 44510.24, 3392.24, 0.0, 0.0, 6853.0, 0, 44510.24, "Seated Dinner", 11127.56, "C"], ["Eliza and Chris Wedding Reception", 1, "2028-05-20", 38995.98, 2971.98, 0.0, 0.0, 6004.0, 0, 38995.98, "Seated Dinner", 9749.0, "C"], ["Durotech Company Holiday Party", 0, "2027-01-22", 26380.43, 1150.01, 0.0, 7267.5, 2090.92, 2, 17180.43, "Corporate", 9200.0, "V"], ["20th Anniversary Party", 0, "2027-02-04", 22434.23, 1226.03, 0.0, 3920.0, 1672.2, 0, 22434.23, "Corporate", 0.0, "V"], ["Ferguson Waterworks", 0, "2027-03-31", 64323.18, 3672.98, 0.0, 12325.0, 8904.2, 1, 64323.18, "Corporate", 5000.0, "V"], ["The Village School Prom", 0, "2027-04-09", 55683.41, 2842.21, 0.0, 3960.0, 6890.2, 0, 55683.41, "Prom", 0.0, "V"], ["Kipp Senior Prom", 0, "2027-04-23", 35746.24, 1431.05, 0.0, 2400.0, 3469.2, 0, 35746.24, "Prom", 0.0, "V"], ["50th Birthday Party", 0, "2027-05-01", 69650.42, 3612.02, 0.0, 14800.0, 8756.4, 0, 69650.42, "Birthday", 0.0, "V"], ["Nancy Mai Wedding Reception", 0, "2027-07-10", 57318.37, 2905.57, 0.0, 9990.0, 7043.8, 0, 57318.37, "Wedding Reception", 0.0, "V"], ["Kristin McGown Wedding C&R", 0, "2027-07-27", 31271.81, 1534.01, 0.0, 2646.0, 3718.8, 0, 31271.81, "Wedding Ceremony + Reception", 0.0, "V"], ["Houston MedTech - Day 1", 0, "2027-09-28", 60438.6, 3325.0, 0.0, 9600.0, 8060.6, 0, 60438.6, "Corporate", 0.0, "V"], ["Houston MedTech - Day 2", 0, "2027-09-29", 60438.6, 3325.0, 0.0, 9600.0, 8060.6, 0, 60438.6, "Corporate", 0.0, "V"], ["Yaman Kalra Wedding Reception", 0, "2027-10-02", 65106.69, 3351.89, 0.0, 25900.0, 7625.8, 0, 65106.69, "Wedding Reception", 0.0, "V"], ["Jessica Mancia Wedding Ceremony & Reception", 0, "2027-10-16", 42154.07, 1926.87, 0.0, 10000.0, 3371.2, 0, 42154.07, "Wedding Ceremony + Reception", 0.0, "V"], ["Cristian Zertuche Wedding C&R", 0, "2027-10-23", 137073.58, 6456.78, 0.0, 25335.0, 14352.8, 0, 137073.58, "Wedding Ceremony + Reception", 0.0, "V"], ["Sabrina and Ty Wedding C&R", 0, "2027-11-26", 106983.73, 5965.33, 0.0, 24600.0, 14461.4, 0, 106983.73, "Wedding Ceremony + Reception", 0.0, "V"], ["James Blake Wedding Reception", 0, "2028-01-07", 145886.9, 7728.1, 0.0, 29600.0, 18734.8, 0, 145886.9, "Wedding Reception", 0.0, "V"], ["Grace and Cody Wedding C&R", 0, "2028-03-25", 57056.96, 2683.48, 0.0, 10150.0, 6505.4, 2, 43556.96, "Wedding Ceremony + Reception", 13500.0, "V"], ["Atallah \"Lulu\" McKinney Wedding C&R", 0, "2028-10-28", 48621.12, 2585.72, 0.0, 8820.0, 3668.4, 0, 48621.12, "Wedding Ceremony + Reception", 0.0, "V"], ["Mia Elias Wedding Reception", 0, "2028-11-18", 80216.67, 4243.47, 0.0, 19900.0, 10287.2, 0, 80216.67, "Wedding Reception", 0.0, "V"], ["20th Anniversary Party", 1, "2027-02-04", 23292.03, 1245.83, 0.0, 4160.0, 1720.2, 0, 23292.03, "Corporate", 0.0, "V"], ["Lyondell Basell Social Event", 1, "2027-03-31", 42724.14, 2198.34, 0.0, 4513.5, 5329.3, 0, 42724.14, "Corporate", 0.0, "V"], ["Inside Incentive Event", 1, "2027-04-20", 34447.54, 1669.14, 0.0, 3640.0, 4046.4, 0, 34447.54, "Corporate", 0.0, "V"], ["25th Anniversary / 50th Birthday Celebration", 1, "2027-05-07", 40213.37, 1750.57, 0.0, 4950.0, 4243.8, 0, 40213.37, "Birthday", 0.0, "V"], ["Austin and Regina Wedding Reception", 1, "2027-08-07", 106988.6, 5917.4, 0.0, 26840.0, 14345.2, 0, 106988.6, "Wedding Reception", 0.0, "V"], ["Ali Reza Wedding Reception", 1, "2027-08-14", 41225.09, 1783.49, 0.0, 10000.0, 4323.6, 0, 41225.09, "Wedding Reception", 0.0, "V"], ["Anna Mittra Wedding Reception", 1, "2027-08-28", 43631.06, 1938.26, 0.0, 10250.0, 4698.8, 0, 43631.06, "Wedding Reception", 0.0, "V"], ["Torres Quincea\u00f1era", 1, "2027-09-11", 118727.9, 5836.3, 0.0, 22450.0, 14148.6, 0, 118727.9, "Birthday", 0.0, "V"], ["Jessica Mancia Wedding Ceremony & Reception", 1, "2027-10-15", 39916.02, 1766.82, 0.0, 7800.0, 2983.2, 1, 39916.02, "Wedding Ceremony + Reception", 13750.0, "V"], ["Atallah \"Lulu\" McKinney Wedding C&R", 1, "2028-10-28", 54389.7, 2702.7, 0.0, 8840.0, 6552.0, 0, 54389.7, "Wedding Ceremony + Reception", 12375.0, "V"]];
+const DROPPED=213;
+const CANCELLED=6;
+const LOSTN=245;
+</script>
+<script>
+/* ---------- plan terms ----------
+   2026: her catering plan. $1M at 3%, quarterly, production fee EXCLUDED.
+   2027: her signed letter of November 25, 2026. $2M at 2%, paid twice yearly,
+         venue and catering combined, production fee INCLUDED by name,
+         deposit on record required, guaranteed minimum floor.                    */
+const MBT = 0.0536;        // mixed beverage tax: 80% of beverage at 6.7%, rate stated in the 2027 letter
+const PLANNER_FEE = 0;     // planner fees are excluded by the letter but are not in the export
+const PLAN = {
+  2026: {threshold:1000000, rate:0.03, pf:false, venue:false, periods:'Q',
+         depositGate:false, guarantee:null},
+  2027: {threshold:2000000, rate:0.02, pf:true,  venue:true,  periods:'H',
+         depositGate:true,  guarantee:{floorYear:2026, share:0.75, trigger:1000000}}
+};
+const planFor = y => PLAN[y] || (y>=2027 ? PLAN[2027] : PLAN[2026]);
+let PL = PLAN[2026];
+const ML=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const QL=['Q1','Q2','Q3','Q4'], HL=['Jan-Jun','Jul-Dec'];
+const SNAPSHOT = new Date('2026-12-01T00:00:00');
+
+/* Four stages. Projection weights follow the house convention, and the tentative
+   weight differs by what was sold: catering-only books at 100%, a combined
+   venue-and-catering booking at 90%, matching the venue team's trackers.          */
+const SG = {PROSPECT:0, TENTATIVE:1, DEFINITE:2, QUALIFIED:3};
+const SG_LBL = ['Prospect','Tentative','Definite','Qualified'];
+const SG_PILL= ['pl','pp','pd','pc'];
+const SG_COL = ['#c9c6ba','#e5d5a8','#7ba7d4','#0f6e56'];
+const W_PROSPECT = 0.125, W_TENT_CATERING = 1.00, W_TENT_VENUE = 0.90;
+
+/* field map */
+const F={NAME:0,VEN:1,DATE:2,GT:3,TAX:4,CF:5,BEV:6,PF:7,ST:8,DUE:9,TYPE:10,DEP:11,SRC:12};
+
+const fmt  = v => (v<0?'-':'') + '$' + Math.abs(Math.round(v)).toLocaleString();
+const fmtK = v => v>=1000000 ? '$'+(v/1000000).toFixed(2)+'M' : v>=1000 ? '$'+Math.round(v/1000)+'K' : '$'+Math.round(v);
+const pct  = r => (Math.round(r*1000)/10)+'&#37;';
+const yrOf = e => +e[F.DATE].slice(0,4);
+const moOf = e => +e[F.DATE].slice(5,7)-1;
+const sum  = (a,f) => a.reduce((t,x)=>t+f(x),0);
+const isVenueBooking = e => e[F.SRC]==='V';
+
+/* Qualified revenue: the event grand total, less sales tax, less the credit card
+   fee, less any planner fee, less the mixed beverage tax on the beverage line.
+   Discounts are already reflected in the grand total and are not deducted again.
+   Where the plan excludes the production fee, it comes out too.                   */
+function qual(e, pl) {
+  pl = pl || PL;
+  let v = e[F.GT] - e[F.TAX] - e[F.CF] - e[F.BEV]*MBT - PLANNER_FEE;
+  if (!pl.pf) v -= e[F.PF];
+  return Math.max(0, v);
+}
+function excl(e, pl) {
+  pl = pl || PL;
+  return e[F.TAX] + e[F.CF] + e[F.BEV]*MBT + ((pl||PL).pf ? 0 : e[F.PF]);
+}
+/* qualifies once the event has taken place and the client has paid in full.
+   From 2027 the letter also requires a deposit on record. */
+function isQual(e, pl) {
+  pl = pl || PL;
+  if (!(e[F.ST]===SG.QUALIFIED && e[F.DUE]<=0)) return false;
+  if (pl.depositGate && e[F.DEP]<=0) return false;
+  return true;
+}
+/* a closed event still carrying a balance has happened, so it sits with the definites */
+function stageOf(e, pl) {
+  if (isQual(e,pl)) return SG.QUALIFIED;
+  return e[F.ST]===SG.QUALIFIED ? SG.DEFINITE : e[F.ST];
+}
+function weightOf(e, pl) {
+  const st=stageOf(e,pl);
+  if (st===SG.PROSPECT)  return W_PROSPECT;
+  if (st===SG.TENTATIVE) return isVenueBooking(e) ? W_TENT_VENUE : W_TENT_CATERING;
+  return 1;
+}
+function blockers(e, pl) {
+  pl = pl || PL; const o=[]; const st=stageOf(e,pl);
+  if (st===SG.PROSPECT)  o.push('prospect, weighted '+pct(W_PROSPECT));
+  if (st===SG.TENTATIVE) o.push('tentative, weighted '+pct(weightOf(e,pl)));
+  if (st===SG.DEFINITE && e[F.ST]!==SG.QUALIFIED) o.push('event not yet completed');
+  if (e[F.DUE]>0) o.push('balance of '+fmt(e[F.DUE])+' outstanding');
+  if (pl.depositGate && e[F.DEP]<=0) o.push('no deposit on record');
+  return o;
+}
+
+const YEARS=[...new Set(EV.map(yrOf))].sort();
+let rYr=2026, rGrain='p', eYr=2026, eStage='all';
+let charts={};
+
+/* 2026 counts her catering book only; 2027+ adds the venue bookings she leads */
+function pick(year) {
+  const pl=planFor(year);
+  return EV.filter(e => yrOf(e)===year && (pl.venue || !isVenueBooking(e)));
+}
+function split(list, pl) {
+  const b=[0,0,0,0], w=[0,0,0,0];
+  list.forEach(e => { const s=stageOf(e,pl), v=qual(e,pl);
+    b[s]+=v; w[s]+=v*weightOf(e,pl); });
+  return {prospect:b[0], tentative:b[1], definite:b[2], qualified:b[3],
+          weighted:w[0]+w[1]+w[2]+w[3]};
+}
+const project = s => s.weighted;
+const commOn  = (v,pl) => Math.max(0, v-(pl||PL).threshold)*(pl||PL).rate;
+
+function yearFrac(y) {
+  if (y<SNAPSHOT.getFullYear()) return 1;
+  if (y>SNAPSHOT.getFullYear()) return 0;
+  const s=new Date(y,0,1), t=new Date(y+1,0,1);
+  return (SNAPSHOT-s)/(t-s);
+}
+function setSection(id,btn) {
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  ({rep:renderRep, events:renderEvents}[id]||(()=>{}))();
+}
+function mkBtns(host, items, cur, cls, cb) {
+  const h=document.getElementById(host); h.innerHTML='';
+  items.forEach(it => {
+    const b=document.createElement('button');
+    b.className=cls+(it.v===cur?' active':''); b.textContent=it.l;
+    b.onclick=()=>cb(it.v); h.appendChild(b);
+  });
+}
+function chart(id,cfg){ if(charts[id]) charts[id].destroy(); charts[id]=new Chart(document.getElementById(id),cfg); }
+
+/* ============ COMMISSION ============ */
+function renderRep() {
+  mkBtns('r-yr-btns', YEARS.map(y=>({l:y,v:y})), rYr, 'yr-btn', v=>{rYr=v;renderRep();});
+  PL = planFor(rYr);
+  const list=pick(rYr), s=split(list,PL);
+  const proj=project(s), earned=commOn(s.qualified,PL), projComm=commOn(proj,PL);
+  const frac=yearFrac(rYr), delta=s.qualified-PL.threshold*frac;
+  const gap=Math.max(0,PL.threshold-s.qualified);
+  const hasVenue = list.some(isVenueBooking);
+
+  let floor=null;
+  if (PL.guarantee) {
+    const fp=planFor(PL.guarantee.floorYear), fs=split(pick(PL.guarantee.floorYear),fp);
+    floor={amount:commOn(project(fs),fp)*PL.guarantee.share, trigger:PL.guarantee.trigger, basis:PL.guarantee.floorYear};
+  }
+
+  document.getElementById('r-note').innerHTML =
+    '<strong>'+rYr+' plan year.</strong> Commission is '+pct(PL.rate)+' of qualified revenue above '+fmt(PL.threshold)+
+    (PL.periods==='H' ? ', paid twice yearly.' : ', paid quarterly.')+
+    ' An event qualifies once it has taken place and been paid in full'+(PL.depositGate?', with a deposit on record':'')+'. '+
+    (PL.venue ? 'Qualified revenue is venue and catering combined, including the '+pct(0.20)+' service charge. '
+              : 'Qualified revenue is catering only, with the service charge excluded. ')+
+    'Projection counts definites at full value, prospects at '+pct(W_PROSPECT)+
+    ', and tentatives at '+pct(W_TENT_CATERING)+' on catering-only bookings'+
+    (hasVenue ? ' or '+pct(W_TENT_VENUE)+' where venue and catering are on one contract.' : '.');
+
+  const kpis=[
+    ['Qualified revenue', fmt(s.qualified), s.qualified>=PL.threshold ? 'Quota met'
+       : fmt(gap)+' below the '+fmtK(PL.threshold)+' quota'],
+    ['Commission earned', fmt(earned), earned>0 ? fmt(s.qualified-PL.threshold)+' over quota at '+pct(PL.rate)
+       : 'Nothing earned until the quota is crossed'],
+    ['Projected year end', fmt(proj), 'Commission would be '+fmt(projComm)],
+    floor ? ['Guaranteed minimum', fmt(floor.amount),
+             pct(PL.guarantee.share)+' of final '+floor.basis+' commission, once '+fmtK(floor.trigger)+
+             ' is reached. A floor, not an addition: only a shortfall is topped up, in January '+(rYr+1)+'.']
+          : ['Pace', (delta>=0?'+':'')+fmt(delta),
+             (rYr===SNAPSHOT.getFullYear()? Math.round(frac*100)+'&#37; through the year'
+              : (rYr>SNAPSHOT.getFullYear()?'Future year':'Complete'))]
+  ];
+  document.getElementById('r-kpis').innerHTML = kpis.map(k =>
+    '<div class="kpi-card"><div class="kpi-label">'+k[0]+'</div><div class="kpi-value">'+k[1]+
+    '</div><div class="kpi-sub">'+k[2]+'</div></div>').join('');
+
+  /* quota rail: each stage at its projection weight */
+  const wq=[0,0,0,0];
+  list.forEach(e=>{ wq[stageOf(e,PL)] += qual(e,PL)*weightOf(e,PL); });
+  let used=0, html='';
+  [3,2,1,0].forEach(i=>{ const w=Math.min(100-used, wq[i]/PL.threshold*100); used+=w;
+    html+='<div class="rail-seg" style="width:'+w+'%;background:'+SG_COL[i]+'"></div>'; });
+  document.getElementById('r-rail').innerHTML = html +
+    (rYr===SNAPSHOT.getFullYear() ? '<div class="rail-mark" style="left:'+(frac*100)+'%"></div>' : '');
+  document.getElementById('r-rail-scale').innerHTML='<span>$0</span><span>'+fmtK(PL.threshold)+' quota</span>';
+  document.getElementById('r-rail-legend').innerHTML =
+    [3,2,1,0].map(i=>'<span><i class="ldot" style="background:'+SG_COL[i]+'"></i>'+SG_LBL[i]+'</span>').join('')+
+    '<span><i class="lmark"></i>Pace for today</span>'+
+    '<span class="muted">bars show weighted value</span>';
+
+  /* monthly chart */
+  const mm=[0,1,2,3].map(()=>Array(12).fill(0));
+  list.forEach(e => { mm[stageOf(e,PL)][moOf(e)] += qual(e,PL); });
+  let a=0; const cum=mm[3].map(v=>a+=v);
+  const mw=Array(12).fill(0);
+  list.forEach(e => { mw[moOf(e)] += qual(e,PL)*weightOf(e,PL); });
+  let b=0; const cumP=mw.map(v=>b+=v);
+  chart('r-chart',{
+    data:{labels:ML, datasets:[
+      {type:'bar',label:'Qualified',data:mm[3],backgroundColor:SG_COL[3],stack:'s',order:3},
+      {type:'bar',label:'Definite',data:mm[2],backgroundColor:SG_COL[2],stack:'s',order:3},
+      {type:'bar',label:'Tentative',data:mm[1],backgroundColor:SG_COL[1],stack:'s',order:3},
+      {type:'bar',label:'Prospect',data:mm[0],backgroundColor:SG_COL[0],stack:'s',order:3},
+      {type:'line',label:'Cumulative qualified',data:cum,borderColor:'#1a1a18',borderWidth:2,pointRadius:0,yAxisID:'y1',order:1,tension:.25},
+      {type:'line',label:'Cumulative projected',data:cumP,borderColor:'#73726c',borderWidth:2,borderDash:[5,4],pointRadius:0,yAxisID:'y1',order:2,tension:.25}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)}}},
+      scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:11},color:'#73726c'}},
+        y:{stacked:true,position:'left',grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:11},color:'#73726c',callback:v=>fmtK(v)}},
+        y1:{position:'right',grid:{display:false},ticks:{font:{size:11},color:'#73726c',callback:v=>fmtK(v)}}}}
+  });
+  document.getElementById('r-chart-legend').innerHTML =
+    [3,2,1,0].map(i=>'<span><i class="ldot" style="background:'+SG_COL[i]+'"></i>'+SG_LBL[i]+'</span>').join('')+
+    '<span><i class="lline"></i>Cumulative qualified</span><span><i class="ldash"></i>Cumulative projected</span>';
+
+  /* ---- ledger ---- */
+  const perLbl = PL.periods==='H' ? 'Payment period' : 'Quarter';
+  mkBtns('r-grain-btns',[{l:perLbl,v:'p'},{l:'Monthly',v:'m'}],rGrain,'yr-btn',v=>{rGrain=v;renderRep();});
+  const byMonth = rGrain==='m';
+  const buckets = byMonth
+    ? ML.map((lbl,i)=>({lbl:lbl,sub:list.filter(e=>moOf(e)===i)}))
+    : (PL.periods==='H'
+        ? HL.map((lbl,i)=>({lbl:lbl,sub:list.filter(e=>Math.floor(moOf(e)/6)===i)}))
+        : QL.map((lbl,i)=>({lbl:lbl,sub:list.filter(e=>Math.floor(moOf(e)/3)===i)})));
+  const rows=buckets.map(bk=>{ const sp=split(bk.sub,PL);
+    return {lbl:bk.lbl,n:bk.sub.length,qual:sp.qualified,proj:project(sp)}; });
+  const showEarned = earned>0;
+  let runQ=0, runP=0;
+  const body=rows.map(r=>{
+    const pv=runQ, pp=runP; runQ+=r.qual; runP+=r.proj;
+    const eQ=commOn(runQ,PL)-commOn(pv,PL), pQc=commOn(runP,PL)-commOn(pp,PL);
+    return '<tr class="dr"><td>'+r.lbl+'<span class="sub">'+r.n+' events</span></td>'+
+      '<td class="num">'+fmt(r.qual)+'<span class="sub">'+fmt(runQ)+' cumulative</span></td>'+
+      (byMonth||!showEarned ? '' : '<td class="num">'+(eQ>0?fmt(eQ):'<span class="muted">$0</span>')+'</td>')+
+      '<td class="num">'+fmt(r.proj)+'<span class="sub">'+fmt(runP)+' cumulative</span></td>'+
+      (byMonth ? '' : '<td class="num">'+(pQc>0?fmt(pQc):'<span class="muted">$0</span>')+'</td>')+'</tr>';
+  }).join('');
+  document.getElementById('r-ledger').innerHTML =
+    '<thead><tr><th>'+(byMonth?'Month':perLbl)+'</th><th class="num">Qualified revenue</th>'+
+    (byMonth||!showEarned ? '' : '<th class="num">Commission earned</th>')+
+    '<th class="num">Projected revenue</th>'+
+    (byMonth ? '' : '<th class="num">Projected commission</th>')+'</tr></thead><tbody>'+body+
+    '<tr class="tot"><td>Year</td><td class="num">'+fmt(s.qualified)+'</td>'+
+    (byMonth||!showEarned ? '' : '<td class="num">'+fmt(earned)+'</td>')+
+    '<td class="num">'+fmt(proj)+'</td>'+
+    (byMonth ? '' : '<td class="num">'+fmt(projComm)+'</td>')+'</tr></tbody>';
+  document.getElementById('r-ledger-note').innerHTML = byMonth
+    ? 'Monthly view shows revenue only. Commission does not accrue by month, it accrues once cumulative revenue crosses '+fmt(PL.threshold)+'.'
+    : (PL.periods==='H'
+        ? 'The quota is annual, not half-yearly. Nothing pays in July unless the full '+fmt(PL.threshold)+
+          ' quota is reached by June 30; otherwise the whole year pays in January '+(rYr+1)+'.'
+        : 'Qualified revenue is completed and paid. Projected adds weighted pipeline still to come. Neither pays until cumulative revenue crosses '+fmt(PL.threshold)+'.');
+
+  /* ---- stage breakdown ---- */
+  const stageRows=[3,2,1,0].map(i=>{
+    const sub=list.filter(e=>stageOf(e,PL)===i);
+    const face=sum(sub,e=>qual(e,PL)), wtd=sum(sub,e=>qual(e,PL)*weightOf(e,PL));
+    const ws=[...new Set(sub.map(e=>weightOf(e,PL)))].sort().map(pct).join(' / ')||'-';
+    return '<tr class="dr"><td><span class="pill '+SG_PILL[i]+'">'+SG_LBL[i]+'</span>'+
+      '<span class="sub">'+sub.length+' events</span></td>'+
+      '<td class="num">'+fmt(face)+'</td><td class="num">'+(sub.length?ws:'&mdash;')+'</td>'+
+      '<td class="num">'+fmt(wtd)+'</td></tr>';
+  }).join('');
+  document.getElementById('r-stage').innerHTML =
+    '<thead><tr><th>Stage</th><th class="num">At face value</th><th class="num">Weight</th>'+
+    '<th class="num">Counted in projection</th></tr></thead><tbody>'+stageRows+
+    '<tr class="tot"><td>Total</td><td class="num">'+
+      fmt(s.prospect+s.tentative+s.definite+s.qualified)+'</td><td></td><td class="num">'+fmt(proj)+'</td></tr></tbody>';
+
+  /* ---- treatment of add-on charges ---- */
+  const ql=list.filter(e=>isQual(e,PL)), src=ql.length?ql:list;
+  const pf=sum(src,e=>e[F.PF]), cf=sum(src,e=>e[F.CF]), tx=sum(src,e=>e[F.TAX]), mb=sum(src,e=>e[F.BEV])*MBT;
+  const line=(n,v,t)=>'<tr class="dr"><td>'+n+'</td><td class="num">'+fmt(v)+
+      '</td><td class="sub" style="display:table-cell">'+t+'</td></tr>';
+  document.getElementById('r-excl').innerHTML =
+    '<thead><tr><th>Line</th><th class="num">Amount</th><th>Treatment</th></tr></thead><tbody>'+
+    line('Service charge / production fee', pf, PL.pf?'Included.':'Excluded.')+
+    line('Convenience fee', cf, 'Excluded.')+
+    line('Sales tax', tx, 'Excluded.')+
+    line('Mixed beverage tax', mb, 'Excluded.')+
+    '<tr class="tot"><td>Excluded from qualified revenue</td><td class="num">'+
+      fmt(cf+tx+mb+(PL.pf?0:pf))+'</td><td></td></tr></tbody>';
+  document.getElementById('r-excl-note').innerHTML =
+    'Planner fees are excluded by the plan but are not in the export, so these figures run slightly high.'+
+    (PL.venue ? ' Team commission of '+pct(0.005)+' on company qualified revenue above '+fmtK(10500000)+
+      ' is additional, and is payable only if the individual quota is also met. It is not shown here.' : '');
+}
+
+/* ============ EVENTS ============ */
+function renderEvents() {
+  const pl=planFor(eYr);
+  const host=document.getElementById('e-filters');
+  host.innerHTML='<span class="btn-group-label">Stage</span>';
+  [{l:'All',v:'all'}].concat([3,2,1,0].map(i=>({l:SG_LBL[i],v:i}))).forEach(it=>{
+    const b=document.createElement('button'); b.className='venue-btn'+(it.v===eStage?' active':'');
+    b.textContent=it.l; b.onclick=()=>{eStage=it.v;renderEvents();}; host.appendChild(b);
+  });
+  const lY=document.createElement('span'); lY.className='btn-group-label'; lY.style.marginLeft='10px';
+  lY.textContent='Year'; host.appendChild(lY);
+  YEARS.forEach(y=>{ const b=document.createElement('button');
+    b.className='yr-btn'+(y===eYr?' active':''); b.textContent=y;
+    b.onclick=()=>{eYr=y;renderEvents();}; host.appendChild(b); });
+
+  let list=pick(eYr);
+  if(eStage!=='all') list=list.filter(e=>stageOf(e,pl)===eStage);
+  list=list.slice().sort((a,b)=>a[F.DATE]<b[F.DATE]?-1:1);
+  document.getElementById('e-note').innerHTML =
+    '<strong>'+list.length+' events.</strong> '+
+    (pl.venue ? 'Venue and catering combined. Bookings sold as one full event are marked. ' : 'Catering only. ')+
+    'Removed from the source export: '+LOSTN+' lost events, '+CANCELLED+' cancelled, '+
+    DROPPED+' zero-revenue tastings.';
+  const rows=list.map(e=>{
+    const st=stageOf(e,pl), bl=blockers(e,pl);
+    return '<tr class="dr"><td>'+e[F.DATE]+'</td>'+
+      '<td>'+e[F.NAME]+(isVenueBooking(e)?'<span class="badge">full event</span>':'')+
+      '<span class="sub">'+VENUES[e[F.VEN]]+(e[F.TYPE]?' &middot; '+e[F.TYPE]:'')+'</span></td>'+
+      '<td><span class="pill '+SG_PILL[st]+'">'+SG_LBL[st]+'</span>'+
+      (bl.length?'<span class="sub">'+bl.join(', ')+'</span>':'')+'</td>'+
+      '<td class="num">'+fmt(qual(e,pl))+'</td>'+
+      '<td class="num muted">'+fmt(excl(e,pl))+'</td></tr>';
+  }).join('');
+  document.getElementById('e-table').innerHTML =
+    '<thead><tr><th>Date</th><th>Event</th><th>Stage</th><th class="num">Qualified revenue</th>'+
+    '<th class="num">Excluded</th></tr></thead><tbody>'+rows+
+    '<tr class="tot"><td colspan="3">Total</td><td class="num">'+fmt(sum(list,e=>qual(e,pl)))+
+    '</td><td class="num">'+fmt(sum(list,e=>excl(e,pl)))+'</td></tr></tbody>';
+}
+renderRep();
+</script>
+</body>
+</html>
