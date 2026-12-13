@@ -61,6 +61,7 @@ Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandc
 **Monday team email**: draft it in the Astorian Gmail (marwah@astorianevents.com) as a reply-style copy of the previous week's
 "Sales Dashboards Updated through ..." email: same 12 recipients, then ONE link (from Dec 6 2026): "Sales Dashboards" -> https://lexington-sales-dashboards.netlify.app/ plus a line "Password: [add password]" for Marwah to fill (never write the password into the repo or a draft), then 2025 - 2026 Comparison, Venue Side,
 Catering Side, Focusing on 2027, Sales Pipeline, Venue Highlights (trimmed), Jackson & Company highlights. Never send it; Marwah sends. Gmail drops her signature image when a draft is written by API: tell her to insert it.
+**Seb catering billing email**: draft "Weekly Catering Report" to sebastien@jacksonandcompany.com with the billing workbook attached as "Jackson Catering Billing for Seb M.D.YY.xlsx" (as sent Nov 16 2026). Draft only.
 **Premier email**: when an AV event newly signed, draft "Premier AV at Events - as of M.D.YY" to albert@ and senega@premiersoundandlighting.com,
 cc addie@, courtney@, mallory@astorianevents.com, attaching "AV for Premier M.D.YY.docx". Draft only.
 **Survey emails**: one draft per person on the survey list, subject "A quick favor from <venue>", body as the Dec 2 sends,
