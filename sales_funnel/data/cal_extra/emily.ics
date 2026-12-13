@@ -255,4 +255,11 @@ STATUS:CONFIRMED
 ATTENDEE:mailto:emily@letesseraeevents.com
 ATTENDEE:mailto:christianl@jamieshope.org
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T130000
+SUMMARY:Aperitivo tour with Maritza Valladares
+STATUS:CONFIRMED
+ATTENDEE:mailto:emily@letesseraeevents.com
+ATTENDEE:mailto:rebecca@astorianevents.com
+END:VEVENT
 END:VCALENDAR

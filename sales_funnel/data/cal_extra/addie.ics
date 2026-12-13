@@ -42,4 +42,41 @@ SUMMARY:In-Person Tour at Le Tesserae with Yolanda Cáceres De Ramos
 STATUS:CONFIRMED
 ATTENDEE:mailto:caceresyoly@hotmail.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T150000
+SUMMARY:Addie: In-Person Tour  at The Astorian with Alan Roman
+STATUS:CONFIRMED
+ATTENDEE:mailto:alanroman433@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T100000
+SUMMARY:In-Person Venue Tour at The Astorian with Katherine Goodin
+STATUS:CONFIRMED
+ATTENDEE:mailto:katherine.d.goodin@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T133000
+SUMMARY:In-Person Venue Tour at The Astorian with Troy Simmons
+STATUS:CONFIRMED
+ATTENDEE:mailto:troy@belfurniture.com
+ATTENDEE:mailto:addie@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T140000
+SUMMARY:In-Person Tour at Le Tesserae with Roba Abousaway
+STATUS:CONFIRMED
+ATTENDEE:mailto:robaabousaway1799@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T150000
+SUMMARY:In-Person Tour at Le Tesserae with Qishonay Sims
+STATUS:CONFIRMED
+ATTENDEE:mailto:simsqishonay@yahoo.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261212T153000
+SUMMARY:In-Person Venue Tour at The Astorian with Tressa Cain
+STATUS:CONFIRMED
+ATTENDEE:mailto:tressa.kevinwedding@gmail.com
+END:VEVENT
 END:VCALENDAR

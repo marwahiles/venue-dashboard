@@ -69,11 +69,56 @@ DTSTART:20261204T120000
 SUMMARY:In-Person Venue Tour at The Astorian with Jackie Xu
 STATUS:CONFIRMED
 ATTENDEE:mailto:xxjaxter@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
 END:VEVENT
 BEGIN:VEVENT
 DTSTART:20261204T140000
 SUMMARY:In-Person Venue Tour at The Astorian with Beth McCorkell
 STATUS:CONFIRMED
 ATTENDEE:mailto:mcfranks31@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T110000
+SUMMARY:Virtual Tour at Le Tesserae with Annslee Perego
+STATUS:CONFIRMED
+ATTENDEE:mailto:annsleeperego@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261207T130000
+SUMMARY:Virtual Tour at Le Tesserae with Graham Brem
+STATUS:CONFIRMED
+ATTENDEE:mailto:grahamandwinston2028@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T110000
+SUMMARY:In-Person Venue Tour at The Astorian with Havana Coston
+STATUS:CONFIRMED
+ATTENDEE:mailto:cab@stthom.edu
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261208T123000
+SUMMARY:In-Person Venue Tour at The Astorian with Aziz Alshayeb
+STATUS:CONFIRMED
+ATTENDEE:mailto:azizalshayeb@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T130000
+SUMMARY:Mallory: In-Person Tour at The Astorian with Rose Alemi
+STATUS:CONFIRMED
+ATTENDEE:mailto:rose.alemi@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261210T100000
+SUMMARY:In-Person Venue Tour at The Astorian with Het Bhatt
+STATUS:CONFIRMED
+ATTENDEE:mailto:het@theratepns-capital.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T100000
+SUMMARY:In-Person Tour at Le Tesserae with Yuliana Guajardo
+STATUS:CONFIRMED
+ATTENDEE:mailto:yguajardo@whlaw.com
+ATTENDEE:mailto:mallory@astorianevents.com
 END:VEVENT
 END:VCALENDAR

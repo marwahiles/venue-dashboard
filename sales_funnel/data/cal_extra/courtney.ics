@@ -127,4 +127,29 @@ SUMMARY:In-Person Venue Tour at The Astorian with Emine Yuksel
 STATUS:CONFIRMED
 ATTENDEE:mailto:emineyuksel207@gmail.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T110000
+SUMMARY:In-Person Tour at Le Tesserae with Andrea Woods
+STATUS:CONFIRMED
+ATTENDEE:mailto:dwgillespie25@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261209T143000
+SUMMARY:In-Person Tour at Le Tesserae with Christine Jolink
+STATUS:CONFIRMED
+ATTENDEE:mailto:christinejolink@yahoo.com
+ATTENDEE:mailto:courtney@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261211T150000
+SUMMARY:In-Person Venue Tour at The Astorian with Esther Diaz
+STATUS:CONFIRMED
+ATTENDEE:mailto:estherdiaz0312@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261212T140000
+SUMMARY:Courtney: In-Person Tour at The Astorian with Richae Davis
+STATUS:CONFIRMED
+ATTENDEE:mailto:dchae13@yahoo.com
+END:VEVENT
 END:VCALENDAR
