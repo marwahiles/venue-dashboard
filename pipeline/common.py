@@ -18,7 +18,7 @@ REV_COLS = ['Beverage', 'Venue Rental', 'Staffing', 'Consulting Packages (Staffi
 PENDING_EDITS = [
     # Dec 13 2026, stacked-proposal rule (Definite: signed contract only): Grand Total $98,557 -> $163,679 with the F&B floor
     # doubling ($10,000 -> $20,000), deposit $15,600 -> $31,200, Venue Rental $15,000 -> $30,750, AV $2,500 -> $5,000 at an
-    # unchanged 300 guests; Catering unchanged. Held at the Dec 6 (signed) value. AWAITING MARWAH'S CONFIRMATION.
+    # unchanged 300 guests; Catering unchanged. Held at the Dec 6 (signed) value. Marwah confirmed the hold Dec 13 2026.
     {'venue': 'lt', 'name': 'Sanji Suresh Wedding Reception', 'date': '3/27/2027', 'set_gt': 98556.59, 'set_cols': {'Event F&B Min': '10000.00', 'Beverage': '20700.00', 'Audio/Visual': '2500.00', 'Venue Rental': '15000.00', 'Staffing': '8566.00'}, 'why': 'proposal stacked on a signed record'},
     # Dec 6 2026, stacked-proposal rule (Definite: signed contract only): Grand Total $33,924 -> $70,172 with the F&B floor
     # doubling ($10,000 -> $20,000) and Venue Rental $13,500 -> $27,750 at an unchanged 150 guests; deposit unchanged.

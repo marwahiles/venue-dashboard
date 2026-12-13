@@ -118,7 +118,7 @@ PENDING_EDITS = [
     {'venue': 'astorian', 'name': 'Charlene & Jeffrey Wedding Reception', 'date': '3/13/2027', 'set_gt': 33924.09,
      'why': 'Proposal stacked on the signed record Dec 6 2026: floor doubled, same 150 guests; Marwah confirmed the hold Dec 6'},
     {'venue': 'lt', 'name': 'Sanji Suresh Wedding Reception', 'date': '3/27/2027', 'set_gt': 98556.59,
-     'why': 'Proposal stacked on the signed record Dec 13 2026: floor, deposit, venue rental and AV doubled, same 300 guests; matches the executive dashboard hold (awaiting Marwah)'},
+     'why': 'Proposal stacked on the signed record Dec 13 2026: floor, deposit, venue rental and AV doubled, same 300 guests; matches the executive dashboard hold; Marwah confirmed Dec 13 2026'},
 ]
 
 
