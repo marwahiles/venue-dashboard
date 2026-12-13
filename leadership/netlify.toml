@@ -2,3 +2,6 @@
 [build]
   command = "python3 build.py"
   publish = "site"
+  # Always build. Netlify cancels a build when nothing changed inside the base directory, but this site is
+  # rebuilt from pages that live outside it (site/, jackson/site/, sales_funnel/site/), so every push must build.
+  ignore = "exit 1"
