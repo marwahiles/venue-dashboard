@@ -79,4 +79,64 @@ SUMMARY:In-Person Venue Tour at The Astorian with Tressa Cain
 STATUS:CONFIRMED
 ATTENDEE:mailto:tressa.kevinwedding@gmail.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T140000
+SUMMARY:In-Person Venue Tour at The Astorian with Mason Jolink
+STATUS:CONFIRMED
+ATTENDEE:mailto:mason.jolink@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T143000
+SUMMARY:In-Person Venue Tour at The Astorian with Connor Schafer
+STATUS:CONFIRMED
+ATTENDEE:mailto:addie@astorianevents.com
+ATTENDEE:mailto:connorschafer1133@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T100000
+SUMMARY:In-Person Tour at Le Tesserae with Patricia Nageeb
+STATUS:CONFIRMED
+ATTENDEE:mailto:nageebpatricia@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T120000
+SUMMARY:In-Person Tour at Le Tesserae with Erika Turcios
+STATUS:CONFIRMED
+ATTENDEE:mailto:turcioserika37@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T140000
+SUMMARY:Gabby Meyer LT self guided tour (already booked client) 
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T150000
+SUMMARY:In-Person Venue Tour at The Astorian with Lindsey Master
+STATUS:CONFIRMED
+ATTENDEE:mailto:lindsey.master@cbac.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T120000
+SUMMARY:In-Person Tour at Le Tesserae with Meghan Garvin
+STATUS:CONFIRMED
+ATTENDEE:mailto:meghan@belleevents.com
+ATTENDEE:mailto:katstraub014@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T120000
+SUMMARY:Meghan w/ Belle Events\, clients Katarina + Michael LT tour 
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T130000
+SUMMARY:In-Person Tour at Le Tesserae with Amanda Taylor & Jordan Williams
+STATUS:CONFIRMED
+ATTENDEE:mailto:ajwillliams28@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T153000
+SUMMARY:In-Person Venue Tour at The Astorian with Janna Skinner
+STATUS:CONFIRMED
+ATTENDEE:mailto:jannanskinner@gmail.com
+END:VEVENT
 END:VCALENDAR

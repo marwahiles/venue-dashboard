@@ -121,4 +121,49 @@ STATUS:CONFIRMED
 ATTENDEE:mailto:yguajardo@whlaw.com
 ATTENDEE:mailto:mallory@astorianevents.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T120000
+SUMMARY:In-Person Venue Tour at The Astorian with Leila Noorbaksh
+STATUS:CONFIRMED
+ATTENDEE:mailto:leila.noorbaksh@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T140000
+SUMMARY:Mallory: In-Person Tour at The Astorian with Chris Eldridge
+STATUS:CONFIRMED
+ATTENDEE:mailto:chris.f.eldridge@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T150000
+SUMMARY:In-Person Venue Tour at The Astorian with Lena Serhan
+STATUS:CONFIRMED
+ATTENDEE:mailto:lenaserhan@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T120000
+SUMMARY:Virtual Venue Tour at The Astorian with Mukund Mohan
+STATUS:CONFIRMED
+ATTENDEE:mailto:jothikamukund@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T120000
+SUMMARY:mal in for tours
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T153000
+SUMMARY:In-Person Venue Tour at The Astorian with Sarah Muenster
+STATUS:CONFIRMED
+ATTENDEE:mailto:mallory@astorianevents.com
+ATTENDEE:mailto:sarah.habib717@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261216T130000
+SUMMARY:In-Person Tour at Le Tesserae with Jesse Jia
+STATUS:CONFIRMED
+ATTENDEE:mailto:jessej321@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
 END:VCALENDAR
