@@ -21,6 +21,7 @@ Each email holds a "Download report" link (`https://<account>.tripleseat.com/rep
 1. Open `https://<account>.tripleseat.com/reports` in the browser pane. If it lands on `/login`, stop and ask Marwah to sign in there (Cmd+Shift+B in the Claude desktop app shows the pane).
 2. In that page run: fetch(link) → blob → anchor with `download="<venue>_<type>_YYYY-MM-DD.csv"` → click. Check the response content-type is `text/csv`; HTML means the session has expired.
 3. The file lands in `~/Downloads`; move it into `~/Downloads/Triple Seat Reports/`, then stage it into this workspace and copy the four venue files to `data/incoming/`.
+   **Le Tesserae quirk (Dec 20 2026):** downloads started from the letesseraeevents.tripleseat.com origin never land, and only the seed tab saves files. Workaround: on the Le Tesserae /reports page fetch the export, base64 the bytes into `window.name` (JSON with the file name), navigate the same tab to the Astorian or Jackson /reports page (same site, so `window.name` survives), decode into a Blob and download from there; one file per page load, and clear `window.name` afterwards. If a second download from the same origin does not land, switch to the other origin (Jackson worked). Check byte size and the header against last week.
 4. Confirm by content (see project instructions) that all four venue/type combinations are present, and that the headers match last week's exports column for column.
 
 ## Weekly run
