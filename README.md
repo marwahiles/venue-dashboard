@@ -56,6 +56,7 @@ Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandc
 3. `python3 jackson/pipeline/update.py jackson/site/index.html jackson/build DATE jackson/build/index.html` (swaps data, advances the snapshot, SNAPSHOT_DATE, ACTUAL_MONTHS_2026 and the Forecast note).
 3b. `REFRESH_DATE=DATE python3 jackson/pipeline/billing.py <jackson export> "jackson_catering_billing M.D.xlsx"` (COO billing workbook, signed catering only, same rows as Tuan's list).
 4. `python3 jackson/pipeline/diff.py jackson/data/baseline/jackson_event.csv <jackson export>` for the highlights; Catering Side headline written fresh each week, never the theft category.
+3c. **Jackson exclusions** (Dec 20 2026): `jackson/pipeline/exclusions.py` holds Jackson records counted at $0 until Triple Seat catches up (first entry: Shayan and Devon Wedding C&R, refunded in full, Marwah Dec 20 2026; see `jackson/RULES.md` section 15). Watch the build output for `JACKSON EXCLUSION CAUGHT UP ... REMOVE` and delete the entry then. Restore checks against older pages run with `JACKSON_NO_EXCLUDE=1`.
 4b. `python3 jackson/pipeline/combined_total.py` (after cater.py): end the Catering Side with its SENTENCE line, the JCO total including catering on combined venue contracts against the $6MM goal (Marwah, Dec 13 2026).
 5. On approval: copy `build/index.html` to `site/index.html` and the export to `data/baseline/jackson_event.csv`.
 

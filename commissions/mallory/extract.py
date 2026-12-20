@@ -70,12 +70,13 @@ def read(path):
             n = seen.get(c, 0)
             h.append(c if n == 0 else f'{c}__{n}')
             seen[c] = n + 1
-        rows = []
-        for x in r:
-            if not x or (x[0] or '').strip() == 'Grand Total':
-                continue
-            d = {k: (x[i] if i < len(x) else '') for i, k in enumerate(h)}
-            rows.append(d)
+        lists = [x for x in r if x and (x[0] or '').strip() != 'Grand Total']
+    # Jackson records counted at $0 until Triple Seat catches up (jackson/pipeline/exclusions.py, Dec 20 2026).
+    if 'Production Fee' in raw and not os.environ.get('JACKSON_NO_EXCLUDE'):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'jackson', 'pipeline'))
+        import exclusions
+        exclusions.apply(raw, lists, quiet=True)
+    rows = [{k: (x[i] if i < len(x) else '') for i, k in enumerate(h)} for x in lists]
     return raw, h, rows
 
 
