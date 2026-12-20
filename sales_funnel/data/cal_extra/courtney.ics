@@ -152,4 +152,49 @@ SUMMARY:Courtney: In-Person Tour at The Astorian with Richae Davis
 STATUS:CONFIRMED
 ATTENDEE:mailto:dchae13@yahoo.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261214T120000
+SUMMARY:The Astorian Tour
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:rachelmayweddings@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261215T143000
+SUMMARY:In-Person Tour at Le Tesserae with Madison Miller
+STATUS:CONFIRMED
+ATTENDEE:mailto:madison@madisonavedesign.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T100000
+SUMMARY:In-Person Venue Tour at The Astorian with Kimber Williams
+STATUS:CONFIRMED
+ATTENDEE:mailto:kwilliams1@houstonmethodist.org
+ATTENDEE:mailto:courtney@astorianevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261217T143000
+SUMMARY:In-Person Venue Tour at The Astorian with Sara Jurewicz
+STATUS:CONFIRMED
+ATTENDEE:mailto:sjurewicz114@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T110000
+SUMMARY:In-Person Tour at Le Tesserae with Ellie He
+STATUS:CONFIRMED
+ATTENDEE:mailto:ellie.he94@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261218T143000
+SUMMARY:In-Person Tour at Le Tesserae with Amanda Jue
+STATUS:CONFIRMED
+ATTENDEE:mailto:courtney@astorianevents.com
+ATTENDEE:mailto:amandabjue@hotmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261219T160000
+SUMMARY:In-Person Tour at Le Tesserae with Mallory May
+STATUS:CONFIRMED
+ATTENDEE:mailto:malloryandmiles2028wedding@gmail.com
+END:VEVENT
 END:VCALENDAR

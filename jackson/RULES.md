@@ -236,3 +236,20 @@ Facts the rebuild had to recover, now written down:
 - **Venue catering (cater.py):** taken from the venue dashboard's own catering split (Aug 1 2026 cutoff, Aperitivo-only exempt, stacked-proposal
   holds applied), weighted Definite/Closed 100%, Tentative 90%, Prospect 12.5%; Alira Foundation 14th Annual Gala and any name+date match in the
   Jackson export are excluded.
+
+
+## 15. Records counted at $0 until Triple Seat catches up (Dec 20, 2026)
+`jackson/pipeline/exclusions.py` (`JACKSON_EXCLUDE`) works like the venue dashboard's `PENDING_EDITS`: a Jackson export
+record matched on Name + event Date has every money column set to $0 when the export is read (`build.read`), so it
+counts at $0 in SALES, MIX and TEAM, in `combined_total.py`, in the company-progress figure (`commissions/company.py`)
+and in Mallory's tracker (`extract.py`, `check_independent.py`). Status and dates are kept, so it still counts as an event.
+Each run prints `JACKSON EXCLUSION CAUGHT UP ... REMOVE` once the export shows the record Lost or at $0, and
+`NOT FOUND` if it left the export; remove the entry then. `JACKSON_NO_EXCLUDE=1` switches it off for restore checks
+against pages published before the entry existed.
+
+Active:
+- **Shayan and Devon Wedding C&R** (The Astorian, 11/28/2026, owner Mallory McNeill). Marwah, Dec 20 2026: refunded in
+  full ($20,198.15); the client received the refund check the week of Dec 13. The Dec 20 export still shows it CLOSED at
+  $20,198.15 with the full amount due. Counted at $0, which takes $20,198 out of 2026 confirmed (Jackson $6,091,297 ->
+  $6,071,098; combined with venue-contract catering $6,194,199 -> $6,174,001). The venue-side Astorian record
+  (Shayan & Devon Wedding Ceremony & Reception, $36,020.48) is separate and unaffected.

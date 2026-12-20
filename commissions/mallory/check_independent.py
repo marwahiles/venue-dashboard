@@ -1,12 +1,14 @@
 # Independent recompute from the raw CSVs (RULES.md 12.1); shares no code with extract.py/build.py.
 # Usage: python3 commissions/mallory/check_independent.py <export folder> <snapshot YYYY-MM-DD>
-import csv,re,sys
+import csv,re,sys,os
 D=sys.argv[1]; SNAP=sys.argv[2]
 def m(s):
     s=(s or '').replace('$','').replace(',','').strip()
     return -float(s[1:]) if s.startswith('-') else float(s or 0)
 def load(f):
-    r=csv.reader(open(f'{D}/{f}',encoding='utf-8-sig')); h=next(r)
+    r=csv.reader(open(f'{D}/{f}',encoding='utf-8-sig')); h=next(r); r=list(r)
+    if 'Production Fee' in h and not os.environ.get('JACKSON_NO_EXCLUDE'):   # Jackson records counted at $0 (exclusions.py, Dec 20 2026)
+        sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','jackson','pipeline')); import exclusions; exclusions.apply(h,r,quiet=True)
     for x in r:
         if not x or x[0]=='Grand Total': continue
         g=lambda k,n=0: x[[i for i,c in enumerate(h) if c==k][n]] if k in h else ''

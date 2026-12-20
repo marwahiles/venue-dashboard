@@ -22,6 +22,12 @@ def read(f):
     with open(f, encoding='utf-8-sig') as fh:
         r = csv.reader(fh); h = next(r)
         rows = [x for x in r if len(x) > 3 and x[0].strip() and x[0] != 'Grand Total']
+    # Records counted at $0 until Triple Seat catches up (exclusions.py, Dec 20 2026). Only Jackson exports are touched.
+    # JACKSON_NO_EXCLUDE=1 switches this off for restore checks against pages published before an exclusion existed.
+    if 'Production Fee' in h and not os.environ.get('JACKSON_NO_EXCLUDE'):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import exclusions
+        exclusions.apply(h, rows)
     return h, rows
 
 def location(addr, venue, name=''):
