@@ -406,6 +406,8 @@ def main():
     TEAM, company_log = team_block(a.export_dir, snap)
 
     h = privatise(tpl)
+    # Dec 27 2026 (Marwah): 2026 team figure is venue revenue only; idempotent wording fix
+    h = h.replace('every event at our three venues plus Jackson &amp; Company catering held there', 'every event at our three venues, plus (from 2027) Jackson &amp; Company catering held there')
     for y, th in THRESHOLDS.items():
         assert re.search(rf'{y}: {{ co: {th},', h), f'TERMS[{y}].co on the page is not {th}'
     i = h.index('const EV=') + len('const EV=')

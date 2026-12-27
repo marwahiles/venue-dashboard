@@ -197,4 +197,34 @@ SUMMARY:In-Person Tour at Le Tesserae with Mallory May
 STATUS:CONFIRMED
 ATTENDEE:mailto:malloryandmiles2028wedding@gmail.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T103000
+SUMMARY:In-Person Venue Tour at The Astorian with Farris Rafique
+STATUS:CONFIRMED
+ATTENDEE:mailto:farrisrafique@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T113000
+SUMMARY:In-Person Venue Tour at The Astorian with Jack Bosco
+STATUS:CONFIRMED
+ATTENDEE:mailto:boscojac@hotmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T123000
+SUMMARY:In-Person Venue Tour at The Astorian with Seniyah Khan
+STATUS:CONFIRMED
+ATTENDEE:mailto:seniyahkhan@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T133000
+SUMMARY:In-Person Venue Tour at The Astorian with Jacob Estrada
+STATUS:CONFIRMED
+ATTENDEE:mailto:ma.estradma@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T143000
+SUMMARY:In-Person Venue Tour at The Astorian with Ashtyn Alexander
+STATUS:CONFIRMED
+ATTENDEE:mailto:ashtynalexander12@gmail.com
+END:VEVENT
 END:VCALENDAR

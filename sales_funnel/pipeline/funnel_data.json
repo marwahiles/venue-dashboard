@@ -1,8 +1,8 @@
 {
- "pull": "December 20, 2026",
- "t12_from": "December 21, 2025",
- "pull_iso": "2026-12-20",
- "t12_iso": "2025-12-21",
+ "pull": "December 27, 2026",
+ "t12_from": "December 28, 2025",
+ "pull_iso": "2026-12-27",
+ "t12_iso": "2025-12-28",
  "venues": {
   "offsite": {
    "2024": {
@@ -94,10 +94,10 @@
     }
    },
    "2026": {
-    "estimates": 192,
-    "contracts": 80,
-    "signed": 79,
-    "completed": 68,
+    "estimates": 193,
+    "contracts": 81,
+    "signed": 80,
+    "completed": 69,
     "open_prospect": 20,
     "open_tentative": 0,
     "open_definite": 11,
@@ -116,13 +116,13 @@
       "p75": null
      },
      "p_to_d": {
-      "n": 79,
-      "med": 20,
-      "p75": 41.0
+      "n": 80,
+      "med": 20.0,
+      "p75": 40.0
      },
      "d_to_c": {
-      "n": 68,
-      "med": 22.0,
+      "n": 69,
+      "med": 22,
       "p75": 42.0
      },
      "p_to_lost": {
@@ -138,10 +138,10 @@
     }
    },
    "t12": {
-    "estimates": 192,
-    "contracts": 80,
-    "signed": 79,
-    "completed": 68,
+    "estimates": 193,
+    "contracts": 81,
+    "signed": 80,
+    "completed": 69,
     "open_prospect": 20,
     "open_tentative": 0,
     "open_definite": 11,
@@ -160,13 +160,13 @@
       "p75": null
      },
      "p_to_d": {
-      "n": 79,
-      "med": 20,
-      "p75": 41.0
+      "n": 80,
+      "med": 20.0,
+      "p75": 40.0
      },
      "d_to_c": {
-      "n": 68,
-      "med": 22.0,
+      "n": 69,
+      "med": 22,
       "p75": 42.0
      },
      "p_to_lost": {
@@ -239,10 +239,10 @@
     "estimates": 389,
     "contracts": 79,
     "signed": 71,
-    "completed": 64,
+    "completed": 65,
     "open_prospect": 1,
     "open_tentative": 0,
-    "open_definite": 7,
+    "open_definite": 6,
     "lost_at_prospect": 309,
     "lost_at_tentative": 8,
     "lost_after_signing": 0,
@@ -263,9 +263,9 @@
       "p75": 56.5
      },
      "d_to_c": {
-      "n": 63,
-      "med": 209,
-      "p75": 299.0
+      "n": 64,
+      "med": 212.0,
+      "p75": 316.2
      },
      "p_to_lost": {
       "n": 309,
@@ -288,40 +288,40 @@
     "l_to_p_excluded": 0
    },
    "2026": {
-    "estimates": 376,
-    "contracts": 74,
-    "signed": 63,
+    "estimates": 382,
+    "contracts": 75,
+    "signed": 67,
     "completed": 24,
-    "open_prospect": 40,
-    "open_tentative": 8,
-    "open_definite": 39,
-    "lost_at_prospect": 262,
+    "open_prospect": 44,
+    "open_tentative": 5,
+    "open_definite": 43,
+    "lost_at_prospect": 263,
     "lost_at_tentative": 3,
     "lost_after_signing": 0,
     "time": {
      "p_to_t": {
-      "n": 71,
-      "med": 10,
+      "n": 72,
+      "med": 9.0,
       "p75": 27.0
      },
      "t_to_d": {
-      "n": 60,
-      "med": 12.5,
-      "p75": 28.0
+      "n": 64,
+      "med": 11.5,
+      "p75": 27.2
      },
      "p_to_d": {
-      "n": 63,
+      "n": 67,
       "med": 28,
       "p75": 52.5
      },
      "d_to_c": {
       "n": 24,
-      "med": 99.0,
-      "p75": 238.2
+      "med": 89.0,
+      "p75": 210.2
      },
      "p_to_lost": {
-      "n": 262,
-      "med": 30.5,
+      "n": 263,
+      "med": 30,
       "p75": 54.0
      },
      "t_to_lost": {
@@ -330,23 +330,23 @@
       "p75": 22.0
      }
     },
-    "leads": 2984,
-    "converted": 221,
+    "leads": 3034,
+    "converted": 227,
     "l_to_p": {
-     "n": 214,
+     "n": 220,
      "med": 8.0,
-     "p75": 15.8
+     "p75": 16.0
     },
     "l_to_p_excluded": 0
    },
    "t12": {
-    "estimates": 382,
+    "estimates": 386,
     "contracts": 76,
-    "signed": 65,
-    "completed": 26,
-    "open_prospect": 40,
-    "open_tentative": 8,
-    "open_definite": 39,
+    "signed": 68,
+    "completed": 25,
+    "open_prospect": 44,
+    "open_tentative": 5,
+    "open_definite": 43,
     "lost_at_prospect": 266,
     "lost_at_tentative": 3,
     "lost_after_signing": 0,
@@ -357,23 +357,23 @@
       "p75": 27.0
      },
      "t_to_d": {
-      "n": 62,
-      "med": 13.0,
-      "p75": 27.8
+      "n": 65,
+      "med": 12,
+      "p75": 27.0
      },
      "p_to_d": {
-      "n": 65,
-      "med": 28,
-      "p75": 52.0
+      "n": 68,
+      "med": 28.0,
+      "p75": 52.2
      },
      "d_to_c": {
-      "n": 26,
-      "med": 112.5,
-      "p75": 244.8
+      "n": 25,
+      "med": 94,
+      "p75": 235.0
      },
      "p_to_lost": {
       "n": 266,
-      "med": 31.5,
+      "med": 31.0,
       "p75": 54.0
      },
      "t_to_lost": {
@@ -382,12 +382,12 @@
       "p75": 22.0
      }
     },
-    "leads": 3074,
-    "converted": 226,
+    "leads": 3078,
+    "converted": 230,
     "l_to_p": {
-     "n": 219,
+     "n": 223,
      "med": 8,
-     "p75": 16.0
+     "p75": 16.5
     },
     "l_to_p_excluded": 0
    }
@@ -498,41 +498,41 @@
     "l_to_p_excluded": 0
    },
    "2026": {
-    "estimates": 421,
-    "contracts": 113,
-    "signed": 107,
-    "completed": 53,
+    "estimates": 425,
+    "contracts": 114,
+    "signed": 108,
+    "completed": 55,
     "open_prospect": 57,
     "open_tentative": 4,
-    "open_definite": 54,
-    "lost_at_prospect": 251,
+    "open_definite": 53,
+    "lost_at_prospect": 254,
     "lost_at_tentative": 2,
     "lost_after_signing": 0,
     "time": {
      "p_to_t": {
-      "n": 106,
-      "med": 10.0,
-      "p75": 23.5
+      "n": 107,
+      "med": 10,
+      "p75": 24.0
      },
      "t_to_d": {
-      "n": 99,
-      "med": 7,
-      "p75": 19.5
+      "n": 100,
+      "med": 7.5,
+      "p75": 20.0
      },
      "p_to_d": {
-      "n": 105,
-      "med": 21,
-      "p75": 43.0
+      "n": 106,
+      "med": 21.5,
+      "p75": 42.5
      },
      "d_to_c": {
-      "n": 51,
-      "med": 54,
-      "p75": 101.5
+      "n": 53,
+      "med": 62,
+      "p75": 108.0
      },
      "p_to_lost": {
-      "n": 251,
-      "med": 28,
-      "p75": 48.0
+      "n": 254,
+      "med": 28.0,
+      "p75": 48.8
      },
      "t_to_lost": {
       "n": 2,
@@ -540,36 +540,36 @@
       "p75": 10.0
      }
     },
-    "leads": 3308,
-    "converted": 218,
+    "leads": 3345,
+    "converted": 220,
     "l_to_p": {
-     "n": 212,
+     "n": 214,
      "med": 9.5,
      "p75": 17.0
     },
     "l_to_p_excluded": 0
    },
    "t12": {
-    "estimates": 428,
+    "estimates": 430,
     "contracts": 117,
     "signed": 111,
-    "completed": 57,
+    "completed": 58,
     "open_prospect": 57,
     "open_tentative": 4,
-    "open_definite": 54,
-    "lost_at_prospect": 254,
+    "open_definite": 53,
+    "lost_at_prospect": 256,
     "lost_at_tentative": 2,
     "lost_after_signing": 0,
     "time": {
      "p_to_t": {
       "n": 110,
       "med": 10.0,
-      "p75": 23.5
+      "p75": 24.0
      },
      "t_to_d": {
       "n": 103,
       "med": 8,
-      "p75": 18.0
+      "p75": 19.5
      },
      "p_to_d": {
       "n": 109,
@@ -577,14 +577,14 @@
       "p75": 41.0
      },
      "d_to_c": {
-      "n": 55,
-      "med": 69,
-      "p75": 106.5
+      "n": 56,
+      "med": 72.5,
+      "p75": 109.0
      },
      "p_to_lost": {
-      "n": 254,
+      "n": 256,
       "med": 28.0,
-      "p75": 48.0
+      "p75": 49.0
      },
      "t_to_lost": {
       "n": 2,
@@ -592,11 +592,11 @@
       "p75": 10.0
      }
     },
-    "leads": 3435,
-    "converted": 221,
+    "leads": 3406,
+    "converted": 220,
     "l_to_p": {
-     "n": 215,
-     "med": 10,
+     "n": 214,
+     "med": 9.5,
      "p75": 17.0
     },
     "l_to_p_excluded": 0
@@ -659,10 +659,10 @@
     "estimates": 824,
     "contracts": 195,
     "signed": 172,
-    "completed": 159,
+    "completed": 160,
     "open_prospect": 1,
     "open_tentative": 0,
-    "open_definite": 13,
+    "open_definite": 12,
     "lost_at_prospect": 628,
     "lost_at_tentative": 23,
     "lost_after_signing": 0,
@@ -683,9 +683,9 @@
       "p75": 51.0
      },
      "d_to_c": {
-      "n": 156,
-      "med": 175.5,
-      "p75": 312.5
+      "n": 157,
+      "med": 176,
+      "p75": 323.0
      },
      "p_to_lost": {
       "n": 628,
@@ -708,39 +708,39 @@
     }
    },
    "2026": {
-    "estimates": 797,
-    "contracts": 187,
-    "signed": 170,
-    "completed": 77,
-    "open_prospect": 97,
-    "open_tentative": 12,
-    "open_definite": 93,
-    "lost_at_prospect": 513,
+    "estimates": 807,
+    "contracts": 189,
+    "signed": 175,
+    "completed": 79,
+    "open_prospect": 101,
+    "open_tentative": 9,
+    "open_definite": 96,
+    "lost_at_prospect": 517,
     "lost_at_tentative": 5,
     "lost_after_signing": 0,
     "time": {
      "p_to_t": {
-      "n": 177,
+      "n": 179,
       "med": 10,
-      "p75": 25.0
+      "p75": 25.5
      },
      "t_to_d": {
-      "n": 159,
-      "med": 9,
+      "n": 164,
+      "med": 9.0,
       "p75": 21.0
      },
      "p_to_d": {
-      "n": 168,
-      "med": 23.0,
+      "n": 173,
+      "med": 23,
       "p75": 49.0
      },
      "d_to_c": {
-      "n": 75,
-      "med": 69,
-      "p75": 133.5
+      "n": 77,
+      "med": 76,
+      "p75": 127.0
      },
      "p_to_lost": {
-      "n": 513,
+      "n": 517,
       "med": 29,
       "p75": 50.0
      },
@@ -750,51 +750,51 @@
       "p75": 13.0
      }
     },
-    "leads": 6292,
-    "converted": 439,
+    "leads": 6379,
+    "converted": 447,
     "l_to_p_excluded": 0,
     "l_to_p": {
-     "n": 426,
+     "n": 434,
      "med": 9.0,
-     "p75": 16.0
+     "p75": 16.8
     }
    },
    "t12": {
-    "estimates": 810,
+    "estimates": 816,
     "contracts": 193,
-    "signed": 176,
+    "signed": 179,
     "completed": 83,
-    "open_prospect": 97,
-    "open_tentative": 12,
-    "open_definite": 93,
-    "lost_at_prospect": 520,
+    "open_prospect": 101,
+    "open_tentative": 9,
+    "open_definite": 96,
+    "lost_at_prospect": 522,
     "lost_at_tentative": 5,
     "lost_after_signing": 0,
     "time": {
      "p_to_t": {
       "n": 183,
       "med": 10,
-      "p75": 24.0
+      "p75": 24.5
      },
      "t_to_d": {
-      "n": 165,
-      "med": 9,
-      "p75": 20.0
+      "n": 168,
+      "med": 9.0,
+      "p75": 20.2
      },
      "p_to_d": {
-      "n": 174,
-      "med": 23.0,
-      "p75": 47.8
+      "n": 177,
+      "med": 23,
+      "p75": 48.0
      },
      "d_to_c": {
       "n": 81,
       "med": 77,
-      "p75": 169.0
+      "p75": 140.0
      },
      "p_to_lost": {
-      "n": 520,
+      "n": 522,
       "med": 29.0,
-      "p75": 50.2
+      "p75": 50.8
      },
      "t_to_lost": {
       "n": 5,
@@ -802,12 +802,12 @@
       "p75": 13.0
      }
     },
-    "leads": 6509,
-    "converted": 447,
+    "leads": 6484,
+    "converted": 450,
     "l_to_p_excluded": 0,
     "l_to_p": {
-     "n": 434,
-     "med": 9.0,
+     "n": 437,
+     "med": 9,
      "p75": 17.0
     }
    }
@@ -815,18 +815,18 @@
  },
  "notes": {
   "astorian": {
-   "events_file": "astorian_events.csv",
-   "leads_file": "astorian_leads.csv",
+   "events_file": "astorian_events_2026-12-27.csv",
+   "leads_file": "astorian_leads_2026-12-27.csv",
    "test_skipped": 2,
-   "events_used": 1345
+   "events_used": 1351
   },
   "lt": {
-   "events_file": "lt_events.csv",
-   "leads_file": "lt_leads.csv",
+   "events_file": "lt_events_2026-12-27.csv",
+   "leads_file": "lt_leads_2026-12-27.csv",
    "test_skipped": 1,
-   "events_used": 1167
+   "events_used": 1171
   },
-  "jackson_file": "jackson_events.csv"
+  "jackson_file": "jackson_events_2026-12-27.csv"
  },
  "people_list": [
   "Addie Ford",
@@ -1063,10 +1063,10 @@
      "estimates": 108,
      "contracts": 30,
      "signed": 27,
-     "completed": 23,
+     "completed": 24,
      "open_prospect": 0,
      "open_tentative": 0,
-     "open_definite": 4,
+     "open_definite": 3,
      "lost_at_prospect": 78,
      "lost_at_tentative": 3,
      "lost_after_signing": 0,
@@ -1087,9 +1087,9 @@
        "p75": 62.0
       },
       "d_to_c": {
-       "n": 23,
-       "med": 257,
-       "p75": 324.5
+       "n": 24,
+       "med": 258.0,
+       "p75": 341.0
       },
       "p_to_lost": {
        "n": 78,
@@ -1238,40 +1238,40 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 110,
-     "contracts": 24,
-     "signed": 20,
+     "estimates": 113,
+     "contracts": 25,
+     "signed": 22,
      "completed": 4,
-     "open_prospect": 9,
-     "open_tentative": 3,
-     "open_definite": 16,
-     "lost_at_prospect": 77,
+     "open_prospect": 10,
+     "open_tentative": 2,
+     "open_definite": 18,
+     "lost_at_prospect": 78,
      "lost_at_tentative": 1,
      "lost_after_signing": 0,
      "time": {
       "p_to_t": {
-       "n": 23,
-       "med": 11,
-       "p75": 26.5
+       "n": 24,
+       "med": 9.0,
+       "p75": 25.2
       },
       "t_to_d": {
-       "n": 19,
+       "n": 21,
        "med": 14,
-       "p75": 27.0
+       "p75": 26.0
       },
       "p_to_d": {
-       "n": 20,
-       "med": 28.0,
-       "p75": 57.0
+       "n": 22,
+       "med": 25.5,
+       "p75": 51.0
       },
       "d_to_c": {
        "n": 4,
-       "med": 202.0,
-       "p75": 255.5
+       "med": 136.5,
+       "p75": 185.5
       },
       "p_to_lost": {
-       "n": 77,
-       "med": 21,
+       "n": 78,
+       "med": 21.0,
        "p75": 34.0
       },
       "t_to_lost": {
@@ -1282,13 +1282,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 49,
+     "estimates": 52,
      "contracts": 7,
-     "signed": 5,
+     "signed": 7,
      "completed": 1,
-     "open_prospect": 10,
-     "open_tentative": 2,
-     "open_definite": 4,
+     "open_prospect": 13,
+     "open_tentative": 0,
+     "open_definite": 6,
      "lost_at_prospect": 32,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -1299,14 +1299,14 @@
        "p75": 53.0
       },
       "t_to_d": {
-       "n": 5,
-       "med": 8,
-       "p75": 13.0
+       "n": 7,
+       "med": 6,
+       "p75": 10.5
       },
       "p_to_d": {
-       "n": 5,
+       "n": 7,
        "med": 33,
-       "p75": 44.0
+       "p75": 60.0
       },
       "d_to_c": {
        "n": 1,
@@ -1416,13 +1416,13 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 114,
+     "estimates": 115,
      "contracts": 26,
-     "signed": 22,
-     "completed": 6,
-     "open_prospect": 9,
-     "open_tentative": 3,
-     "open_definite": 16,
+     "signed": 23,
+     "completed": 5,
+     "open_prospect": 10,
+     "open_tentative": 2,
+     "open_definite": 18,
      "lost_at_prospect": 79,
      "lost_at_tentative": 1,
      "lost_after_signing": 0,
@@ -1433,23 +1433,23 @@
        "p75": 24.0
       },
       "t_to_d": {
-       "n": 21,
-       "med": 14,
-       "p75": 26.0
+       "n": 22,
+       "med": 13.5,
+       "p75": 24.5
       },
       "p_to_d": {
-       "n": 22,
-       "med": 28.0,
-       "p75": 51.0
+       "n": 23,
+       "med": 28,
+       "p75": 47.0
       },
       "d_to_c": {
-       "n": 6,
-       "med": 205.5,
-       "p75": 262.8
+       "n": 5,
+       "med": 169,
+       "p75": 235.0
       },
       "p_to_lost": {
        "n": 79,
-       "med": 22,
+       "med": 21,
        "p75": 34.0
       },
       "t_to_lost": {
@@ -1460,13 +1460,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 49,
+     "estimates": 52,
      "contracts": 7,
-     "signed": 5,
+     "signed": 7,
      "completed": 1,
-     "open_prospect": 10,
-     "open_tentative": 2,
-     "open_definite": 4,
+     "open_prospect": 13,
+     "open_tentative": 0,
+     "open_definite": 6,
      "lost_at_prospect": 32,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -1477,14 +1477,14 @@
        "p75": 53.0
       },
       "t_to_d": {
-       "n": 5,
-       "med": 8,
-       "p75": 13.0
+       "n": 7,
+       "med": 6,
+       "p75": 10.5
       },
       "p_to_d": {
-       "n": 5,
+       "n": 7,
        "med": 33,
-       "p75": 44.0
+       "p75": 60.0
       },
       "d_to_c": {
        "n": 1,
@@ -1952,21 +1952,21 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 131,
-     "contracts": 35,
+     "estimates": 134,
+     "contracts": 36,
      "signed": 33,
-     "completed": 17,
-     "open_prospect": 10,
-     "open_tentative": 2,
-     "open_definite": 16,
-     "lost_at_prospect": 86,
+     "completed": 19,
+     "open_prospect": 9,
+     "open_tentative": 3,
+     "open_definite": 14,
+     "lost_at_prospect": 89,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
      "time": {
       "p_to_t": {
-       "n": 34,
-       "med": 14.0,
-       "p75": 26.2
+       "n": 35,
+       "med": 14,
+       "p75": 26.5
       },
       "t_to_d": {
        "n": 31,
@@ -1979,14 +1979,14 @@
        "p75": 48.2
       },
       "d_to_c": {
-       "n": 16,
-       "med": 103.0,
-       "p75": 186.8
+       "n": 18,
+       "med": 112.0,
+       "p75": 188.2
       },
       "p_to_lost": {
-       "n": 86,
-       "med": 24.0,
-       "p75": 36.0
+       "n": 89,
+       "med": 25,
+       "p75": 37.0
       },
       "t_to_lost": {
        "n": 0,
@@ -1996,13 +1996,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 27,
+     "estimates": 28,
      "contracts": 2,
-     "signed": 0,
+     "signed": 1,
      "completed": 0,
-     "open_prospect": 8,
-     "open_tentative": 2,
-     "open_definite": 0,
+     "open_prospect": 9,
+     "open_tentative": 1,
+     "open_definite": 1,
      "lost_at_prospect": 17,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -2013,14 +2013,14 @@
        "p75": 27.2
       },
       "t_to_d": {
-       "n": 0,
-       "med": null,
-       "p75": null
+       "n": 1,
+       "med": 22,
+       "p75": 22
       },
       "p_to_d": {
-       "n": 0,
-       "med": null,
-       "p75": null
+       "n": 1,
+       "med": 35,
+       "p75": 35
       },
       "d_to_c": {
        "n": 0,
@@ -2130,41 +2130,41 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 134,
+     "estimates": 135,
      "contracts": 37,
-     "signed": 35,
-     "completed": 19,
-     "open_prospect": 10,
-     "open_tentative": 2,
-     "open_definite": 16,
-     "lost_at_prospect": 87,
+     "signed": 34,
+     "completed": 20,
+     "open_prospect": 9,
+     "open_tentative": 3,
+     "open_definite": 14,
+     "lost_at_prospect": 89,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
      "time": {
       "p_to_t": {
        "n": 36,
        "med": 14.0,
-       "p75": 24.8
+       "p75": 26.2
       },
       "t_to_d": {
-       "n": 33,
-       "med": 16,
-       "p75": 22.0
+       "n": 32,
+       "med": 16.0,
+       "p75": 22.2
       },
       "p_to_d": {
-       "n": 34,
-       "med": 34.5,
-       "p75": 47.0
+       "n": 33,
+       "med": 35,
+       "p75": 48.0
       },
       "d_to_c": {
-       "n": 18,
-       "med": 124.0,
-       "p75": 201.0
+       "n": 19,
+       "med": 116,
+       "p75": 197.0
       },
       "p_to_lost": {
-       "n": 87,
+       "n": 89,
        "med": 25,
-       "p75": 36.0
+       "p75": 37.0
       },
       "t_to_lost": {
        "n": 0,
@@ -2174,13 +2174,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 27,
+     "estimates": 28,
      "contracts": 2,
-     "signed": 0,
+     "signed": 1,
      "completed": 0,
-     "open_prospect": 8,
-     "open_tentative": 2,
-     "open_definite": 0,
+     "open_prospect": 9,
+     "open_tentative": 1,
+     "open_definite": 1,
      "lost_at_prospect": 17,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -2191,14 +2191,14 @@
        "p75": 27.2
       },
       "t_to_d": {
-       "n": 0,
-       "med": null,
-       "p75": null
+       "n": 1,
+       "med": 22,
+       "p75": 22
       },
       "p_to_d": {
-       "n": 0,
-       "med": null,
-       "p75": null
+       "n": 1,
+       "med": 35,
+       "p75": 35
       },
       "d_to_c": {
        "n": 0,
@@ -2491,10 +2491,10 @@
      "estimates": 232,
      "contracts": 68,
      "signed": 61,
-     "completed": 54,
+     "completed": 55,
      "open_prospect": 0,
      "open_tentative": 0,
-     "open_definite": 7,
+     "open_definite": 6,
      "lost_at_prospect": 164,
      "lost_at_tentative": 7,
      "lost_after_signing": 0,
@@ -2515,9 +2515,9 @@
        "p75": 57.0
       },
       "d_to_c": {
-       "n": 54,
-       "med": 217.5,
-       "p75": 369.2
+       "n": 55,
+       "med": 225,
+       "p75": 382.0
       },
       "p_to_lost": {
        "n": 164,
@@ -2666,40 +2666,40 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 241,
-     "contracts": 59,
-     "signed": 53,
-     "completed": 21,
+     "estimates": 247,
+     "contracts": 61,
+     "signed": 55,
+     "completed": 23,
      "open_prospect": 19,
      "open_tentative": 5,
      "open_definite": 32,
-     "lost_at_prospect": 163,
+     "lost_at_prospect": 167,
      "lost_at_tentative": 1,
      "lost_after_signing": 0,
      "time": {
       "p_to_t": {
-       "n": 57,
+       "n": 59,
        "med": 14,
-       "p75": 27.0
+       "p75": 26.5
       },
       "t_to_d": {
-       "n": 50,
+       "n": 52,
        "med": 15.5,
-       "p75": 25.2
+       "p75": 23.8
       },
       "p_to_d": {
-       "n": 52,
-       "med": 29.5,
-       "p75": 49.5
+       "n": 54,
+       "med": 29.0,
+       "p75": 48.8
       },
       "d_to_c": {
-       "n": 20,
-       "med": 124.0,
-       "p75": 193.8
+       "n": 22,
+       "med": 112.0,
+       "p75": 188.2
       },
       "p_to_lost": {
-       "n": 163,
-       "med": 22,
+       "n": 167,
+       "med": 23,
        "p75": 36.0
       },
       "t_to_lost": {
@@ -2710,13 +2710,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 76,
+     "estimates": 80,
      "contracts": 9,
-     "signed": 5,
+     "signed": 8,
      "completed": 1,
-     "open_prospect": 18,
-     "open_tentative": 4,
-     "open_definite": 4,
+     "open_prospect": 22,
+     "open_tentative": 1,
+     "open_definite": 7,
      "lost_at_prospect": 49,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -2727,14 +2727,14 @@
        "p75": 36.0
       },
       "t_to_d": {
-       "n": 5,
-       "med": 8,
-       "p75": 13.0
+       "n": 8,
+       "med": 7.0,
+       "p75": 13.2
       },
       "p_to_d": {
-       "n": 5,
-       "med": 33,
-       "p75": 44.0
+       "n": 8,
+       "med": 34.0,
+       "p75": 52.0
       },
       "d_to_c": {
        "n": 1,
@@ -2844,25 +2844,25 @@
      }
     },
     "Courtney McCormack": {
-     "estimates": 248,
+     "estimates": 250,
      "contracts": 63,
      "signed": 57,
      "completed": 25,
      "open_prospect": 19,
      "open_tentative": 5,
      "open_definite": 32,
-     "lost_at_prospect": 166,
+     "lost_at_prospect": 168,
      "lost_at_tentative": 1,
      "lost_after_signing": 0,
      "time": {
       "p_to_t": {
        "n": 61,
        "med": 14,
-       "p75": 24.0
+       "p75": 26.0
       },
       "t_to_d": {
        "n": 54,
-       "med": 15.0,
+       "med": 15.5,
        "p75": 22.8
       },
       "p_to_d": {
@@ -2872,11 +2872,11 @@
       },
       "d_to_c": {
        "n": 24,
-       "med": 155.0,
-       "p75": 212.2
+       "med": 128.0,
+       "p75": 205.8
       },
       "p_to_lost": {
-       "n": 166,
+       "n": 168,
        "med": 23.0,
        "p75": 36.0
       },
@@ -2888,13 +2888,13 @@
      }
     },
     "Mallory McNeill": {
-     "estimates": 76,
+     "estimates": 80,
      "contracts": 9,
-     "signed": 5,
+     "signed": 8,
      "completed": 1,
-     "open_prospect": 18,
-     "open_tentative": 4,
-     "open_definite": 4,
+     "open_prospect": 22,
+     "open_tentative": 1,
+     "open_definite": 7,
      "lost_at_prospect": 49,
      "lost_at_tentative": 0,
      "lost_after_signing": 0,
@@ -2905,14 +2905,14 @@
        "p75": 36.0
       },
       "t_to_d": {
-       "n": 5,
-       "med": 8,
-       "p75": 13.0
+       "n": 8,
+       "med": 7.0,
+       "p75": 13.2
       },
       "p_to_d": {
-       "n": 5,
-       "med": 33,
-       "p75": 44.0
+       "n": 8,
+       "med": 34.0,
+       "p75": 52.0
       },
       "d_to_c": {
        "n": 1,
@@ -3072,10 +3072,10 @@
    },
    "2026": {
     "Rebekah Wesley": {
-     "estimates": 187,
-     "contracts": 80,
-     "signed": 79,
-     "completed": 68,
+     "estimates": 188,
+     "contracts": 81,
+     "signed": 80,
+     "completed": 69,
      "open_prospect": 20,
      "open_tentative": 0,
      "open_definite": 11,
@@ -3094,13 +3094,13 @@
        "p75": null
       },
       "p_to_d": {
-       "n": 79,
-       "med": 20,
-       "p75": 41.0
+       "n": 80,
+       "med": 20.0,
+       "p75": 40.0
       },
       "d_to_c": {
-       "n": 68,
-       "med": 22.0,
+       "n": 69,
+       "med": 22,
        "p75": 42.0
       },
       "p_to_lost": {
@@ -3118,10 +3118,10 @@
    },
    "t12": {
     "Rebekah Wesley": {
-     "estimates": 187,
-     "contracts": 80,
-     "signed": 79,
-     "completed": 68,
+     "estimates": 188,
+     "contracts": 81,
+     "signed": 80,
+     "completed": 69,
      "open_prospect": 20,
      "open_tentative": 0,
      "open_definite": 11,
@@ -3140,13 +3140,13 @@
        "p75": null
       },
       "p_to_d": {
-       "n": 79,
-       "med": 20,
-       "p75": 41.0
+       "n": 80,
+       "med": 20.0,
+       "p75": 40.0
       },
       "d_to_c": {
-       "n": 68,
-       "med": 22.0,
+       "n": 69,
+       "med": 22,
        "p75": 42.0
       },
       "p_to_lost": {
@@ -20121,11 +20121,11 @@
    "n": "Suvida Healthcare Event",
    "c": "Cassy Nordess",
    "o": "Courtney McCormack",
-   "s": "DEFINITE",
+   "s": "CLOSED",
    "p": "2026-06-19",
    "t": "2026-07-31",
    "d": "2026-09-29",
-   "cl": null,
+   "cl": "2026-12-21",
    "l": null,
    "ed": "2026-10-08",
    "gt": 23560.59,
@@ -21774,11 +21774,11 @@
    "n": "Twin Eagle Christmas Party",
    "c": "Denise Rosier",
    "o": "Courtney McCormack",
-   "s": "DEFINITE",
+   "s": "CLOSED",
    "p": "2025-03-06",
    "t": "2025-03-07",
    "d": "2025-03-12",
-   "cl": null,
+   "cl": "2026-12-21",
    "l": null,
    "ed": "2026-12-05",
    "gt": 57632.35,
@@ -22040,11 +22040,11 @@
    "n": "Next Decade Holiday Party 2026",
    "c": "Sara Wilkins",
    "o": "Courtney McCormack",
-   "s": "CLOSED",
+   "s": "DEFINITE",
    "p": "2026-01-14",
    "t": "2026-01-14",
    "d": "2026-02-03",
-   "cl": "2026-12-17",
+   "cl": null,
    "l": null,
    "ed": "2026-12-11",
    "gt": 37604.99,
@@ -22465,8 +22465,8 @@
    "cl": null,
    "l": null,
    "ed": "2027-01-08",
-   "gt": 70809.57,
-   "vr": 43462.21,
+   "gt": 71017.5,
+   "vr": 42505.24,
    "apo": 0,
    "rt": 1,
    "rd": 1,
@@ -22579,8 +22579,8 @@
    "cl": null,
    "l": null,
    "ed": "2027-01-14",
-   "gt": 16384.32,
-   "vr": 15540.0,
+   "gt": 26441.68,
+   "vr": 16400.31,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -25068,8 +25068,8 @@
    "cl": null,
    "l": null,
    "ed": "2027-05-30",
-   "gt": 54631.18,
-   "vr": 20225.39,
+   "gt": 50105.89,
+   "vr": 18078.73,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -25552,6 +25552,25 @@
   },
   {
    "v": "astorian",
+   "n": "Amanda Jue Wedding Ceremony & Reception",
+   "c": "Amanda Jue",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "p": "2026-12-22",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-08-07",
+   "gt": 59117.24,
+   "vr": 35202.4,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
    "n": "Corporate Event",
    "c": "Ruth Villatoro",
    "o": "Courtney McCormack",
@@ -25612,12 +25631,12 @@
    "n": "Esther Diaz Wedding C&R",
    "c": "Esther Diaz",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "LOST",
    "p": "2026-12-11",
    "t": null,
    "d": null,
    "cl": null,
-   "l": null,
+   "l": "2026-12-21",
    "ed": "2027-08-28",
    "gt": 0.0,
    "vr": 0.0,
@@ -25875,6 +25894,25 @@
   },
   {
    "v": "astorian",
+   "n": "Farris Rafique Wedding Reception",
+   "c": "Farris Rafique",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-21",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-09-19",
+   "gt": 29938.33,
+   "vr": 29938.33,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
    "n": "Kylie & Michael Wedding Ceremony & Reception",
    "c": "Kylie Long",
    "o": "Addie Ford",
@@ -26084,6 +26122,25 @@
   },
   {
    "v": "astorian",
+   "n": "Beth and Matt Wedding C&R",
+   "c": "Beth McCorkell",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "p": "2026-12-04",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-10-02",
+   "gt": 60416.42,
+   "vr": 38340.22,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
    "n": "Kashmere High School Reunion",
    "c": "Stephanie Hester",
    "o": "Courtney McCormack",
@@ -26198,32 +26255,13 @@
   },
   {
    "v": "astorian",
-   "n": "Beth and Matt Wedding C&R",
-   "c": "Beth McCorkell",
-   "o": "Mallory McNeill",
-   "s": "PROSPECT",
-   "p": "2026-12-04",
-   "t": null,
-   "d": null,
-   "cl": null,
-   "l": null,
-   "ed": "2027-10-09",
-   "gt": 60416.42,
-   "vr": 38340.22,
-   "apo": 0,
-   "rt": 0,
-   "rd": 0,
-   "tour": 1
-  },
-  {
-   "v": "astorian",
    "n": "Leila and Matt Ceremony and Reception",
    "c": "Leila Noorbaksh",
    "o": "Mallory McNeill",
-   "s": "TENTATIVE",
+   "s": "DEFINITE",
    "p": "2026-12-14",
    "t": "2026-12-16",
-   "d": null,
+   "d": "2026-12-22",
    "cl": null,
    "l": null,
    "ed": "2027-10-09",
@@ -26231,7 +26269,7 @@
    "vr": 35473.78,
    "apo": 0,
    "rt": 1,
-   "rd": 0,
+   "rd": 1,
    "tour": 1
   },
   {
@@ -26752,10 +26790,10 @@
    "n": "Taste Louisiana Event",
    "c": "Vivian Ely",
    "o": "Courtney McCormack",
-   "s": "TENTATIVE",
+   "s": "DEFINITE",
    "p": "2026-12-01",
    "t": "2026-12-16",
-   "d": null,
+   "d": "2026-12-21",
    "cl": null,
    "l": null,
    "ed": "2027-11-10",
@@ -26763,7 +26801,7 @@
    "vr": 28102.14,
    "apo": 0,
    "rt": 1,
-   "rd": 0,
+   "rd": 1,
    "tour": 1
   },
   {
@@ -26904,18 +26942,18 @@
    "n": "Cristian Zertuche Wedding C&R",
    "c": "Cristian Zertuche",
    "o": "Mallory McNeill",
-   "s": "TENTATIVE",
+   "s": "DEFINITE",
    "p": "2026-10-05",
    "t": "2026-12-14",
-   "d": null,
+   "d": "2026-12-20",
    "cl": null,
    "l": null,
    "ed": "2027-11-19",
-   "gt": 47125.02,
-   "vr": 28128.3,
+   "gt": 48702.74,
+   "vr": 29825.12,
    "apo": 0,
    "rt": 1,
-   "rd": 0,
+   "rd": 1,
    "tour": 1
   },
   {
@@ -27075,10 +27113,10 @@
    "n": "Twin Eagle Holiday Party 2027",
    "c": "Stephanie Maudsley",
    "o": "Courtney McCormack",
-   "s": "TENTATIVE",
+   "s": "DEFINITE",
    "p": "2026-12-06",
    "t": "2026-12-06",
-   "d": null,
+   "d": "2026-12-23",
    "cl": null,
    "l": null,
    "ed": "2027-12-04",
@@ -27086,7 +27124,7 @@
    "vr": 60738.53,
    "apo": 0,
    "rt": 1,
-   "rd": 0,
+   "rd": 1,
    "tour": 0
   },
   {
@@ -27113,9 +27151,9 @@
    "n": "Next Decade 2027",
    "c": "Sara Wilkins",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "TENTATIVE",
    "p": "2026-12-18",
-   "t": null,
+   "t": "2026-12-22",
    "d": null,
    "cl": null,
    "l": null,
@@ -27123,7 +27161,7 @@
    "gt": 119247.73,
    "vr": 85565.36,
    "apo": 0,
-   "rt": 0,
+   "rt": 1,
    "rd": 0,
    "tour": 0
   },
@@ -27160,6 +27198,25 @@
    "ed": "2027-12-26",
    "gt": 34749.63,
    "vr": 34749.63,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
+   "n": "Seniyah Khan Mehndi Reception",
+   "c": "Seniyah Khan",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-22",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-12-30",
+   "gt": 36218.35,
+   "vr": 36218.35,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -27452,6 +27509,44 @@
   },
   {
    "v": "astorian",
+   "n": "Christine Nguyen Wedding Ceremony & Reception",
+   "c": "Christine Nguyen",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "p": "2026-12-22",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2028-03-04",
+   "gt": 48245.26,
+   "vr": 31794.55,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
+   "n": "Jack Bosco Wedding Ceremony & Reception",
+   "c": "Jack Bosco",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-22",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2028-03-18",
+   "gt": 88501.62,
+   "vr": 49913.26,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
    "n": "Grace and Cody Wedding C&R",
    "c": "Grace Whalen",
    "o": "Mallory McNeill",
@@ -27692,6 +27787,25 @@
    "ed": "2028-10-07",
    "gt": 121835.34,
    "vr": 62641.26,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "astorian",
+   "n": "Tyler Donovan Wedding Ceremony & Reception",
+   "c": "Tyler Donovan",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "p": "2026-12-22",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2028-10-07",
+   "gt": 59877.77,
+   "vr": 37813.35,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -44023,11 +44137,11 @@
    "n": "TotalEnergies Holiday Party",
    "c": "Ashley Crouse",
    "o": "Courtney McCormack",
-   "s": "DEFINITE",
+   "s": "CLOSED",
    "p": "2026-02-11",
    "t": "2026-02-17",
    "d": "2026-04-21",
-   "cl": null,
+   "cl": "2026-12-21",
    "l": null,
    "ed": "2026-12-18",
    "gt": 49188.87,
@@ -44745,17 +44859,17 @@
    "n": "Abdallah and Farida engament party",
    "c": "Abdallah Kamal",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "TENTATIVE",
    "p": "2026-11-25",
-   "t": null,
+   "t": "2026-12-21",
    "d": null,
    "cl": null,
    "l": null,
    "ed": "2027-01-30",
-   "gt": 105882.32,
-   "vr": 60488.92,
+   "gt": 33428.65,
+   "vr": 32311.38,
    "apo": 0,
-   "rt": 0,
+   "rt": 1,
    "rd": 0,
    "tour": 0
   },
@@ -46113,11 +46227,11 @@
    "n": "CANCELLING: Megan King Wedding Ceremony & Reception",
    "c": "Megan King",
    "o": "Courtney McCormack",
-   "s": "DEFINITE",
+   "s": "CLOSED",
    "p": "2026-01-14",
    "t": null,
    "d": "2026-08-27",
-   "cl": null,
+   "cl": "2026-12-21",
    "l": null,
    "ed": "2027-04-05",
    "gt": 16750.0,
@@ -46569,12 +46683,12 @@
    "n": "Madison Shook Reception",
    "c": "Madison Shook",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "LOST",
    "p": "2026-07-24",
    "t": null,
    "d": null,
    "cl": null,
-   "l": null,
+   "l": "2026-12-21",
    "ed": "2027-04-24",
    "gt": 55297.37,
    "vr": 55297.37,
@@ -47804,12 +47918,12 @@
    "n": "Christin Hobbs wedding C&R",
    "c": "Christin Hobbs",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "LOST",
    "p": "2026-11-19",
    "t": null,
    "d": null,
    "cl": null,
-   "l": null,
+   "l": "2026-12-21",
    "ed": "2027-08-28",
    "gt": 107773.53,
    "vr": 68247.93,
@@ -48545,10 +48659,10 @@
    "n": "Jessica and Sergio Wedding Ceremony & Reception",
    "c": "Jessica Mancia",
    "o": "Mallory McNeill",
-   "s": "TENTATIVE",
+   "s": "DEFINITE",
    "p": "2026-11-17",
    "t": "2026-11-30",
-   "d": null,
+   "d": "2026-12-22",
    "cl": null,
    "l": null,
    "ed": "2027-10-15",
@@ -48556,7 +48670,7 @@
    "vr": 28469.88,
    "apo": 0,
    "rt": 1,
-   "rd": 0,
+   "rd": 1,
    "tour": 0
   },
   {
@@ -48744,6 +48858,25 @@
    "ed": "2027-10-26",
    "gt": 16197.46,
    "vr": 16197.46,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 0
+  },
+  {
+   "v": "lt",
+   "n": "Townsen Memorial Halloween Party",
+   "c": "Emely Herrera",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-21",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-10-28",
+   "gt": 136994.42,
+   "vr": 84165.95,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -49229,12 +49362,12 @@
    "n": "Carriage Services Holiday Party",
    "c": "Rebecca Reyes",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
+   "s": "LOST",
    "p": "2026-09-09",
    "t": null,
    "d": null,
    "cl": null,
-   "l": null,
+   "l": "2026-12-23",
    "ed": "2027-12-03",
    "gt": 55356.25,
    "vr": 35039.28,
@@ -49255,8 +49388,27 @@
    "cl": null,
    "l": null,
    "ed": "2027-12-03",
-   "gt": 86516.56,
-   "vr": 49433.54,
+   "gt": 113899.36,
+   "vr": 58095.52,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 0
+  },
+  {
+   "v": "lt",
+   "n": "Townsen Memorial Holiday Party",
+   "c": "Emely Herrera",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-21",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-12-03",
+   "gt": 133277.63,
+   "vr": 60120.91,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -49337,6 +49489,25 @@
    "rt": 0,
    "rd": 0,
    "tour": 0
+  },
+  {
+   "v": "lt",
+   "n": "DSS Holiday Party",
+   "c": "Theresa Bannis",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "p": "2026-12-21",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-12-11",
+   "gt": 103986.32,
+   "vr": 64666.02,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
   },
   {
    "v": "lt",
@@ -49789,6 +49960,25 @@
    "ed": "2028-05-06",
    "gt": 91942.31,
    "vr": 52403.95,
+   "apo": 0,
+   "rt": 0,
+   "rd": 0,
+   "tour": 1
+  },
+  {
+   "v": "lt",
+   "n": "Mallory and Miles Wedding Ceremony & reception",
+   "c": "Mallory May",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "p": "2026-12-23",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2028-05-13",
+   "gt": 93165.55,
+   "vr": 53690.18,
    "apo": 0,
    "rt": 0,
    "rd": 0,
@@ -62971,11 +63161,11 @@
    "n": "Keeth Luncheon",
    "c": "Fran Keeth",
    "o": "Rebekah Wesley",
-   "s": "DEFINITE",
+   "s": "CLOSED",
    "p": "2026-11-10",
    "t": "2026-12-10",
    "d": "2026-12-10",
-   "cl": null,
+   "cl": "2026-12-21",
    "l": null,
    "ed": "2026-12-19",
    "gt": 10192.41,
@@ -62989,17 +63179,17 @@
    "n": "Rentals Only & Floral Drop Off",
    "c": "Alisa Tristan",
    "o": "Rebekah Wesley",
-   "s": "PROSPECT",
+   "s": "DEFINITE",
    "p": "2026-12-08",
    "t": null,
-   "d": null,
+   "d": "2026-12-21",
    "cl": null,
    "l": null,
    "ed": "2026-12-21",
    "gt": 5103.93,
    "vr": 5103.93,
-   "rt": 0,
-   "rd": 0,
+   "rt": 1,
+   "rd": 1,
    "ord": 0
   },
   {
@@ -63032,8 +63222,8 @@
    "cl": null,
    "l": null,
    "ed": "2026-12-24",
-   "gt": 19900.68,
-   "vr": 19900.68,
+   "gt": 20665.79,
+   "vr": 20665.79,
    "rt": 1,
    "rd": 1,
    "ord": 0
@@ -63050,8 +63240,8 @@
    "cl": null,
    "l": null,
    "ed": "2026-12-25",
-   "gt": 11891.05,
-   "vr": 11891.05,
+   "gt": 10979.15,
+   "vr": 10979.15,
    "rt": 1,
    "rd": 1,
    "ord": 0
@@ -63148,6 +63338,24 @@
   },
   {
    "v": "offsite",
+   "n": "Texas Historical Foundation Board Reception",
+   "c": "Cynthia Toles",
+   "o": "Rebekah Wesley",
+   "s": "PROSPECT",
+   "p": "2026-12-17",
+   "t": null,
+   "d": null,
+   "cl": null,
+   "l": null,
+   "ed": "2027-01-21",
+   "gt": 8370.76,
+   "vr": 8370.76,
+   "rt": 0,
+   "rd": 0,
+   "ord": 0
+  },
+  {
+   "v": "offsite",
    "n": "Pop\u2019N Lunch at Post Skylawn",
    "c": "Dana Graham",
    "o": "Rebekah Wesley",
@@ -63176,8 +63384,8 @@
    "cl": null,
    "l": null,
    "ed": "2027-01-26",
-   "gt": 9984.27,
-   "vr": 9984.27,
+   "gt": 14307.34,
+   "vr": 14307.34,
    "rt": 0,
    "rd": 0,
    "ord": 0
@@ -63571,11 +63779,11 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-01-14",
-   "gt": 16384.32,
+   "gt": 26441.68,
    "av": "yes",
-   "cat": "no",
+   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -63589,7 +63797,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-12",
-   "day": 8,
+   "day": 15,
    "ed": "2027-01-27",
    "gt": 97889.99,
    "av": "no",
@@ -63607,7 +63815,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-08",
-   "day": 73,
+   "day": 80,
    "ed": "2027-02-06",
    "gt": 35554.61,
    "av": "no",
@@ -63625,7 +63833,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-11-28",
-   "day": 22,
+   "day": 29,
    "ed": "2027-02-26",
    "gt": 73562.72,
    "av": "yes",
@@ -63643,7 +63851,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-06-04",
-   "day": 199,
+   "day": 206,
    "ed": "2027-03-04",
    "gt": 57020.7,
    "av": "no",
@@ -63661,7 +63869,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-11-17",
-   "day": 33,
+   "day": 40,
    "ed": "2027-03-27",
    "gt": 88315.52,
    "av": "yes",
@@ -63679,7 +63887,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-20",
-   "day": 30,
+   "day": 37,
    "ed": "2027-03-28",
    "gt": 53203.42,
    "av": "yes",
@@ -63697,7 +63905,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-08",
-   "day": 12,
+   "day": 19,
    "ed": "2027-04-16",
    "gt": 48504.55,
    "av": "yes",
@@ -63715,7 +63923,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-18",
-   "day": 32,
+   "day": 39,
    "ed": "2027-04-30",
    "gt": 64258.59,
    "av": "yes",
@@ -63733,7 +63941,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-11",
-   "day": 9,
+   "day": 16,
    "ed": "2027-05-08",
    "gt": 44499.48,
    "av": "yes",
@@ -63751,7 +63959,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-14",
-   "day": 6,
+   "day": 13,
    "ed": "2027-05-15",
    "gt": 69650.42,
    "av": "yes",
@@ -63769,7 +63977,7 @@
    "o": "Courtney McCormack",
    "s": "TENTATIVE",
    "out": "2026-11-02",
-   "day": 48,
+   "day": 55,
    "ed": "2027-05-21",
    "gt": 28209.94,
    "av": "no",
@@ -63787,7 +63995,7 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-12-15",
-   "day": 5,
+   "day": 12,
    "ed": "2027-05-24",
    "gt": 134089.81,
    "av": "yes",
@@ -63804,10 +64012,10 @@
    "c": "Aziz Alshayeb",
    "o": "Mallory McNeill",
    "s": "PROSPECT",
-   "out": "2026-12-08",
-   "day": 12,
+   "out": "2026-12-22",
+   "day": 5,
    "ed": "2027-05-30",
-   "gt": 54631.18,
+   "gt": 50105.89,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -63823,7 +64031,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-08-24",
-   "day": 118,
+   "day": 125,
    "ed": "2027-06-02",
    "gt": 59844.61,
    "av": "no",
@@ -63841,7 +64049,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-01",
-   "day": 19,
+   "day": 26,
    "ed": "2027-06-11",
    "gt": 52439.97,
    "av": "yes",
@@ -63859,7 +64067,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-10-01",
-   "day": 80,
+   "day": 87,
    "ed": "2027-07-17",
    "gt": 168966.81,
    "av": "-",
@@ -63872,18 +64080,18 @@
    "v": "astorian",
    "trk": "astorian",
    "room": "The Astorian",
-   "n": "Esther Diaz Wedding C&R",
-   "c": "Esther Diaz",
-   "o": "Courtney McCormack",
+   "n": "Amanda Jue Wedding Ceremony & Reception",
+   "c": "Amanda Jue",
+   "o": "Mallory McNeill",
    "s": "PROSPECT",
-   "out": "2026-12-11",
-   "day": 9,
-   "ed": "2027-08-28",
-   "gt": 0.0,
-   "av": "no",
-   "cat": "no",
+   "out": "2026-12-22",
+   "day": 5,
+   "ed": "2027-08-07",
+   "gt": 59117.24,
+   "av": "yes",
+   "cat": "yes",
    "nofb": 0,
-   "zero": 1,
+   "zero": 0,
    "cancel": 0
   },
   {
@@ -63895,7 +64103,7 @@
    "o": "Addie Ford",
    "s": "TENTATIVE",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2027-09-04",
    "gt": 59253.44,
    "av": "yes",
@@ -63913,7 +64121,7 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2027-09-14",
    "gt": 218424.32,
    "av": "no",
@@ -63926,12 +64134,30 @@
    "v": "astorian",
    "trk": "astorian",
    "room": "The Astorian",
+   "n": "Farris Rafique Wedding Reception",
+   "c": "Farris Rafique",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-21",
+   "day": 6,
+   "ed": "2027-09-19",
+   "gt": 29938.33,
+   "av": "no",
+   "cat": "no",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "astorian",
+   "trk": "astorian",
+   "room": "The Astorian",
    "n": "Jackie Xu Wedding C&R",
    "c": "Jackie Xu",
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-10-02",
    "gt": 61442.42,
    "av": "yes",
@@ -63949,27 +64175,9 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-04",
-   "day": 16,
-   "ed": "2027-10-09",
+   "day": 23,
+   "ed": "2027-10-02",
    "gt": 60416.42,
-   "av": "yes",
-   "cat": "yes",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "astorian",
-   "trk": "astorian",
-   "room": "The Astorian",
-   "n": "Leila and Matt Ceremony and Reception",
-   "c": "Leila Noorbaksh",
-   "o": "Mallory McNeill",
-   "s": "TENTATIVE",
-   "out": "2026-12-16",
-   "day": 4,
-   "ed": "2027-10-09",
-   "gt": 56436.82,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -63985,7 +64193,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-10-16",
    "gt": 53155.54,
    "av": "yes",
@@ -64003,7 +64211,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-14",
-   "day": 6,
+   "day": 13,
    "ed": "2027-10-16",
    "gt": 54743.92,
    "av": "yes",
@@ -64021,29 +64229,11 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2025-12-01",
-   "day": 384,
+   "day": 391,
    "ed": "2027-11-08",
    "gt": 31271.61,
    "av": "no",
    "cat": "no",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "astorian",
-   "trk": "astorian",
-   "room": "The Astorian",
-   "n": "Taste Louisiana Event",
-   "c": "Vivian Ely",
-   "o": "Courtney McCormack",
-   "s": "TENTATIVE",
-   "out": "2026-12-16",
-   "day": 4,
-   "ed": "2027-11-10",
-   "gt": 36187.25,
-   "av": "yes",
-   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -64057,7 +64247,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-21",
-   "day": 60,
+   "day": 67,
    "ed": "2027-11-11",
    "gt": 44564.57,
    "av": "yes",
@@ -64075,27 +64265,9 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-12-17",
-   "day": 3,
+   "day": 10,
    "ed": "2027-11-12",
    "gt": 152822.35,
-   "av": "yes",
-   "cat": "yes",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "astorian",
-   "trk": "astorian",
-   "room": "The Astorian",
-   "n": "Cristian Zertuche Wedding C&R",
-   "c": "Cristian Zertuche",
-   "o": "Mallory McNeill",
-   "s": "TENTATIVE",
-   "out": "2026-12-14",
-   "day": 6,
-   "ed": "2027-11-19",
-   "gt": 47125.02,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -64111,29 +64283,11 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-11-24",
-   "day": 26,
+   "day": 33,
    "ed": "2027-12-03",
    "gt": 27325.0,
    "av": "no",
    "cat": "no",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "astorian",
-   "trk": "astorian",
-   "room": "The Astorian",
-   "n": "Twin Eagle Holiday Party 2027",
-   "c": "Stephanie Maudsley",
-   "o": "Courtney McCormack",
-   "s": "TENTATIVE",
-   "out": "2026-12-06",
-   "day": 14,
-   "ed": "2027-12-04",
-   "gt": 121405.59,
-   "av": "yes",
-   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -64147,7 +64301,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-18",
-   "day": 2,
+   "day": 9,
    "ed": "2027-12-09",
    "gt": 168598.26,
    "av": "yes",
@@ -64163,9 +64317,9 @@
    "n": "Next Decade 2027",
    "c": "Sara Wilkins",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
-   "out": "2026-12-18",
-   "day": 2,
+   "s": "TENTATIVE",
+   "out": "2026-12-22",
+   "day": 5,
    "ed": "2027-12-10",
    "gt": 119247.73,
    "av": "no",
@@ -64183,11 +64337,29 @@
    "o": "Addie Ford",
    "s": "TENTATIVE",
    "out": "2026-12-09",
-   "day": 11,
+   "day": 18,
    "ed": "2027-12-18",
    "gt": 63642.32,
    "av": "yes",
    "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "astorian",
+   "trk": "astorian",
+   "room": "The Astorian",
+   "n": "Seniyah Khan Mehndi Reception",
+   "c": "Seniyah Khan",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-22",
+   "day": 5,
+   "ed": "2027-12-30",
+   "gt": 36218.35,
+   "av": "no",
+   "cat": "no",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -64201,7 +64373,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2028-01-22",
    "gt": 101434.9,
    "av": "yes",
@@ -64219,7 +64391,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-09",
-   "day": 11,
+   "day": 18,
    "ed": "2028-02-05",
    "gt": 63712.44,
    "av": "yes",
@@ -64237,7 +64409,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-10",
-   "day": 10,
+   "day": 17,
    "ed": "2028-02-12",
    "gt": 93615.68,
    "av": "yes",
@@ -64255,11 +64427,47 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-08-19",
-   "day": 123,
+   "day": 130,
    "ed": "2028-03-04",
    "gt": 42534.98,
    "av": "no",
    "cat": "no",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "astorian",
+   "trk": "astorian",
+   "room": "The Astorian",
+   "n": "Christine Nguyen Wedding Ceremony & Reception",
+   "c": "Christine Nguyen",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "out": "2026-12-22",
+   "day": 5,
+   "ed": "2028-03-04",
+   "gt": 48245.26,
+   "av": "yes",
+   "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "astorian",
+   "trk": "astorian",
+   "room": "The Astorian",
+   "n": "Jack Bosco Wedding Ceremony & Reception",
+   "c": "Jack Bosco",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-22",
+   "day": 5,
+   "ed": "2028-03-18",
+   "gt": 88501.62,
+   "av": "yes",
+   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -64273,7 +64481,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-07-08",
-   "day": 165,
+   "day": 172,
    "ed": "2028-04-07",
    "gt": 60329.0,
    "av": "no",
@@ -64291,7 +64499,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-11-23",
-   "day": 27,
+   "day": 34,
    "ed": "2028-04-08",
    "gt": 91929.74,
    "av": "yes",
@@ -64309,7 +64517,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-13",
-   "day": 68,
+   "day": 75,
    "ed": "2028-05-20",
    "gt": 47355.44,
    "av": "yes",
@@ -64327,7 +64535,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-16",
-   "day": 4,
+   "day": 11,
    "ed": "2028-06-17",
    "gt": 105691.64,
    "av": "yes",
@@ -64345,9 +64553,27 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2028-10-07",
    "gt": 84573.59,
+   "av": "yes",
+   "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "astorian",
+   "trk": "astorian",
+   "room": "The Astorian",
+   "n": "Tyler Donovan Wedding Ceremony & Reception",
+   "c": "Tyler Donovan",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "out": "2026-12-22",
+   "day": 5,
+   "ed": "2028-10-07",
+   "gt": 59877.77,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -64363,7 +64589,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-09-04",
-   "day": 107,
+   "day": 114,
    "ed": "2028-10-15",
    "gt": 43920.76,
    "av": "yes",
@@ -64381,7 +64607,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-09-22",
-   "day": 89,
+   "day": 96,
    "ed": "2028-10-28",
    "gt": 48621.12,
    "av": "yes",
@@ -64399,7 +64625,7 @@
    "o": "Addie Ford",
    "s": "TENTATIVE",
    "out": "2026-12-16",
-   "day": 4,
+   "day": 11,
    "ed": "2028-11-11",
    "gt": 64962.87,
    "av": "yes",
@@ -64417,7 +64643,7 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-05-20",
-   "day": 214,
+   "day": 221,
    "ed": "2029-04-21",
    "gt": 0.0,
    "av": "no",
@@ -64435,7 +64661,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-12-14",
-   "day": 6,
+   "day": 13,
    "ed": "2029-11-12",
    "gt": 40458.71,
    "av": "yes",
@@ -64453,7 +64679,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-10-29",
-   "day": 52,
+   "day": 59,
    "ed": "2027-01-27",
    "gt": 47198.5,
    "av": "no",
@@ -64469,14 +64695,14 @@
    "n": "Abdallah and Farida engament party",
    "c": "Abdallah Kamal",
    "o": "Courtney McCormack",
-   "s": "PROSPECT",
-   "out": "2026-11-25",
-   "day": 25,
+   "s": "TENTATIVE",
+   "out": "2026-12-21",
+   "day": 6,
    "ed": "2027-01-30",
-   "gt": 105882.32,
+   "gt": 33428.65,
    "av": "yes",
-   "cat": "yes",
-   "nofb": 1,
+   "cat": "no",
+   "nofb": 0,
    "zero": 0,
    "cancel": 0
   },
@@ -64489,7 +64715,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-07-24",
-   "day": 149,
+   "day": 156,
    "ed": "2027-01-31",
    "gt": 24427.88,
    "av": "-",
@@ -64507,7 +64733,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-11-30",
-   "day": 20,
+   "day": 27,
    "ed": "2027-02-12",
    "gt": 3888.0,
    "av": "-",
@@ -64525,7 +64751,7 @@
    "o": "Courtney McCormack",
    "s": "TENTATIVE",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-02-18",
    "gt": 63205.33,
    "av": "yes",
@@ -64543,7 +64769,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-02-28",
    "gt": 29787.73,
    "av": "yes",
@@ -64561,7 +64787,7 @@
    "o": "Courtney McCormack",
    "s": "TENTATIVE",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-03-09",
    "gt": 50253.83,
    "av": "no",
@@ -64579,7 +64805,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-12",
-   "day": 38,
+   "day": 45,
    "ed": "2027-03-14",
    "gt": 26316.0,
    "av": "yes",
@@ -64597,7 +64823,7 @@
    "o": "Mallory McNeill",
    "s": "TENTATIVE",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-03-31",
    "gt": 43237.14,
    "av": "yes",
@@ -64615,7 +64841,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-07-02",
-   "day": 171,
+   "day": 178,
    "ed": "2027-04-08",
    "gt": 19316.25,
    "av": "-",
@@ -64633,7 +64859,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-14",
-   "day": 67,
+   "day": 74,
    "ed": "2027-04-09",
    "gt": 145754.46,
    "av": "yes",
@@ -64651,29 +64877,11 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-04",
-   "day": 46,
+   "day": 53,
    "ed": "2027-04-24",
    "gt": 157197.23,
    "av": "yes",
    "cat": "yes",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "lt",
-   "trk": "aperitivo",
-   "room": "Aperitivo",
-   "n": "Madison Shook Reception",
-   "c": "Madison Shook",
-   "o": "Courtney McCormack",
-   "s": "PROSPECT",
-   "out": "2026-07-24",
-   "day": 149,
-   "ed": "2027-04-24",
-   "gt": 55297.37,
-   "av": "-",
-   "cat": "-",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -64687,7 +64895,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-18",
-   "day": 32,
+   "day": 39,
    "ed": "2027-04-30",
    "gt": 76714.69,
    "av": "yes",
@@ -64705,7 +64913,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-09-03",
-   "day": 108,
+   "day": 115,
    "ed": "2027-04-30",
    "gt": 19316.25,
    "av": "-",
@@ -64723,7 +64931,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-20",
-   "day": 30,
+   "day": 37,
    "ed": "2027-05-22",
    "gt": 53187.72,
    "av": "yes",
@@ -64741,7 +64949,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-09-10",
-   "day": 101,
+   "day": 108,
    "ed": "2027-05-27",
    "gt": 97805.19,
    "av": "no",
@@ -64759,7 +64967,7 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-12-10",
-   "day": 10,
+   "day": 17,
    "ed": "2027-05-30",
    "gt": 39306.06,
    "av": "yes",
@@ -64777,7 +64985,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-09-14",
-   "day": 97,
+   "day": 104,
    "ed": "2027-06-26",
    "gt": 128311.32,
    "av": "yes",
@@ -64795,7 +65003,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-09-30",
-   "day": 81,
+   "day": 88,
    "ed": "2027-07-17",
    "gt": 175398.89,
    "av": "-",
@@ -64813,7 +65021,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-08-20",
-   "day": 122,
+   "day": 129,
    "ed": "2027-07-23",
    "gt": 26835.74,
    "av": "no",
@@ -64831,7 +65039,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-11-18",
-   "day": 32,
+   "day": 39,
    "ed": "2027-08-14",
    "gt": 41225.09,
    "av": "yes",
@@ -64849,27 +65057,9 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-12-10",
-   "day": 10,
+   "day": 17,
    "ed": "2027-08-28",
    "gt": 166529.83,
-   "av": "yes",
-   "cat": "yes",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "lt",
-   "trk": "lt",
-   "room": "Le Tesserae",
-   "n": "Christin Hobbs wedding C&R",
-   "c": "Christin Hobbs",
-   "o": "Courtney McCormack",
-   "s": "PROSPECT",
-   "out": "2026-11-19",
-   "day": 31,
-   "ed": "2027-08-28",
-   "gt": 107773.53,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -64885,7 +65075,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-11",
-   "day": 39,
+   "day": 46,
    "ed": "2027-09-04",
    "gt": 138864.96,
    "av": "yes",
@@ -64903,7 +65093,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-09-04",
    "gt": 72483.41,
    "av": "yes",
@@ -64921,7 +65111,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-16",
-   "day": 4,
+   "day": 11,
    "ed": "2027-09-11",
    "gt": 38259.07,
    "av": "yes",
@@ -64939,7 +65129,7 @@
    "o": "Rebecca Marek",
    "s": "PROSPECT",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2027-09-14",
    "gt": 229865.68,
    "av": "no",
@@ -64957,7 +65147,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-09",
-   "day": 72,
+   "day": 79,
    "ed": "2027-09-24",
    "gt": 19316.25,
    "av": "-",
@@ -64975,7 +65165,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-21",
-   "day": 60,
+   "day": 67,
    "ed": "2027-10-08",
    "gt": 105914.79,
    "av": "yes",
@@ -64993,29 +65183,11 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-01",
-   "day": 19,
+   "day": 26,
    "ed": "2027-10-10",
    "gt": 36979.34,
    "av": "yes",
    "cat": "no",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "lt",
-   "trk": "lt",
-   "room": "Le Tesserae",
-   "n": "Jessica and Sergio Wedding Ceremony & Reception",
-   "c": "Jessica Mancia",
-   "o": "Mallory McNeill",
-   "s": "TENTATIVE",
-   "out": "2026-11-30",
-   "day": 20,
-   "ed": "2027-10-15",
-   "gt": 38958.31,
-   "av": "yes",
-   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -65029,7 +65201,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-08-27",
-   "day": 115,
+   "day": 122,
    "ed": "2027-10-22",
    "gt": 19316.25,
    "av": "-",
@@ -65047,7 +65219,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-10-22",
    "gt": 25918.88,
    "av": "-",
@@ -65060,12 +65232,30 @@
    "v": "lt",
    "trk": "lt",
    "room": "Le Tesserae",
+   "n": "Townsen Memorial Halloween Party",
+   "c": "Emely Herrera",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-21",
+   "day": 6,
+   "ed": "2027-10-28",
+   "gt": 136994.42,
+   "av": "no",
+   "cat": "yes",
+   "nofb": 1,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "lt",
+   "trk": "lt",
+   "room": "Le Tesserae",
    "n": "Jackie Xu Wedding Ceremony & Reception",
    "c": "Jackie Xu",
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-10-29",
    "gt": 245933.1,
    "av": "yes",
@@ -65083,7 +65273,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-12-04",
-   "day": 16,
+   "day": 23,
    "ed": "2027-11-04",
    "gt": 67922.39,
    "av": "yes",
@@ -65101,7 +65291,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-07-08",
-   "day": 165,
+   "day": 172,
    "ed": "2027-11-08",
    "gt": 31640.36,
    "av": "no",
@@ -65119,7 +65309,7 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-03-16",
-   "day": 279,
+   "day": 286,
    "ed": "2027-11-11",
    "gt": 134724.48,
    "av": "no",
@@ -65137,7 +65327,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2027-11-21",
    "gt": 54575.78,
    "av": "yes",
@@ -65155,29 +65345,11 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-09-10",
-   "day": 101,
+   "day": 108,
    "ed": "2027-11-26",
    "gt": 19316.25,
    "av": "-",
    "cat": "-",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "lt",
-   "trk": "lt",
-   "room": "Le Tesserae",
-   "n": "Carriage Services Holiday Party",
-   "c": "Rebecca Reyes",
-   "o": "Courtney McCormack",
-   "s": "PROSPECT",
-   "out": "2026-09-09",
-   "day": 102,
-   "ed": "2027-12-03",
-   "gt": 55356.25,
-   "av": "yes",
-   "cat": "yes",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -65191,9 +65363,27 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-17",
-   "day": 3,
+   "day": 10,
    "ed": "2027-12-03",
-   "gt": 86516.56,
+   "gt": 113899.36,
+   "av": "yes",
+   "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "lt",
+   "trk": "lt",
+   "room": "Le Tesserae",
+   "n": "Townsen Memorial Holiday Party",
+   "c": "Emely Herrera",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-21",
+   "day": 6,
+   "ed": "2027-12-03",
+   "gt": 133277.63,
    "av": "no",
    "cat": "yes",
    "nofb": 0,
@@ -65209,7 +65399,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-11-23",
-   "day": 27,
+   "day": 34,
    "ed": "2027-12-04",
    "gt": 299703.69,
    "av": "no",
@@ -65227,7 +65417,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-11",
-   "day": 9,
+   "day": 16,
    "ed": "2027-12-04",
    "gt": 68480.36,
    "av": "yes",
@@ -65245,10 +65435,28 @@
    "o": "Emily McDonald",
    "s": "PROSPECT",
    "out": "2026-12-09",
-   "day": 11,
+   "day": 18,
    "ed": "2027-12-11",
    "gt": 62163.99,
    "av": "no",
+   "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "lt",
+   "trk": "lt",
+   "room": "Le Tesserae",
+   "n": "DSS Holiday Party",
+   "c": "Theresa Bannis",
+   "o": "Mallory McNeill",
+   "s": "PROSPECT",
+   "out": "2026-12-21",
+   "day": 6,
+   "ed": "2027-12-11",
+   "gt": 103986.32,
+   "av": "yes",
    "cat": "yes",
    "nofb": 0,
    "zero": 0,
@@ -65263,7 +65471,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-18",
-   "day": 2,
+   "day": 9,
    "ed": "2028-01-15",
    "gt": 119295.61,
    "av": "yes",
@@ -65281,7 +65489,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-11",
-   "day": 9,
+   "day": 16,
    "ed": "2028-03-04",
    "gt": 162769.54,
    "av": "yes",
@@ -65299,7 +65507,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-07",
-   "day": 74,
+   "day": 81,
    "ed": "2028-03-31",
    "gt": 19316.25,
    "av": "-",
@@ -65317,7 +65525,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-07-08",
-   "day": 165,
+   "day": 172,
    "ed": "2028-04-07",
    "gt": 34023.64,
    "av": "no",
@@ -65335,7 +65543,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-10-07",
-   "day": 74,
+   "day": 81,
    "ed": "2028-04-22",
    "gt": 40760.4,
    "av": "yes",
@@ -65353,7 +65561,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-11",
-   "day": 9,
+   "day": 16,
    "ed": "2028-04-22",
    "gt": 47283.09,
    "av": "yes",
@@ -65371,7 +65579,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-18",
-   "day": 2,
+   "day": 9,
    "ed": "2028-04-29",
    "gt": 54885.75,
    "av": "yes",
@@ -65389,9 +65597,27 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-07",
-   "day": 13,
+   "day": 20,
    "ed": "2028-05-06",
    "gt": 91942.31,
+   "av": "yes",
+   "cat": "yes",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "lt",
+   "trk": "lt",
+   "room": "Le Tesserae",
+   "n": "Mallory and Miles Wedding Ceremony & reception",
+   "c": "Mallory May",
+   "o": "Courtney McCormack",
+   "s": "PROSPECT",
+   "out": "2026-12-23",
+   "day": 4,
+   "ed": "2028-05-13",
+   "gt": 93165.55,
    "av": "yes",
    "cat": "yes",
    "nofb": 0,
@@ -65407,7 +65633,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-08-05",
-   "day": 137,
+   "day": 144,
    "ed": "2028-05-20",
    "gt": 50026.8,
    "av": "no",
@@ -65425,7 +65651,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-16",
-   "day": 4,
+   "day": 11,
    "ed": "2028-09-23",
    "gt": 127402.29,
    "av": "yes",
@@ -65443,7 +65669,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-11-12",
-   "day": 38,
+   "day": 45,
    "ed": "2028-10-14",
    "gt": 43827.52,
    "av": "yes",
@@ -65461,7 +65687,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-12-02",
-   "day": 18,
+   "day": 25,
    "ed": "2028-10-21",
    "gt": 89056.68,
    "av": "yes",
@@ -65479,7 +65705,7 @@
    "o": "Mallory McNeill",
    "s": "PROSPECT",
    "out": "2026-09-12",
-   "day": 99,
+   "day": 106,
    "ed": "2028-10-28",
    "gt": 54389.7,
    "av": "yes",
@@ -65497,7 +65723,7 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-09-09",
-   "day": 102,
+   "day": 109,
    "ed": "2028-11-11",
    "gt": 263666.81,
    "av": "yes",
@@ -65515,7 +65741,7 @@
    "o": "Courtney McCormack",
    "s": "PROSPECT",
    "out": "2026-09-14",
-   "day": 97,
+   "day": 104,
    "ed": "2029-09-02",
    "gt": 34464.11,
    "av": "-",
@@ -65533,30 +65759,11 @@
    "o": "Addie Ford",
    "s": "PROSPECT",
    "out": "2026-12-16",
-   "day": 4,
+   "day": 11,
    "ed": "2029-11-25",
    "gt": 67916.07,
    "av": "yes",
    "cat": "yes",
-   "nofb": 0,
-   "zero": 0,
-   "cancel": 0
-  },
-  {
-   "v": "offsite",
-   "trk": "offsite",
-   "room": "Offsite",
-   "where": "1000 Main St #2900",
-   "n": "Rentals Only & Floral Drop Off",
-   "c": "Alisa Tristan",
-   "o": "Rebekah Wesley",
-   "s": "PROSPECT",
-   "out": "2026-12-08",
-   "day": 12,
-   "ed": "2026-12-21",
-   "gt": 5103.93,
-   "av": "-",
-   "cat": "-",
    "nofb": 0,
    "zero": 0,
    "cancel": 0
@@ -65571,9 +65778,28 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-04-02",
-   "day": 262,
+   "day": 269,
    "ed": "2027-01-16",
    "gt": 48215.63,
+   "av": "-",
+   "cat": "-",
+   "nofb": 0,
+   "zero": 0,
+   "cancel": 0
+  },
+  {
+   "v": "offsite",
+   "trk": "offsite",
+   "room": "Offsite",
+   "where": "Heritage Society of Houston",
+   "n": "Texas Historical Foundation Board Reception",
+   "c": "Cynthia Toles",
+   "o": "Rebekah Wesley",
+   "s": "PROSPECT",
+   "out": "2026-12-17",
+   "day": 10,
+   "ed": "2027-01-21",
+   "gt": 8370.76,
    "av": "-",
    "cat": "-",
    "nofb": 0,
@@ -65590,7 +65816,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-29",
-   "day": 52,
+   "day": 59,
    "ed": "2027-01-23",
    "gt": 22471.4,
    "av": "-",
@@ -65609,9 +65835,9 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-09",
-   "day": 72,
+   "day": 79,
    "ed": "2027-01-26",
-   "gt": 9984.27,
+   "gt": 14307.34,
    "av": "-",
    "cat": "-",
    "nofb": 0,
@@ -65628,7 +65854,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2025-10-15",
-   "day": 431,
+   "day": 438,
    "ed": "2027-02-13",
    "gt": 83352.12,
    "av": "-",
@@ -65647,7 +65873,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-12-15",
-   "day": 5,
+   "day": 12,
    "ed": "2027-02-13",
    "gt": 10886.92,
    "av": "-",
@@ -65666,7 +65892,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-12-17",
-   "day": 3,
+   "day": 10,
    "ed": "2027-02-17",
    "gt": 5562.0,
    "av": "-",
@@ -65685,7 +65911,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-11-19",
-   "day": 31,
+   "day": 38,
    "ed": "2027-02-18",
    "gt": 25276.46,
    "av": "-",
@@ -65704,7 +65930,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-15",
-   "day": 66,
+   "day": 73,
    "ed": "2027-02-18",
    "gt": 16661.15,
    "av": "-",
@@ -65723,7 +65949,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-09-18",
-   "day": 93,
+   "day": 100,
    "ed": "2027-02-20",
    "gt": 82995.71,
    "av": "-",
@@ -65742,7 +65968,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-11-10",
-   "day": 40,
+   "day": 47,
    "ed": "2027-02-26",
    "gt": 16042.8,
    "av": "-",
@@ -65761,7 +65987,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-08-26",
-   "day": 116,
+   "day": 123,
    "ed": "2027-02-28",
    "gt": 163800.0,
    "av": "-",
@@ -65780,7 +66006,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-11-10",
-   "day": 40,
+   "day": 47,
    "ed": "2027-03-13",
    "gt": 21280.32,
    "av": "-",
@@ -65799,7 +66025,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-23",
-   "day": 58,
+   "day": 65,
    "ed": "2027-03-20",
    "gt": 43350.82,
    "av": "-",
@@ -65818,7 +66044,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-09-11",
-   "day": 100,
+   "day": 107,
    "ed": "2027-03-24",
    "gt": 73958.5,
    "av": "-",
@@ -65837,7 +66063,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-09-11",
-   "day": 100,
+   "day": 107,
    "ed": "2027-03-31",
    "gt": 214290.01,
    "av": "-",
@@ -65856,7 +66082,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-09-11",
-   "day": 100,
+   "day": 107,
    "ed": "2027-04-07",
    "gt": 214290.01,
    "av": "-",
@@ -65875,7 +66101,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-23",
-   "day": 58,
+   "day": 65,
    "ed": "2027-04-10",
    "gt": 25208.91,
    "av": "-",
@@ -65894,7 +66120,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-09-11",
-   "day": 100,
+   "day": 107,
    "ed": "2027-04-14",
    "gt": 213946.81,
    "av": "-",
@@ -65913,7 +66139,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-22",
-   "day": 59,
+   "day": 66,
    "ed": "2027-04-17",
    "gt": 13779.79,
    "av": "-",
@@ -65932,7 +66158,7 @@
    "o": "Rebekah Wesley",
    "s": "PROSPECT",
    "out": "2026-10-01",
-   "day": 80,
+   "day": 87,
    "ed": "2027-10-09",
    "gt": 41572.42,
    "av": "-",
@@ -65944,15 +66170,15 @@
  ],
  "actions": {
   "astorian": {
-   "open_est": 41,
-   "open_0_14": 17,
-   "open_15_30": 10,
-   "open_31_60": 3,
-   "open_60p": 11,
-   "open_tent": 8,
-   "tent_over_14": 2,
-   "median_signed_gt": 44553,
-   "signed_n": 65,
+   "open_est": 45,
+   "open_0_14": 13,
+   "open_15_30": 15,
+   "open_31_60": 4,
+   "open_60p": 13,
+   "open_tent": 5,
+   "tent_over_14": 3,
+   "median_signed_gt": 44789,
+   "signed_n": 68,
    "other_owner_est": 60,
    "other_owner_signed": 3,
    "other_owner_open": 4,
@@ -65960,13 +66186,13 @@
   },
   "lt": {
    "open_est": 57,
-   "open_0_14": 16,
-   "open_15_30": 10,
+   "open_0_14": 10,
+   "open_15_30": 17,
    "open_31_60": 9,
-   "open_60p": 22,
+   "open_60p": 21,
    "open_tent": 4,
    "tent_over_14": 3,
-   "median_signed_gt": 30686,
+   "median_signed_gt": 30905,
    "signed_n": 110,
    "other_owner_est": 20,
    "other_owner_signed": 3,
@@ -65974,15 +66200,15 @@
    "past_event_still_open": 0
   },
   "both": {
-   "open_est": 98,
-   "open_0_14": 33,
-   "open_15_30": 20,
-   "open_31_60": 12,
-   "open_60p": 33,
-   "open_tent": 12,
-   "tent_over_14": 5,
-   "median_signed_gt": 36594,
-   "signed_n": 175,
+   "open_est": 102,
+   "open_0_14": 23,
+   "open_15_30": 32,
+   "open_31_60": 13,
+   "open_60p": 34,
+   "open_tent": 9,
+   "tent_over_14": 6,
+   "median_signed_gt": 37444,
+   "signed_n": 178,
    "other_owner_est": 80,
    "other_owner_signed": 6,
    "other_owner_open": 6,
@@ -66072,7 +66298,7 @@
    "date": "2024-01-12",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1310
+   "rid": 1316
   },
   {
    "n": "Tobi Bertling",
@@ -66086,7 +66312,7 @@
    "date": "2024-01-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1324
+   "rid": 1330
   },
   {
    "n": "Anna Ochoa",
@@ -66170,14 +66396,14 @@
    "date": "2024-01-26",
    "v": "lt",
    "cal": "Addie/Courtney",
-   "rid": 1359
+   "rid": 1365
   },
   {
    "n": "Chaney Moore",
    "date": "2024-02-01",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1432
+   "rid": 1438
   },
   {
    "n": "Sara Matthews w/ Gulf Coast",
@@ -66296,14 +66522,14 @@
    "date": "2024-02-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1412
+   "rid": 1418
   },
   {
    "n": "Lauren Simon",
    "date": "2024-02-22",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1368
+   "rid": 1374
   },
   {
    "n": "Mundi Elam",
@@ -66366,7 +66592,7 @@
    "date": "2024-03-08",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1474
+   "rid": 1480
   },
   {
    "n": "Naza Hensley",
@@ -66380,7 +66606,7 @@
    "date": "2024-03-12",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1454
+   "rid": 1460
   },
   {
    "n": "Shahil Patel Facetime",
@@ -66401,7 +66627,7 @@
    "date": "2024-03-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1449
+   "rid": 1455
   },
   {
    "n": "Sydney Wandix",
@@ -66422,7 +66648,7 @@
    "date": "2024-03-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1648
+   "rid": 1654
   },
   {
    "n": "Ashley Peery",
@@ -66443,7 +66669,7 @@
    "date": "2024-03-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1459
+   "rid": 1465
   },
   {
    "n": "Rosa Nelly Tovar",
@@ -66513,7 +66739,7 @@
    "date": "2024-03-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1442
+   "rid": 1448
   },
   {
    "n": "Jheel Kamdar",
@@ -66576,7 +66802,7 @@
    "date": "2024-04-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1501
+   "rid": 1507
   },
   {
    "n": "Jacci Jeffries",
@@ -66597,7 +66823,7 @@
    "date": "2024-04-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1430
+   "rid": 1436
   },
   {
    "n": "Carolyn Schardt",
@@ -66716,21 +66942,21 @@
    "date": "2024-04-24",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1485
+   "rid": 1491
   },
   {
    "n": "Adriana Torres",
    "date": "2024-05-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1500
+   "rid": 1506
   },
   {
    "n": "Alyssa Salinas",
    "date": "2024-05-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1701
+   "rid": 1707
   },
   {
    "n": "Lauren Ragin",
@@ -66744,7 +66970,7 @@
    "date": "2024-05-07",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1413
+   "rid": 1419
   },
   {
    "n": "Pilar Martinez",
@@ -66758,7 +66984,7 @@
    "date": "2024-05-08",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1322
+   "rid": 1328
   },
   {
    "n": "Paxton Lambright",
@@ -66779,7 +67005,7 @@
    "date": "2024-05-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1399
+   "rid": 1405
   },
   {
    "n": "Sarah Oxley",
@@ -66828,7 +67054,7 @@
    "date": "2024-05-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1445
+   "rid": 1451
   },
   {
    "n": "Katherine Foreman",
@@ -66870,21 +67096,21 @@
    "date": "2024-06-05",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1538
+   "rid": 1544
   },
   {
    "n": "Kelly Doonan",
    "date": "2024-06-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1533
+   "rid": 1539
   },
   {
    "n": "Lauren Whitehead",
    "date": "2024-06-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1460
+   "rid": 1466
   },
   {
    "n": "Allison Gomez",
@@ -67010,7 +67236,7 @@
    "date": "2024-06-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1764
+   "rid": 1770
   },
   {
    "n": "Maddie Aycock",
@@ -67038,7 +67264,7 @@
    "date": "2024-06-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1529
+   "rid": 1535
   },
   {
    "n": "Ashley Carter",
@@ -67108,7 +67334,7 @@
    "date": "2024-07-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1676
+   "rid": 1682
   },
   {
    "n": "Gretchen Schneider",
@@ -67129,7 +67355,7 @@
    "date": "2024-07-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1633
+   "rid": 1639
   },
   {
    "n": "Denise Fano",
@@ -67164,7 +67390,7 @@
    "date": "2024-07-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1545
+   "rid": 1551
   },
   {
    "n": "In Reverie",
@@ -67199,14 +67425,14 @@
    "date": "2024-07-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1654
+   "rid": 1660
   },
   {
    "n": "Qurat Ahmad",
    "date": "2024-07-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1348
+   "rid": 1354
   },
   {
    "n": "Renee- HOH",
@@ -67220,7 +67446,7 @@
    "date": "2024-07-25",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1398
+   "rid": 1404
   },
   {
    "n": "Eric Skains",
@@ -67248,7 +67474,7 @@
    "date": "2024-07-26",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1828
+   "rid": 1834
   },
   {
    "n": "Jamie Schneider + Isaac Chevron",
@@ -67262,7 +67488,7 @@
    "date": "2024-07-26",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1548
+   "rid": 1554
   },
   {
    "n": "Elizabeth Gayle",
@@ -67283,7 +67509,7 @@
    "date": "2024-08-01",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1355
+   "rid": 1361
   },
   {
    "n": "KTE +",
@@ -67297,21 +67523,21 @@
    "date": "2024-08-01",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1498
+   "rid": 1504
   },
   {
    "n": "Key capture",
    "date": "2024-08-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1408
+   "rid": 1414
   },
   {
    "n": "KaLyn Readus",
    "date": "2024-08-07",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1955
+   "rid": 1961
   },
   {
    "n": "Nirja Shrestha",
@@ -67332,21 +67558,21 @@
    "date": "2024-08-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1606
+   "rid": 1612
   },
   {
    "n": "Deja Hatcher",
    "date": "2024-08-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1638
+   "rid": 1644
   },
   {
    "n": "Jennifer Tapia",
    "date": "2024-08-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1694
+   "rid": 1700
   },
   {
    "n": "Qurat Ahmad 2nd",
@@ -67360,14 +67586,14 @@
    "date": "2024-08-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1878
+   "rid": 1884
   },
   {
    "n": "Lisa Heintzelman",
    "date": "2024-08-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1869
+   "rid": 1875
   },
   {
    "n": "Alife Hospitality",
@@ -67388,14 +67614,14 @@
    "date": "2024-08-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1816
+   "rid": 1822
   },
   {
    "n": "Ciera perkins",
    "date": "2024-08-15",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1686
+   "rid": 1692
   },
   {
    "n": "Chelsea Veloso",
@@ -67430,7 +67656,7 @@
    "date": "2024-08-20",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1536
+   "rid": 1542
   },
   {
    "n": "Alexandra Coburn",
@@ -67458,14 +67684,14 @@
    "date": "2024-08-23",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1457
+   "rid": 1463
   },
   {
    "n": "Shelly Razzak",
    "date": "2024-08-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1433
+   "rid": 1439
   },
   {
    "n": "TAYLOR MCBRIDE",
@@ -67479,7 +67705,7 @@
    "date": "2024-08-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1868
+   "rid": 1874
   },
   {
    "n": "Yellowstone Schools",
@@ -67500,21 +67726,21 @@
    "date": "2024-08-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1382
+   "rid": 1388
   },
   {
    "n": "Elizabeth Flores",
    "date": "2024-08-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1352
+   "rid": 1358
   },
   {
    "n": "Cierra Denise Carter",
    "date": "2024-08-30",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1679
+   "rid": 1685
   },
   {
    "n": "Luv More + Co",
@@ -67528,7 +67754,7 @@
    "date": "2024-08-30",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1680
+   "rid": 1686
   },
   {
    "n": "Megan Heard",
@@ -67605,7 +67831,7 @@
    "date": "2024-09-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1353
+   "rid": 1359
   },
   {
    "n": "Daniel Mora",
@@ -67619,21 +67845,21 @@
    "date": "2024-09-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1574
+   "rid": 1580
   },
   {
    "n": "Olivia Krum",
    "date": "2024-09-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1681
+   "rid": 1687
   },
   {
    "n": "Anshwa Lewis",
    "date": "2024-09-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1608
+   "rid": 1614
   },
   {
    "n": "Mendez Law Office",
@@ -67696,7 +67922,7 @@
    "date": "2024-09-27",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1667
+   "rid": 1673
   },
   {
    "n": "Sarah Graviss",
@@ -67724,28 +67950,28 @@
    "date": "2024-10-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1740
+   "rid": 1746
   },
   {
    "n": "Madison Ficken",
    "date": "2024-10-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1397
+   "rid": 1403
   },
   {
    "n": "Taylor Petry",
    "date": "2024-10-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1634
+   "rid": 1640
   },
   {
    "n": "Isabelle Hwang",
    "date": "2024-10-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1718
+   "rid": 1724
   },
   {
    "n": "Kaitlyn Lea",
@@ -67801,7 +68027,7 @@
    "date": "2024-10-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1480
+   "rid": 1486
   },
   {
    "n": "Sarah Mirza",
@@ -67843,7 +68069,7 @@
    "date": "2024-10-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1644
+   "rid": 1650
   },
   {
    "n": "Brittany Ledbetter",
@@ -67871,7 +68097,7 @@
    "date": "2024-10-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1818
+   "rid": 1824
   },
   {
    "n": "Sofia Frommer",
@@ -67906,7 +68132,7 @@
    "date": "2024-10-25",
    "v": "lt",
    "cal": "Courtney/Emily",
-   "rid": 1682
+   "rid": 1688
   },
   {
    "n": "Rebecca Foote",
@@ -67955,14 +68181,14 @@
    "date": "2024-10-31",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1410
+   "rid": 1416
   },
   {
    "n": "Parihan Ali",
    "date": "2024-10-31",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1672
+   "rid": 1678
   },
   {
    "n": "Shannon Rodriquez",
@@ -68011,14 +68237,14 @@
    "date": "2024-11-05",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1508
+   "rid": 1514
   },
   {
    "n": "Sharon Foster",
    "date": "2024-11-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1546
+   "rid": 1552
   },
   {
    "n": "Kelly Hatfield",
@@ -68046,14 +68272,14 @@
    "date": "2024-11-15",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1494
+   "rid": 1500
   },
   {
    "n": "Ashley Dunton",
    "date": "2024-11-19",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1614
+   "rid": 1620
   },
   {
    "n": "Julia N Camp",
@@ -68074,28 +68300,28 @@
    "date": "2024-11-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1778
+   "rid": 1784
   },
   {
    "n": "Erica Borne",
    "date": "2024-11-21",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1795
+   "rid": 1801
   },
   {
    "n": "Lesley Colwell",
    "date": "2024-11-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1640
+   "rid": 1646
   },
   {
    "n": "Zenub Parupia",
    "date": "2024-11-21",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1514
+   "rid": 1520
   },
   {
    "n": "Megan Cottingham",
@@ -68123,7 +68349,7 @@
    "date": "2024-11-26",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1787
+   "rid": 1793
   },
   {
    "n": "Marilynn Tedja",
@@ -68158,7 +68384,7 @@
    "date": "2024-11-26",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1436
+   "rid": 1442
   },
   {
    "n": "Sonya Monreal",
@@ -68200,7 +68426,7 @@
    "date": "2024-12-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1556
+   "rid": 1562
   },
   {
    "n": "Maria Diaz",
@@ -68256,28 +68482,28 @@
    "date": "2024-12-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1929
+   "rid": 1935
   },
   {
    "n": "Daisy Mendoza",
    "date": "2024-12-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1857
+   "rid": 1863
   },
   {
    "n": "Grace Steakley",
    "date": "2024-12-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1767
+   "rid": 1773
   },
   {
    "n": "Hannah Hofmann",
    "date": "2024-12-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1829
+   "rid": 1835
   },
   {
    "n": "Ashley Kue",
@@ -68340,14 +68566,14 @@
    "date": "2025-01-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1771
+   "rid": 1777
   },
   {
    "n": "James Sowell",
    "date": "2025-01-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1655
+   "rid": 1661
   },
   {
    "n": "Meher +",
@@ -68361,7 +68587,7 @@
    "date": "2025-01-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1722
+   "rid": 1728
   },
   {
    "n": "Cortney Cole",
@@ -68396,7 +68622,7 @@
    "date": "2025-01-07",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2066
+   "rid": 2072
   },
   {
    "n": "Lana Suleiman",
@@ -68417,7 +68643,7 @@
    "date": "2025-01-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1632
+   "rid": 1638
   },
   {
    "n": "Jenna Pais",
@@ -68431,7 +68657,7 @@
    "date": "2025-01-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1564
+   "rid": 1570
   },
   {
    "n": "Ashton Parrott",
@@ -68452,7 +68678,7 @@
    "date": "2025-01-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1636
+   "rid": 1642
   },
   {
    "n": "Taylor Newman",
@@ -68508,7 +68734,7 @@
    "date": "2025-01-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1618
+   "rid": 1624
   },
   {
    "n": "Maryellen Walsh",
@@ -68522,21 +68748,21 @@
    "date": "2025-01-16",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1617
+   "rid": 1623
   },
   {
    "n": "Olivia Dang",
    "date": "2025-01-16",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2113
+   "rid": 2119
   },
   {
    "n": "Rana Saad",
    "date": "2025-01-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1517
+   "rid": 1523
   },
   {
    "n": "Tiffany Jones",
@@ -68557,7 +68783,7 @@
    "date": "2025-01-17",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1571
+   "rid": 1577
   },
   {
    "n": "Lucy Macchetto",
@@ -68585,7 +68811,7 @@
    "date": "2025-01-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1804
+   "rid": 1810
   },
   {
    "n": "Ehmry Ritsco",
@@ -68641,7 +68867,7 @@
    "date": "2025-01-28",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1731
+   "rid": 1737
   },
   {
    "n": "Reem Loubani",
@@ -68704,14 +68930,14 @@
    "date": "2025-02-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1982
+   "rid": 1988
   },
   {
    "n": "Jennifer Rubio",
    "date": "2025-02-05",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1579
+   "rid": 1585
   },
   {
    "n": "Wenonah Ecung",
@@ -68760,14 +68986,14 @@
    "date": "2025-02-12",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1547
+   "rid": 1553
   },
   {
    "n": "Antonio Moreno",
    "date": "2025-02-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1650
+   "rid": 1656
   },
   {
    "n": "Devin Boyd",
@@ -68788,14 +69014,14 @@
    "date": "2025-02-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1936
+   "rid": 1942
   },
   {
    "n": "Daniella Tovar",
    "date": "2025-02-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1814
+   "rid": 1820
   },
   {
    "n": "Rahel Koshy",
@@ -68809,7 +69035,7 @@
    "date": "2025-02-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2050
+   "rid": 2056
   },
   {
    "n": "Ali Saberioon",
@@ -68844,7 +69070,7 @@
    "date": "2025-02-20",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1855
+   "rid": 1861
   },
   {
    "n": "Maura Woods",
@@ -68858,14 +69084,14 @@
    "date": "2025-02-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1876
+   "rid": 1882
   },
   {
    "n": "Zoya Rahman",
    "date": "2025-02-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1624
+   "rid": 1630
   },
   {
    "n": "Hannah Hester",
@@ -68886,7 +69112,7 @@
    "date": "2025-03-01",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1839
+   "rid": 1845
   },
   {
    "n": "Alejandra Pinera ast tours",
@@ -68928,7 +69154,7 @@
    "date": "2025-03-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1792
+   "rid": 1798
   },
   {
    "n": "Julia Grace Webster",
@@ -68984,28 +69210,28 @@
    "date": "2025-03-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2103
+   "rid": 2109
   },
   {
    "n": "Kalee Cadwell",
    "date": "2025-03-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1561
+   "rid": 1567
   },
   {
    "n": "Madeline Bowers",
    "date": "2025-03-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1777
+   "rid": 1783
   },
   {
    "n": "Sarah Emerson",
    "date": "2025-03-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1733
+   "rid": 1739
   },
   {
    "n": "Mariya Fatakdawala",
@@ -69033,7 +69259,7 @@
    "date": "2025-03-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1527
+   "rid": 1533
   },
   {
    "n": "Cheree Alexander",
@@ -69068,7 +69294,7 @@
    "date": "2025-03-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1758
+   "rid": 1764
   },
   {
    "n": "Bryanna Minnieweather",
@@ -69159,7 +69385,7 @@
    "date": "2025-04-08",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1881
+   "rid": 1887
   },
   {
    "n": "Gabriella Mackenzie",
@@ -69173,14 +69399,14 @@
    "date": "2025-04-08",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2104
+   "rid": 2110
   },
   {
    "n": "Osley Herrera",
    "date": "2025-04-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1502
+   "rid": 1508
   },
   {
    "n": "Kelly-Ann Williams",
@@ -69194,7 +69420,7 @@
    "date": "2025-04-11",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 2040
+   "rid": 2046
   },
   {
    "n": "Amber Badarpura",
@@ -69229,14 +69455,14 @@
    "date": "2025-04-17",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1934
+   "rid": 1940
   },
   {
    "n": "Lauren Bilnoski",
    "date": "2025-04-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1937
+   "rid": 1943
   },
   {
    "n": "Brooke Gassiott",
@@ -69250,7 +69476,7 @@
    "date": "2025-04-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1930
+   "rid": 1936
   },
   {
    "n": "Jennifer Escobedo",
@@ -69285,14 +69511,14 @@
    "date": "2025-04-23",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1883
+   "rid": 1889
   },
   {
    "n": "Malinda Moss",
    "date": "2025-04-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1750
+   "rid": 1756
   },
   {
    "n": "Kelsie Blackburn",
@@ -69306,7 +69532,7 @@
    "date": "2025-04-25",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1964
+   "rid": 1970
   },
   {
    "n": "Kai Eshbach",
@@ -69334,14 +69560,14 @@
    "date": "2025-05-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2217
+   "rid": 2223
   },
   {
    "n": "Laura Castro",
    "date": "2025-05-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1565
+   "rid": 1571
   },
   {
    "n": "Patty Wolfe",
@@ -69355,7 +69581,7 @@
    "date": "2025-05-07",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1587
+   "rid": 1593
   },
   {
    "n": "Andrea Reid",
@@ -69369,21 +69595,21 @@
    "date": "2025-05-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1863
+   "rid": 1869
   },
   {
    "n": "Dineya Garcia",
    "date": "2025-05-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1749
+   "rid": 1755
   },
   {
    "n": "Travis Rodgers",
    "date": "2025-05-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1739
+   "rid": 1745
   },
   {
    "n": "Nancy White",
@@ -69411,28 +69637,28 @@
    "date": "2025-05-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1774
+   "rid": 1780
   },
   {
    "n": "Jana Saad",
    "date": "2025-05-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1781
+   "rid": 1787
   },
   {
    "n": "Reethika Kalidindi",
    "date": "2025-05-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1815
+   "rid": 1821
   },
   {
    "n": "Shane Quenan",
    "date": "2025-05-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1835
+   "rid": 1841
   },
   {
    "n": "Gabriella Martone",
@@ -69453,49 +69679,49 @@
    "date": "2025-05-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1643
+   "rid": 1649
   },
   {
    "n": "Maggie Morrell",
    "date": "2025-05-22",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1925
+   "rid": 1931
   },
   {
    "n": "Sheridan Guidry",
    "date": "2025-05-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1921
+   "rid": 1927
   },
   {
    "n": "Taylor Krippner",
    "date": "2025-05-22",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2038
+   "rid": 2044
   },
   {
    "n": "Brenna Fisher",
    "date": "2025-05-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2063
+   "rid": 2069
   },
   {
    "n": "Gabriel Garrido",
    "date": "2025-05-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2028
+   "rid": 2034
   },
   {
    "n": "Valentine Le",
    "date": "2025-05-23",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1832
+   "rid": 1838
   },
   {
    "n": "Meghan Mogas",
@@ -69516,14 +69742,14 @@
    "date": "2025-05-28",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1910
+   "rid": 1916
   },
   {
    "n": "Socorro Jones",
    "date": "2025-05-28",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2043
+   "rid": 2049
   },
   {
    "n": "Alozie Lozyano",
@@ -69537,14 +69763,14 @@
    "date": "2025-05-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1581
+   "rid": 1587
   },
   {
    "n": "EMily Taylor",
    "date": "2025-05-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1791
+   "rid": 1797
   },
   {
    "n": "Ismail Kassim",
@@ -69558,14 +69784,14 @@
    "date": "2025-05-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1922
+   "rid": 1928
   },
   {
    "n": "Nancy Vu",
    "date": "2025-05-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1589
+   "rid": 1595
   },
   {
    "n": "Angela Sangalang",
@@ -69621,14 +69847,14 @@
    "date": "2025-06-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1801
+   "rid": 1807
   },
   {
    "n": "Meredith Bowman",
    "date": "2025-06-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1923
+   "rid": 1929
   },
   {
    "n": "Rohi Singh",
@@ -69642,7 +69868,7 @@
    "date": "2025-06-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2082
+   "rid": 2088
   },
   {
    "n": "Jessica Traver",
@@ -69656,14 +69882,14 @@
    "date": "2025-06-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2073
+   "rid": 2079
   },
   {
    "n": "Tanner Williams",
    "date": "2025-06-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1685
+   "rid": 1691
   },
   {
    "n": "Zach Brunson",
@@ -69677,7 +69903,7 @@
    "date": "2025-06-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1838
+   "rid": 1844
   },
   {
    "n": "Dareen Zayed",
@@ -69705,7 +69931,7 @@
    "date": "2025-06-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2067
+   "rid": 2073
   },
   {
    "n": "Abigail Clemans",
@@ -69754,14 +69980,14 @@
    "date": "2025-06-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1819
+   "rid": 1825
   },
   {
    "n": "Claudia Albelo",
    "date": "2025-06-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1819
+   "rid": 1825
   },
   {
    "n": "Daniel Carmona",
@@ -69782,7 +70008,7 @@
    "date": "2025-06-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2095
+   "rid": 2101
   },
   {
    "n": "Sunny Jacob",
@@ -69845,7 +70071,7 @@
    "date": "2025-06-24",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1852
+   "rid": 1858
   },
   {
    "n": "Fox Matthews",
@@ -69873,7 +70099,7 @@
    "date": "2025-07-02",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 2029
+   "rid": 2035
   },
   {
    "n": "Shelley Juneau",
@@ -69887,7 +70113,7 @@
    "date": "2025-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1746
+   "rid": 1752
   },
   {
    "n": "Courtney Reid",
@@ -69908,21 +70134,21 @@
    "date": "2025-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1628
+   "rid": 1634
   },
   {
    "n": "Sierra Combies",
    "date": "2025-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1851
+   "rid": 1857
   },
   {
    "n": "Uyenvy Tran",
    "date": "2025-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1980
+   "rid": 1986
   },
   {
    "n": "Angelica Garcia",
@@ -69943,7 +70169,7 @@
    "date": "2025-07-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1888
+   "rid": 1894
   },
   {
    "n": "Candice Wright",
@@ -69957,7 +70183,7 @@
    "date": "2025-07-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1903
+   "rid": 1909
   },
   {
    "n": "Briana Ricks ast tours",
@@ -69978,7 +70204,7 @@
    "date": "2025-07-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1630
+   "rid": 1636
   },
   {
    "n": "Isabel Lohr",
@@ -69992,14 +70218,14 @@
    "date": "2025-07-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1953
+   "rid": 1959
   },
   {
    "n": "Tammy Schroder",
    "date": "2025-07-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2005
+   "rid": 2011
   },
   {
    "n": "ALEXIS DABNEY",
@@ -70020,7 +70246,7 @@
    "date": "2025-07-16",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1714
+   "rid": 1720
   },
   {
    "n": "Hanan Abdusemed",
@@ -70041,7 +70267,7 @@
    "date": "2025-07-19",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2270
+   "rid": 2276
   },
   {
    "n": "Andee Herrin",
@@ -70076,7 +70302,7 @@
    "date": "2025-07-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2059
+   "rid": 2065
   },
   {
    "n": "emily out apt",
@@ -70097,14 +70323,14 @@
    "date": "2025-07-25",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2016
+   "rid": 2022
   },
   {
    "n": "Reagan Klein",
    "date": "2025-07-25",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1859
+   "rid": 1865
   },
   {
    "n": "Cassidy Smith",
@@ -70132,14 +70358,14 @@
    "date": "2025-07-30",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2049
+   "rid": 2055
   },
   {
    "n": "Pooja Mehta",
    "date": "2025-07-30",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1684
+   "rid": 1690
   },
   {
    "n": "Ann Kent",
@@ -70188,7 +70414,7 @@
    "date": "2025-08-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1588
+   "rid": 1594
   },
   {
    "n": "Megan Rafful",
@@ -70258,14 +70484,14 @@
    "date": "2025-08-15",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1987
+   "rid": 1993
   },
   {
    "n": "Kelly Saad",
    "date": "2025-08-15",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2315
+   "rid": 2321
   },
   {
    "n": "Christian Pineda",
@@ -70279,21 +70505,21 @@
    "date": "2025-08-20",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1810
+   "rid": 1816
   },
   {
    "n": "Kelsey Drabek",
    "date": "2025-08-20",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1889
+   "rid": 1895
   },
   {
    "n": "Robyn Holley",
    "date": "2025-08-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2102
+   "rid": 2108
   },
   {
    "n": "Alexa Stratton",
@@ -70321,7 +70547,7 @@
    "date": "2025-08-26",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1808
+   "rid": 1814
   },
   {
    "n": "Jerill Mathew &Cristy Thomas",
@@ -70370,14 +70596,14 @@
    "date": "2025-08-28",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1893
+   "rid": 1899
   },
   {
    "n": "Alex Gould",
    "date": "2025-08-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1834
+   "rid": 1840
   },
   {
    "n": "Melissa Ramirez",
@@ -70391,7 +70617,7 @@
    "date": "2025-08-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2101
+   "rid": 2107
   },
   {
    "n": "Sandra Jojo",
@@ -70405,7 +70631,7 @@
    "date": "2025-08-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1702
+   "rid": 1708
   },
   {
    "n": "Ashley Buckmaster",
@@ -70489,7 +70715,7 @@
    "date": "2025-09-09",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1931
+   "rid": 1937
   },
   {
    "n": "grace li self guided",
@@ -70503,7 +70729,7 @@
    "date": "2025-09-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1887
+   "rid": 1893
   },
   {
    "n": "Christina Gomez",
@@ -70524,7 +70750,7 @@
    "date": "2025-09-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2146
+   "rid": 2152
   },
   {
    "n": "Katherine Jones",
@@ -70545,7 +70771,7 @@
    "date": "2025-09-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2178
+   "rid": 2184
   },
   {
    "n": "Macey Jackson",
@@ -70580,14 +70806,14 @@
    "date": "2025-09-19",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2207
+   "rid": 2213
   },
   {
    "n": "Jessica Bayer",
    "date": "2025-09-19",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1844
+   "rid": 1850
   },
   {
    "n": "Dhea Patel",
@@ -70657,35 +70883,35 @@
    "date": "2025-10-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2193
+   "rid": 2199
   },
   {
    "n": "Kaitlyn Romoser",
    "date": "2025-10-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2224
+   "rid": 2230
   },
   {
    "n": "Mason Schrade",
    "date": "2025-10-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1966
+   "rid": 1972
   },
   {
    "n": "Victoria Nguyen",
    "date": "2025-10-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2071
+   "rid": 2077
   },
   {
    "n": "Kylie Calabrese",
    "date": "2025-10-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2047
+   "rid": 2053
   },
   {
    "n": "Maria Morrales",
@@ -70706,7 +70932,7 @@
    "date": "2025-10-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1780
+   "rid": 1786
   },
   {
    "n": "Farhana Khan",
@@ -70727,14 +70953,14 @@
    "date": "2025-10-16",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2120
+   "rid": 2126
   },
   {
    "n": "Nathan Lewis",
    "date": "2025-10-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1668
+   "rid": 1674
   },
   {
    "n": "Elizabeth Caggiano",
@@ -70790,28 +71016,28 @@
    "date": "2025-10-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1755
+   "rid": 1761
   },
   {
    "n": "Jordan Barnhart",
    "date": "2025-10-24",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1973
+   "rid": 1979
   },
   {
    "n": "Sequena Tate",
    "date": "2025-10-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1957
+   "rid": 1963
   },
   {
    "n": "Kaelee Albritton",
    "date": "2025-10-28",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1193
+   "rid": 1194
   },
   {
    "n": "Katherine Courtois",
@@ -70832,14 +71058,14 @@
    "date": "2025-10-30",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1864
+   "rid": 1870
   },
   {
    "n": "Maddie LeBus",
    "date": "2025-10-30",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1856
+   "rid": 1862
   },
   {
    "n": "Anselmo Tati",
@@ -70951,14 +71177,14 @@
    "date": "2025-11-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1754
+   "rid": 1760
   },
   {
    "n": "Francesca Riviere",
    "date": "2025-11-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2269
+   "rid": 2275
   },
   {
    "n": "Nicole Adgy",
@@ -71007,21 +71233,21 @@
    "date": "2025-11-19",
    "v": "lt",
    "cal": "Emily",
-   "rid": 1775
+   "rid": 1781
   },
   {
    "n": "Hope Warren",
    "date": "2025-11-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2226
+   "rid": 2232
   },
   {
    "n": "Lisa Turboff",
    "date": "2025-11-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2234
+   "rid": 2240
   },
   {
    "n": "Tabitha Browhow",
@@ -71035,7 +71261,7 @@
    "date": "2025-11-21",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2085
+   "rid": 2091
   },
   {
    "n": "Alyssa self guided",
@@ -71063,7 +71289,7 @@
    "date": "2025-12-04",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1743
+   "rid": 1749
   },
   {
    "n": "Sourav Mohan",
@@ -71084,14 +71310,14 @@
    "date": "2025-12-05",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2417
+   "rid": 2424
   },
   {
    "n": "Omar Ellaboudy",
    "date": "2025-12-05",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1899
+   "rid": 1905
   },
   {
    "n": "Katherine Gawrick",
@@ -71105,21 +71331,21 @@
    "date": "2025-12-09",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1983
+   "rid": 1989
   },
   {
    "n": "Reecha Martis",
    "date": "2025-12-10",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1179
+   "rid": 1180
   },
   {
    "n": "Zahra Memon",
    "date": "2025-12-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2106
+   "rid": 2112
   },
   {
    "n": "Akhil Marupudi",
@@ -71175,7 +71401,7 @@
    "date": "2025-12-17",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 2400
+   "rid": 2407
   },
   {
    "n": "Meganne Money",
@@ -71203,7 +71429,7 @@
    "date": "2025-12-19",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1250
+   "rid": 1252
   },
   {
    "n": "Lili Ferrell",
@@ -71231,7 +71457,7 @@
    "date": "2025-12-22",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1978
+   "rid": 1984
   },
   {
    "n": "Arianne Aguirre",
@@ -71252,7 +71478,7 @@
    "date": "2025-12-30",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1182
+   "rid": 1183
   },
   {
    "n": "Neha Kumar",
@@ -71329,14 +71555,14 @@
    "date": "2026-01-08",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2459
+   "rid": 2469
   },
   {
    "n": "Laura Hubert",
    "date": "2026-01-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2152
+   "rid": 2158
   },
   {
    "n": "Lili self guided",
@@ -71406,7 +71632,7 @@
    "date": "2026-01-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2033
+   "rid": 2039
   },
   {
    "n": "Matt Blankenburg",
@@ -71427,14 +71653,14 @@
    "date": "2026-01-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1977
+   "rid": 1983
   },
   {
    "n": "Megan King",
    "date": "2026-01-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2260
+   "rid": 2266
   },
   {
    "n": "Sam Sprague",
@@ -71462,14 +71688,14 @@
    "date": "2026-01-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2072
+   "rid": 2078
   },
   {
    "n": "Jennifer Siller",
    "date": "2026-01-16",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1986
+   "rid": 1992
   },
   {
    "n": "Merrill Lynch",
@@ -71483,14 +71709,14 @@
    "date": "2026-01-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1959
+   "rid": 1965
   },
   {
    "n": "Brittany Alba",
    "date": "2026-01-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2090
+   "rid": 2096
   },
   {
    "n": "Greater New Orleans, Inc.",
@@ -71511,14 +71737,14 @@
    "date": "2026-01-20",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2286
+   "rid": 2292
   },
   {
    "n": "Taylor McKenzie",
    "date": "2026-01-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2163
+   "rid": 2169
   },
   {
    "n": "Alexandra Williams Perez",
@@ -71539,7 +71765,7 @@
    "date": "2026-01-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1850
+   "rid": 1856
   },
   {
    "n": "Kameron Thomas",
@@ -71553,21 +71779,21 @@
    "date": "2026-01-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2051
+   "rid": 2057
   },
   {
    "n": "Jennifer Godbold",
    "date": "2026-01-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2034
+   "rid": 2040
   },
   {
    "n": "Norton Lilly",
    "date": "2026-01-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1907
+   "rid": 1913
   },
   {
    "n": "Inaz Budhwani",
@@ -71581,7 +71807,7 @@
    "date": "2026-01-23",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1255
+   "rid": 1257
   },
   {
    "n": "Matthew Chan",
@@ -71630,7 +71856,7 @@
    "date": "2026-01-27",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2247
+   "rid": 2253
   },
   {
    "n": "Jenna Wagner",
@@ -71644,21 +71870,21 @@
    "date": "2026-01-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2177
+   "rid": 2183
   },
   {
    "n": "Kandace Turner",
    "date": "2026-01-29",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2272
+   "rid": 2278
   },
   {
    "n": "Kathryn Dzierzanowski",
    "date": "2026-01-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2166
+   "rid": 2172
   },
   {
    "n": "Hera Rehman",
@@ -71672,7 +71898,7 @@
    "date": "2026-01-30",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1230
+   "rid": 1232
   },
   {
    "n": "Tyler Cooper",
@@ -71714,7 +71940,7 @@
    "date": "2026-02-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2279
+   "rid": 2285
   },
   {
    "n": "Courtney Morris",
@@ -71749,21 +71975,21 @@
    "date": "2026-02-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2239
+   "rid": 2245
   },
   {
    "n": "Gracelyn Keener",
    "date": "2026-02-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2377
+   "rid": 2383
   },
   {
    "n": "Jessica Little",
    "date": "2026-02-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2100
+   "rid": 2106
   },
   {
    "n": "Francesca Pepiton",
@@ -71777,7 +72003,7 @@
    "date": "2026-02-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2274
+   "rid": 2280
   },
   {
    "n": "United Against Human Trafficking",
@@ -71812,14 +72038,14 @@
    "date": "2026-02-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2169
+   "rid": 2175
   },
   {
    "n": "Marissa Tulio",
    "date": "2026-02-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2304
+   "rid": 2310
   },
   {
    "n": "Shahid Hemani",
@@ -71847,7 +72073,7 @@
    "date": "2026-02-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2276
+   "rid": 2282
   },
   {
    "n": "Carian Parker",
@@ -71903,7 +72129,7 @@
    "date": "2026-02-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2317
+   "rid": 2323
   },
   {
    "n": "Nancy Almodovar",
@@ -71917,14 +72143,14 @@
    "date": "2026-02-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2182
+   "rid": 2188
   },
   {
    "n": "Sarah Jeffries",
    "date": "2026-02-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2289
+   "rid": 2295
   },
   {
    "n": "Sherihan Mounir",
@@ -71980,7 +72206,7 @@
    "date": "2026-02-27",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2086
+   "rid": 2092
   },
   {
    "n": "Callie Smith",
@@ -71994,7 +72220,7 @@
    "date": "2026-02-27",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1870
+   "rid": 1876
   },
   {
    "n": "Diana & Nico",
@@ -72029,7 +72255,7 @@
    "date": "2026-03-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1840
+   "rid": 1846
   },
   {
    "n": "Kate Bockholt",
@@ -72057,7 +72283,7 @@
    "date": "2026-03-06",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1183
+   "rid": 1184
   },
   {
    "n": "Sarah Hardin",
@@ -72078,14 +72304,14 @@
    "date": "2026-03-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2205
+   "rid": 2211
   },
   {
    "n": "Jasmeeta Singh",
    "date": "2026-03-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2060
+   "rid": 2066
   },
   {
    "n": "Joseph Douchette",
@@ -72120,7 +72346,7 @@
    "date": "2026-03-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2219
+   "rid": 2225
   },
   {
    "n": "Rachael Osborn",
@@ -72134,7 +72360,7 @@
    "date": "2026-03-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2114
+   "rid": 2120
   },
   {
    "n": "Elizabeth Hernandez",
@@ -72169,7 +72395,7 @@
    "date": "2026-03-13",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1244
+   "rid": 1246
   },
   {
    "n": "Glory Nneka Okafor, Esq",
@@ -72239,7 +72465,7 @@
    "date": "2026-03-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2165
+   "rid": 2171
   },
   {
    "n": "Danielle Cooper",
@@ -72309,21 +72535,21 @@
    "date": "2026-03-27",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2292
+   "rid": 2298
   },
   {
    "n": "Robert Cortez",
    "date": "2026-03-27",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2221
+   "rid": 2227
   },
   {
    "n": "Tammy Nguyen",
    "date": "2026-03-27",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1217
+   "rid": 1219
   },
   {
    "n": "Emanuel Pesqueira",
@@ -72365,7 +72591,7 @@
    "date": "2026-04-01",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2375
+   "rid": 2381
   },
   {
    "n": "Sapana Patel",
@@ -72379,14 +72605,14 @@
    "date": "2026-04-01",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1975
+   "rid": 1981
   },
   {
    "n": "Bindu Kalra",
    "date": "2026-04-02",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 2389
+   "rid": 2395
   },
   {
    "n": "Brianna Allen",
@@ -72400,7 +72626,7 @@
    "date": "2026-04-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2089
+   "rid": 2095
   },
   {
    "n": "Jordan Jackson",
@@ -72414,7 +72640,7 @@
    "date": "2026-04-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2323
+   "rid": 2329
   },
   {
    "n": "Frostwood School",
@@ -72449,7 +72675,7 @@
    "date": "2026-04-08",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1229
+   "rid": 1231
   },
   {
    "n": "David Li",
@@ -72477,7 +72703,7 @@
    "date": "2026-04-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2294
+   "rid": 2300
   },
   {
    "n": "Michelle Alvarez",
@@ -72498,7 +72724,7 @@
    "date": "2026-04-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2206
+   "rid": 2212
   },
   {
    "n": "Serenity Hill",
@@ -72512,7 +72738,7 @@
    "date": "2026-04-15",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1206
+   "rid": 1209
   },
   {
    "n": "Mishell khan",
@@ -72526,7 +72752,7 @@
    "date": "2026-04-17",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2403
+   "rid": 2410
   },
   {
    "n": "Aaron Miller",
@@ -72547,14 +72773,14 @@
    "date": "2026-04-22",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 2300
+   "rid": 2306
   },
   {
    "n": "Amy Brown",
    "date": "2026-04-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2283
+   "rid": 2289
   },
   {
    "n": "Julie Leon",
@@ -72568,14 +72794,14 @@
    "date": "2026-04-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2172
+   "rid": 2178
   },
   {
    "n": "Monica Marcos",
    "date": "2026-04-23",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1245
+   "rid": 1247
   },
   {
    "n": "NO CALL NO SHOW Saddiqa Akhtar",
@@ -72610,14 +72836,14 @@
    "date": "2026-04-28",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1209
+   "rid": 1212
   },
   {
    "n": "Nikki Stewart",
    "date": "2026-04-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1951
+   "rid": 1957
   },
   {
    "n": "Sarah Remaker",
@@ -72659,7 +72885,7 @@
    "date": "2026-05-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2462
+   "rid": 2472
   },
   {
    "n": "Erin Dooley",
@@ -72673,7 +72899,7 @@
    "date": "2026-05-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2241
+   "rid": 2247
   },
   {
    "n": "Briana Balderas",
@@ -72757,14 +72983,14 @@
    "date": "2026-05-13",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2192
+   "rid": 2198
   },
   {
    "n": "Paige Pechukas",
    "date": "2026-05-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1967
+   "rid": 1973
   },
   {
    "n": "Andrea Morgan",
@@ -72799,14 +73025,14 @@
    "date": "2026-05-21",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2295
+   "rid": 2301
   },
   {
    "n": "Madelin Guerrero",
    "date": "2026-05-21",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2311
+   "rid": 2317
   },
   {
    "n": "Maelann O'Bier",
@@ -72827,14 +73053,14 @@
    "date": "2026-05-22",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2296
+   "rid": 2302
   },
   {
    "n": "Jamie McPhail",
    "date": "2026-05-22",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2326
+   "rid": 2332
   },
   {
    "n": "Susan G Koman",
@@ -72855,7 +73081,7 @@
    "date": "2026-06-02",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1202
+   "rid": 1204
   },
   {
    "n": "Zarish Alam",
@@ -72883,7 +73109,7 @@
    "date": "2026-06-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2361
+   "rid": 2367
   },
   {
    "n": "Shern Peters",
@@ -72925,21 +73151,21 @@
    "date": "2026-06-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2379
+   "rid": 2385
   },
   {
    "n": "JJ O'dell",
    "date": "2026-06-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2374
+   "rid": 2380
   },
   {
    "n": "Nisha & Anas",
    "date": "2026-06-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2025
+   "rid": 2031
   },
   {
    "n": "Stratford High School",
@@ -72974,14 +73200,14 @@
    "date": "2026-06-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2445
+   "rid": 2454
   },
   {
    "n": "Hillary McKenzie",
    "date": "2026-06-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2237
+   "rid": 2243
   },
   {
    "n": "Shirpa Agrawal",
@@ -73009,14 +73235,14 @@
    "date": "2026-06-16",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1215
+   "rid": 1217
   },
   {
    "n": "Coraline Wheeler",
    "date": "2026-06-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2115
+   "rid": 2121
   },
   {
    "n": "Jessica Williams",
@@ -73051,28 +73277,28 @@
    "date": "2026-06-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2395
+   "rid": 2401
   },
   {
    "n": "Cait Ruske",
    "date": "2026-06-19",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1194
+   "rid": 1195
   },
   {
    "n": "Kenady Cooley",
    "date": "2026-06-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2301
+   "rid": 2307
   },
   {
    "n": "Shannon O'Brien",
    "date": "2026-06-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2352
+   "rid": 2358
   },
   {
    "n": "Lennox Trehern",
@@ -73114,14 +73340,14 @@
    "date": "2026-06-25",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2384
+   "rid": 2390
   },
   {
    "n": "Jessi West",
    "date": "2026-06-25",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2197
+   "rid": 2203
   },
   {
    "n": "Celena Spiegelhauer",
@@ -73135,7 +73361,7 @@
    "date": "2026-06-26",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1195
+   "rid": 1197
   },
   {
    "n": "Tyler Borrego",
@@ -73149,7 +73375,7 @@
    "date": "2026-06-30",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1286
+   "rid": 1291
   },
   {
    "n": "Mireo latham",
@@ -73170,7 +73396,7 @@
    "date": "2026-07-02",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2155
+   "rid": 2161
   },
   {
    "n": "Sonya Baptiste",
@@ -73184,35 +73410,35 @@
    "date": "2026-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2396
+   "rid": 2402
   },
   {
    "n": "Evi Dewey",
    "date": "2026-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2414
+   "rid": 2421
   },
   {
    "n": "Kaitlyn Futschik",
    "date": "2026-07-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2331
+   "rid": 2337
   },
   {
    "n": "Lauren Ehly +",
    "date": "2026-07-03",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2407
+   "rid": 2414
   },
   {
    "n": "Taryl Toepperwein",
    "date": "2026-07-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2327
+   "rid": 2333
   },
   {
    "n": "Hannah Crawford Late",
@@ -73233,14 +73459,14 @@
    "date": "2026-07-08",
    "v": "lt",
    "cal": "Addie",
-   "rid": 1279
+   "rid": 1284
   },
   {
    "n": "Sophia Harris",
    "date": "2026-07-08",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2372
+   "rid": 2378
   },
   {
    "n": "Alexis Keys",
@@ -73254,14 +73480,14 @@
    "date": "2026-07-15",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2321
+   "rid": 2327
   },
   {
    "n": "Escarle Silva",
    "date": "2026-07-15",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2015
+   "rid": 2021
   },
   {
    "n": "Mari Madhira",
@@ -73282,7 +73508,7 @@
    "date": "2026-07-20",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1236
+   "rid": 1238
   },
   {
    "n": "Genice Massey",
@@ -73317,7 +73543,7 @@
    "date": "2026-07-24",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2284
+   "rid": 2290
   },
   {
    "n": "Linh Nguyen",
@@ -73338,7 +73564,7 @@
    "date": "2026-07-28",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1283
+   "rid": 1288
   },
   {
    "n": "Roshni Patel \\\\",
@@ -73359,7 +73585,7 @@
    "date": "2026-07-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2297
+   "rid": 2303
   },
   {
    "n": "Megan Callahan",
@@ -73380,28 +73606,28 @@
    "date": "2026-07-29",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 2257
+   "rid": 2263
   },
   {
    "n": "Julia Stone",
    "date": "2026-08-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2380
+   "rid": 2386
   },
   {
    "n": "Shelby Hawkins",
    "date": "2026-08-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2409
+   "rid": 2416
   },
   {
    "n": "Emma Allen",
    "date": "2026-08-04",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1185
+   "rid": 1186
   },
   {
    "n": "Julie Gan",
@@ -73415,14 +73641,14 @@
    "date": "2026-08-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2052
+   "rid": 2058
   },
   {
    "n": "Ashton Gilliard",
    "date": "2026-08-05",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2255
+   "rid": 2261
   },
   {
    "n": "Monica Ruiz",
@@ -73436,7 +73662,7 @@
    "date": "2026-08-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2336
+   "rid": 2342
   },
   {
    "n": "Rachel Wohleb",
@@ -73471,7 +73697,7 @@
    "date": "2026-08-07",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1211
+   "rid": 1214
   },
   {
    "n": "Judi Halaweh",
@@ -73492,21 +73718,21 @@
    "date": "2026-08-10",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 2373
+   "rid": 2379
   },
   {
    "n": "Jake Gutierrez",
    "date": "2026-08-12",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1282
+   "rid": 1287
   },
   {
    "n": "Kiss Events Wedding Client",
    "date": "2026-08-12",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2347
+   "rid": 2353
   },
   {
    "n": "Peace Adenekan",
@@ -73527,14 +73753,14 @@
    "date": "2026-08-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2439
+   "rid": 2448
   },
   {
    "n": "Michelle Henry",
    "date": "2026-08-13",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2342
+   "rid": 2348
   },
   {
    "n": "Rachel Howard",
@@ -73569,42 +73795,42 @@
    "date": "2026-08-18",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 2353
+   "rid": 2359
   },
   {
    "n": "Raelee Wilkins",
    "date": "2026-08-18",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1228
+   "rid": 1230
   },
   {
    "n": "University of Houston",
    "date": "2026-08-18",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1197
+   "rid": 1199
   },
   {
    "n": "Norjelly Herrera",
    "date": "2026-08-19",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2046
+   "rid": 2052
   },
   {
    "n": "Colene Albert-Philips",
    "date": "2026-08-20",
    "v": "lt",
    "cal": "Emily",
-   "rid": 2145
+   "rid": 2151
   },
   {
    "n": "Jessica Sanchez",
    "date": "2026-08-20",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2428
+   "rid": 2436
   },
   {
    "n": "Michelle Shattuck",
@@ -73632,7 +73858,7 @@
    "date": "2026-08-21",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2442
+   "rid": 2451
   },
   {
    "n": "Sarah & Anthony DiBiase",
@@ -73646,14 +73872,14 @@
    "date": "2026-08-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2244
+   "rid": 2250
   },
   {
    "n": "Zain Madhani",
    "date": "2026-08-24",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2200
+   "rid": 2206
   },
   {
    "n": "Christopher Jordan",
@@ -73674,14 +73900,14 @@
    "date": "2026-08-25",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1246
+   "rid": 1248
   },
   {
    "n": "Paige Barrow",
    "date": "2026-08-25",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1227
+   "rid": 1229
   },
   {
    "n": "Timeless Rose Events Client",
@@ -73709,7 +73935,7 @@
    "date": "2026-08-26",
    "v": "lt",
    "cal": "Emily",
-   "rid": 2391
+   "rid": 2397
   },
   {
    "n": "Tara Cava",
@@ -73730,35 +73956,35 @@
    "date": "2026-08-27",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1252
+   "rid": 1254
   },
   {
    "n": "Briana Cooke",
    "date": "2026-08-27",
    "v": "lt",
    "cal": "Emily",
-   "rid": 2008
+   "rid": 2014
   },
   {
    "n": "Ellecia Centeno",
    "date": "2026-08-27",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 1224
+   "rid": 1226
   },
   {
    "n": "Macie Hutto",
    "date": "2026-08-27",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2281
+   "rid": 2287
   },
   {
    "n": "Morgan Williams",
    "date": "2026-08-27",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1216
+   "rid": 1218
   },
   {
    "n": "Self Guieded Chris Normandeau",
@@ -73772,7 +73998,7 @@
    "date": "2026-08-31",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2430
+   "rid": 2439
   },
   {
    "n": "Alexis Geppner",
@@ -73786,7 +74012,7 @@
    "date": "2026-08-31",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1266
+   "rid": 1269
   },
   {
    "n": "Meagan Kerr",
@@ -73814,7 +74040,7 @@
    "date": "2026-09-01",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2440
+   "rid": 2449
   },
   {
    "n": "Alex Iverson",
@@ -73835,7 +74061,7 @@
    "date": "2026-09-02",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2201
+   "rid": 2207
   },
   {
    "n": "Tamisha Harris",
@@ -73856,7 +74082,7 @@
    "date": "2026-09-03",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1292
+   "rid": 1298
   },
   {
    "n": "Sarah Teibel Client",
@@ -73870,7 +74096,7 @@
    "date": "2026-09-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2334
+   "rid": 2340
   },
   {
    "n": "Emefa Arnaout",
@@ -73884,7 +74110,7 @@
    "date": "2026-09-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2408
+   "rid": 2415
   },
   {
    "n": "Kathryn Hamilton",
@@ -73898,7 +74124,7 @@
    "date": "2026-09-08",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2461
+   "rid": 2471
   },
   {
    "n": "Francoise Le",
@@ -73912,14 +74138,14 @@
    "date": "2026-09-08",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2358
+   "rid": 2364
   },
   {
    "n": "Kayla Schulz",
    "date": "2026-09-08",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1203
+   "rid": 1205
   },
   {
    "n": "Adam Pye",
@@ -73940,7 +74166,7 @@
    "date": "2026-09-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2181
+   "rid": 2187
   },
   {
    "n": "Carnegie Vanguard",
@@ -73961,7 +74187,7 @@
    "date": "2026-09-11",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2460
+   "rid": 2470
   },
   {
    "n": "Christine Hobbs",
@@ -73975,7 +74201,7 @@
    "date": "2026-09-11",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2446
+   "rid": 2455
   },
   {
    "n": "Mary Sirrieh",
@@ -73989,21 +74215,21 @@
    "date": "2026-09-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2245
+   "rid": 2251
   },
   {
    "n": "Rhonda Kemp",
    "date": "2026-09-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2332
+   "rid": 2338
   },
   {
    "n": "Teresita Trevino",
    "date": "2026-09-14",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2329
+   "rid": 2335
   },
   {
    "n": "Richa Vyas",
@@ -74024,7 +74250,7 @@
    "date": "2026-09-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2354
+   "rid": 2360
   },
   {
    "n": "Stephen Wong + Sofia Corella",
@@ -74045,7 +74271,7 @@
    "date": "2026-09-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2402
+   "rid": 2409
   },
   {
    "n": "Nadia Menouar",
@@ -74066,14 +74292,14 @@
    "date": "2026-09-18",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2412
+   "rid": 2419
   },
   {
    "n": "Atallah \u201cLulu\u201d",
    "date": "2026-09-22",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1293
+   "rid": 1299
   },
   {
    "n": "Megan Oliver",
@@ -74101,7 +74327,7 @@
    "date": "2026-09-24",
    "v": "astorian",
    "cal": "Addie/Courtney",
-   "rid": 1214
+   "rid": 1216
   },
   {
    "n": "Brenda Deleon",
@@ -74115,7 +74341,7 @@
    "date": "2026-09-24",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1263
+   "rid": 1266
   },
   {
    "n": "Katie Richards",
@@ -74157,7 +74383,7 @@
    "date": "2026-09-25",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1251
+   "rid": 1253
   },
   {
    "n": "Agaphe Dawson",
@@ -74185,7 +74411,7 @@
    "date": "2026-09-28",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1198
+   "rid": 1200
   },
   {
    "n": "Rose S Chalil",
@@ -74199,7 +74425,7 @@
    "date": "2026-09-29",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1253
+   "rid": 1255
   },
   {
    "n": "Nicole Postolos",
@@ -74213,14 +74439,14 @@
    "date": "2026-09-30",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1262
+   "rid": 1264
   },
   {
    "n": "Manuel & Divya",
    "date": "2026-09-30",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2438
+   "rid": 2447
   },
   {
    "n": "Natalie Tolzman",
@@ -74234,7 +74460,7 @@
    "date": "2026-10-02",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1265
+   "rid": 1268
   },
   {
    "n": "Rohan Agnihotri",
@@ -74248,7 +74474,7 @@
    "date": "2026-10-03",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1225
+   "rid": 1227
   },
   {
    "n": "Tehreem Sadiq",
@@ -74262,14 +74488,14 @@
    "date": "2026-10-05",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1249
+   "rid": 1251
   },
   {
    "n": "Alvaro Montelongo Jr",
    "date": "2026-10-06",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2433
+   "rid": 2442
   },
   {
    "n": "Ariyana Nathoo",
@@ -74283,7 +74509,7 @@
    "date": "2026-10-06",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2443
+   "rid": 2452
   },
   {
    "n": "Stratford HS",
@@ -74304,14 +74530,14 @@
    "date": "2026-10-07",
    "v": "astorian",
    "cal": "Courtney/Mallory",
-   "rid": 2422
+   "rid": 2429
   },
   {
    "n": "Isabel Orozco",
    "date": "2026-10-07",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2421
+   "rid": 2428
   },
   {
    "n": "Kimberly Proudfoot",
@@ -74353,14 +74579,14 @@
    "date": "2026-10-09",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1264
+   "rid": 1267
   },
   {
    "n": "Basha Landry",
    "date": "2026-10-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2463
+   "rid": 2473
   },
   {
    "n": "Cynthia Molina",
@@ -74374,14 +74600,14 @@
    "date": "2026-10-09",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1290
+   "rid": 1295
   },
   {
    "n": "Nichole Frerking",
    "date": "2026-10-09",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1201
+   "rid": 1203
   },
   {
    "n": "Ren Lauricella",
@@ -74395,14 +74621,14 @@
    "date": "2026-10-09",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2376
+   "rid": 2382
   },
   {
    "n": "Doyin Fash",
    "date": "2026-10-10",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2118
+   "rid": 2124
   },
   {
    "n": "Hadi Khan",
@@ -74416,14 +74642,14 @@
    "date": "2026-10-12",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2235
+   "rid": 2241
   },
   {
    "n": "James Mcilwain",
    "date": "2026-10-12",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1269
+   "rid": 1272
   },
   {
    "n": "Sarah Jenkins",
@@ -74437,7 +74663,7 @@
    "date": "2026-10-13",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1285
+   "rid": 1290
   },
   {
    "n": "Huma Jeddy",
@@ -74451,35 +74677,35 @@
    "date": "2026-10-13",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1281
+   "rid": 1286
   },
   {
    "n": "Marcia Lakas",
    "date": "2026-10-13",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1235
+   "rid": 1237
   },
   {
    "n": "Nain Ramzanali",
    "date": "2026-10-13",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1208
+   "rid": 1211
   },
   {
    "n": "Amber Diaz",
    "date": "2026-10-14",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2262
+   "rid": 2268
   },
   {
    "n": "Constance White",
    "date": "2026-10-14",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1180
+   "rid": 1181
   },
   {
    "n": "Nikini K Jayasena",
@@ -74493,21 +74719,21 @@
    "date": "2026-10-15",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1191
+   "rid": 1192
   },
   {
    "n": "Michael Akwari",
    "date": "2026-10-15",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2383
+   "rid": 2389
   },
   {
    "n": "Ruth Villatoro",
    "date": "2026-10-15",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2346
+   "rid": 2352
   },
   {
    "n": "Catherine Marsalia",
@@ -74521,14 +74747,14 @@
    "date": "2026-10-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2415
+   "rid": 2422
   },
   {
    "n": "Julie Marin",
    "date": "2026-10-17",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2419
+   "rid": 2426
   },
   {
    "n": "Kanedria Bell",
@@ -74556,7 +74782,7 @@
    "date": "2026-10-19",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1296
+   "rid": 1302
   },
   {
    "n": "Nancy Mai",
@@ -74570,14 +74796,14 @@
    "date": "2026-10-19",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1231
+   "rid": 1233
   },
   {
    "n": "Zoe McCray",
    "date": "2026-10-20",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2397
+   "rid": 2403
   },
   {
    "n": "Celeste Delgado",
@@ -74598,7 +74824,7 @@
    "date": "2026-10-21",
    "v": "lt",
    "cal": "Courtney/Mallory",
-   "rid": 2362
+   "rid": 2368
   },
   {
    "n": "Marilyn Cannon",
@@ -74612,7 +74838,7 @@
    "date": "2026-10-21",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1242
+   "rid": 1244
   },
   {
    "n": "Katie Augenstein",
@@ -74661,7 +74887,7 @@
    "date": "2026-10-26",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2110
+   "rid": 2116
   },
   {
    "n": "Suresh Chari",
@@ -74682,7 +74908,7 @@
    "date": "2026-10-27",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1204
+   "rid": 1206
   },
   {
    "n": "Laurel York",
@@ -74710,7 +74936,7 @@
    "date": "2026-10-29",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2228
+   "rid": 2234
   },
   {
    "n": "Kent Alan Schaffer",
@@ -74724,21 +74950,21 @@
    "date": "2026-10-30",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1276
+   "rid": 1279
   },
   {
    "n": "Jennifer Morales",
    "date": "2026-11-01",
    "v": "lt",
    "cal": "Emily",
-   "rid": 2216
+   "rid": 2222
   },
   {
    "n": "Danitra Key",
    "date": "2026-11-02",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1254
+   "rid": 1256
   },
   {
    "n": "Four seasons",
@@ -74780,14 +75006,14 @@
    "date": "2026-11-04",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 2314
+   "rid": 2320
   },
   {
    "n": "Shea Morris",
    "date": "2026-11-04",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1288
+   "rid": 1293
   },
   {
    "n": "Tamika Martin",
@@ -74843,28 +75069,28 @@
    "date": "2026-11-06",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2423
+   "rid": 2430
   },
   {
    "n": "Brittany Cherry",
    "date": "2026-11-07",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1219
+   "rid": 1221
   },
   {
    "n": "Ryne Tesoro",
    "date": "2026-11-07",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1207
+   "rid": 1210
   },
   {
    "n": "Samantha Meyer",
    "date": "2026-11-07",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2449
+   "rid": 2458
   },
   {
    "n": "Rahil Bahrami",
@@ -74878,7 +75104,7 @@
    "date": "2026-11-09",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1192
+   "rid": 1193
   },
   {
    "n": "court in",
@@ -74906,35 +75132,35 @@
    "date": "2026-11-10",
    "v": "lt",
    "cal": "Emily",
-   "rid": 2125
+   "rid": 2131
   },
   {
    "n": "Raquel Weisfeld",
    "date": "2026-11-10",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2359
+   "rid": 2365
   },
   {
    "n": "April Cargill",
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2368
+   "rid": 2374
   },
   {
    "n": "Chibuzo Onwuzurukie",
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2355
+   "rid": 2361
   },
   {
    "n": "Julio Torres",
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2363
+   "rid": 2369
   },
   {
    "n": "Ladoris Galbert",
@@ -74948,21 +75174,21 @@
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2263
+   "rid": 2269
   },
   {
    "n": "Shani Davis",
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2291
+   "rid": 2297
   },
   {
    "n": "Sheryl Fish",
    "date": "2026-11-11",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2220
+   "rid": 2226
   },
   {
    "n": "Edward Finger",
@@ -74983,28 +75209,28 @@
    "date": "2026-11-12",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1221
+   "rid": 1223
   },
   {
    "n": "Meshia Eagleton",
    "date": "2026-11-12",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1291
+   "rid": 1297
   },
   {
    "n": "Tomeshia Eagleton",
    "date": "2026-11-12",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2457
+   "rid": 2467
   },
   {
    "n": "Tonya Tellepsen",
    "date": "2026-11-12",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2406
+   "rid": 2413
   },
   {
    "n": "Christian Levesque",
@@ -75032,14 +75258,14 @@
    "date": "2026-11-18",
    "v": "astorian",
    "cal": "Addie/Mallory",
-   "rid": 2345
+   "rid": 2351
   },
   {
    "n": "Anna Derzapf",
    "date": "2026-11-18",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1184
+   "rid": 1185
   },
   {
    "n": "Tiffany Onyeugo",
@@ -75053,7 +75279,7 @@
    "date": "2026-11-19",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2349
+   "rid": 2355
   },
   {
    "n": "Jennifer Thomas",
@@ -75074,14 +75300,14 @@
    "date": "2026-11-19",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2312
+   "rid": 2318
   },
   {
    "n": "Austin Bruno",
    "date": "2026-11-20",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2343
+   "rid": 2349
   },
   {
    "n": "Carolyn Gaw",
@@ -75123,21 +75349,21 @@
    "date": "2026-11-23",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1280
+   "rid": 1285
   },
   {
    "n": "Sally Turner",
    "date": "2026-11-23",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1272
+   "rid": 1275
   },
   {
    "n": "Anna Mittra",
    "date": "2026-11-24",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2387
+   "rid": 2393
   },
   {
    "n": "Ireon Weaver",
@@ -75151,7 +75377,7 @@
    "date": "2026-11-24",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2436
+   "rid": 2445
   },
   {
    "n": "Zahir Amin",
@@ -75172,7 +75398,7 @@
    "date": "2026-11-25",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2431
+   "rid": 2440
   },
   {
    "n": "Valencia Cardenas",
@@ -75193,7 +75419,7 @@
    "date": "2026-11-28",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1261
+   "rid": 1263
   },
   {
    "n": "Yolanda Caceres De Ramos",
@@ -75228,7 +75454,7 @@
    "date": "2026-11-30",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1241
+   "rid": 1243
   },
   {
    "n": "Caitlin Walsh",
@@ -75256,7 +75482,7 @@
    "date": "2026-12-02",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2458
+   "rid": 2468
   },
   {
    "n": "court out- saturday",
@@ -75277,42 +75503,42 @@
    "date": "2026-12-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2208
+   "rid": 2214
   },
   {
    "n": "Kristiana McLarty",
    "date": "2026-12-03",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2452
+   "rid": 2461
   },
   {
    "n": "Beth McCorkell",
    "date": "2026-12-04",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1212
+   "rid": 1208
   },
   {
    "n": "Jackie Xu",
    "date": "2026-12-04",
    "v": "lt",
    "cal": "Addie/Mallory",
-   "rid": 2399
+   "rid": 2406
   },
   {
    "n": "Marla Fortner",
    "date": "2026-12-04",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2401
+   "rid": 2408
   },
   {
    "n": "Nicole Daglis",
    "date": "2026-12-04",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2416
+   "rid": 2423
   },
   {
    "n": "Brion Brown",
@@ -75347,7 +75573,7 @@
    "date": "2026-12-07",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2356
+   "rid": 2362
   },
   {
    "n": "court wfh/out- Sat & sun tours",
@@ -75361,7 +75587,7 @@
    "date": "2026-12-07",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2453
+   "rid": 2462
   },
   {
    "n": "Alan Roman",
@@ -75396,7 +75622,7 @@
    "date": "2026-12-09",
    "v": "lt",
    "cal": "Courtney",
-   "rid": 2348
+   "rid": 2354
   },
   {
    "n": "Rose Alemi",
@@ -75417,7 +75643,7 @@
    "date": "2026-12-10",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1273
+   "rid": 1276
   },
   {
    "n": "Troy Simmons",
@@ -75431,7 +75657,7 @@
    "date": "2026-12-11",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1181
+   "rid": 1182
   },
   {
    "n": "Nancy Raj",
@@ -75445,35 +75671,35 @@
    "date": "2026-12-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2450
+   "rid": 2459
   },
   {
    "n": "Roba Abousaway",
    "date": "2026-12-11",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2441
+   "rid": 2450
   },
   {
    "n": "Seniyah Khan",
    "date": "2026-12-11",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": null
+   "rid": 1265
   },
   {
    "n": "Yuliana Guajardo",
    "date": "2026-12-11",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2427
+   "rid": 2435
   },
   {
    "n": "Richae Davis",
    "date": "2026-12-12",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1298
+   "rid": 1304
   },
   {
    "n": "Tressa Cain",
@@ -75487,14 +75713,14 @@
    "date": "2026-12-14",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1220
+   "rid": 1222
   },
   {
    "n": "Leila Noorbaksh",
    "date": "2026-12-14",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1213
+   "rid": 1215
   },
   {
    "n": "Lena Serhan",
@@ -75536,42 +75762,42 @@
    "date": "2026-12-15",
    "v": "astorian",
    "cal": "Mallory",
-   "rid": 1287
+   "rid": 1292
   },
   {
    "n": "Erika Turcios",
    "date": "2026-12-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2456
+   "rid": 2466
   },
   {
    "n": "Jesse Jia",
    "date": "2026-12-16",
    "v": "lt",
    "cal": "Mallory",
-   "rid": 2364
+   "rid": 2370
   },
   {
    "n": "Patricia Nageeb",
    "date": "2026-12-16",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2465
+   "rid": 2475
   },
   {
    "n": "Kimber Williams",
    "date": "2026-12-17",
    "v": "astorian",
    "cal": "Courtney",
-   "rid": 1243
+   "rid": 1245
   },
   {
    "n": "Lindsey Master",
    "date": "2026-12-17",
    "v": "astorian",
    "cal": "Addie",
-   "rid": 1259
+   "rid": 1261
   },
   {
    "n": "Sara Jurewicz",
@@ -75585,14 +75811,14 @@
    "date": "2026-12-18",
    "v": "lt",
    "cal": "Courtney",
-   "rid": null
+   "rid": 1178
   },
   {
    "n": "Amanda Taylor & Jordan Williams",
    "date": "2026-12-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2451
+   "rid": 2460
   },
   {
    "n": "Ellie He",
@@ -75613,7 +75839,7 @@
    "date": "2026-12-18",
    "v": "lt",
    "cal": "Addie",
-   "rid": 2434
+   "rid": 2443
   },
   {
    "n": "Meghan w/ Belle Events, clients Katarina + Michael",
@@ -75627,7 +75853,70 @@
    "date": "2026-12-19",
    "v": "lt",
    "cal": "Courtney",
+   "rid": 2463
+  },
+  {
+   "n": "Ashtyn Alexander",
+   "date": "2026-12-21",
+   "v": "astorian",
+   "cal": "Courtney",
    "rid": null
+  },
+  {
+   "n": "Farris Rafique",
+   "date": "2026-12-21",
+   "v": "astorian",
+   "cal": "Courtney",
+   "rid": 1196
+  },
+  {
+   "n": "Jack Bosco",
+   "date": "2026-12-21",
+   "v": "astorian",
+   "cal": "Courtney",
+   "rid": 1282
+  },
+  {
+   "n": "Jacob Estrada",
+   "date": "2026-12-21",
+   "v": "astorian",
+   "cal": "Courtney",
+   "rid": null
+  },
+  {
+   "n": "Lexi Trauber",
+   "date": "2026-12-21",
+   "v": "lt",
+   "cal": "Mallory",
+   "rid": null
+  },
+  {
+   "n": "Theresa Bannis",
+   "date": "2026-12-21",
+   "v": "lt",
+   "cal": "Mallory",
+   "rid": 2438
+  },
+  {
+   "n": "Christine Nguyen",
+   "date": "2026-12-22",
+   "v": "astorian",
+   "cal": "Mallory",
+   "rid": 1281
+  },
+  {
+   "n": "Jade Estrada",
+   "date": "2026-12-22",
+   "v": "astorian",
+   "cal": "Mallory",
+   "rid": null
+  },
+  {
+   "n": "Tyler Donovan",
+   "date": "2026-12-22",
+   "v": "astorian",
+   "cal": "Mallory",
+   "rid": 1296
   }
  ],
  "tours": {
@@ -75835,24 +76124,24 @@
     }
    },
    "2026": {
-    "tours": 311,
-    "estimates": 166,
+    "tours": 318,
+    "estimates": 171,
     "contracts": 28,
-    "signed": 20,
-    "open_prospect": 25,
-    "open_tentative": 6,
-    "lost": 115,
-    "no_estimate": 145,
-    "with_lead": 210,
+    "signed": 23,
+    "open_prospect": 29,
+    "open_tentative": 3,
+    "lost": 116,
+    "no_estimate": 147,
+    "with_lead": 217,
     "time": {
      "lead_to_tour": {
-      "n": 210,
-      "med": 9.0,
-      "p75": 16.0
+      "n": 217,
+      "med": 9,
+      "p75": 17.0
      },
      "tour_to_est": {
-      "n": 153,
-      "med": 0,
+      "n": 158,
+      "med": 0.0,
       "p75": 2.0
      },
      "tour_to_contract": {
@@ -75861,9 +76150,9 @@
       "p75": 36.8
      },
      "tour_to_signed": {
-      "n": 20,
-      "med": 25.5,
-      "p75": 48.0
+      "n": 23,
+      "med": 24,
+      "p75": 49.0
      }
     },
     "by_cal": {
@@ -75901,25 +76190,25 @@
       }
      },
      "courtney": {
-      "tours": 130,
-      "estimates": 65,
+      "tours": 134,
+      "estimates": 68,
       "contracts": 13,
-      "signed": 9,
-      "open_prospect": 7,
-      "open_tentative": 3,
-      "lost": 46,
-      "no_estimate": 65,
-      "with_lead": 86,
+      "signed": 10,
+      "open_prospect": 9,
+      "open_tentative": 2,
+      "lost": 47,
+      "no_estimate": 66,
+      "with_lead": 90,
       "time": {
        "lead_to_tour": {
-        "n": 86,
+        "n": 90,
         "med": 9.0,
-        "p75": 13.0
+        "p75": 13.8
        },
        "tour_to_est": {
-        "n": 59,
-        "med": 1,
-        "p75": 2.5
+        "n": 62,
+        "med": 1.0,
+        "p75": 2.8
        },
        "tour_to_contract": {
         "n": 13,
@@ -75927,33 +76216,33 @@
         "p75": 35.0
        },
        "tour_to_signed": {
-        "n": 9,
-        "med": 20,
-        "p75": 35.0
+        "n": 10,
+        "med": 20.5,
+        "p75": 34.5
        }
       }
      }
     }
    },
    "t12": {
-    "tours": 315,
-    "estimates": 169,
+    "tours": 322,
+    "estimates": 174,
     "contracts": 28,
-    "signed": 20,
-    "open_prospect": 25,
-    "open_tentative": 6,
-    "lost": 118,
-    "no_estimate": 146,
-    "with_lead": 213,
+    "signed": 23,
+    "open_prospect": 29,
+    "open_tentative": 3,
+    "lost": 119,
+    "no_estimate": 148,
+    "with_lead": 220,
     "time": {
      "lead_to_tour": {
-      "n": 213,
-      "med": 9,
+      "n": 220,
+      "med": 9.0,
       "p75": 17.0
      },
      "tour_to_est": {
-      "n": 156,
-      "med": 0.0,
+      "n": 161,
+      "med": 0,
       "p75": 2.0
      },
      "tour_to_contract": {
@@ -75962,9 +76251,9 @@
       "p75": 36.8
      },
      "tour_to_signed": {
-      "n": 20,
-      "med": 25.5,
-      "p75": 48.0
+      "n": 23,
+      "med": 24,
+      "p75": 49.0
      }
     },
     "by_cal": {
@@ -76002,24 +76291,24 @@
       }
      },
      "courtney": {
-      "tours": 132,
-      "estimates": 66,
+      "tours": 136,
+      "estimates": 69,
       "contracts": 13,
-      "signed": 9,
-      "open_prospect": 7,
-      "open_tentative": 3,
-      "lost": 47,
-      "no_estimate": 66,
-      "with_lead": 88,
+      "signed": 10,
+      "open_prospect": 9,
+      "open_tentative": 2,
+      "lost": 48,
+      "no_estimate": 67,
+      "with_lead": 92,
       "time": {
        "lead_to_tour": {
-        "n": 88,
+        "n": 92,
         "med": 9.0,
         "p75": 14.0
        },
        "tour_to_est": {
-        "n": 60,
-        "med": 1.0,
+        "n": 63,
+        "med": 1,
         "p75": 3.0
        },
        "tour_to_contract": {
@@ -76028,9 +76317,9 @@
         "p75": 35.0
        },
        "tour_to_signed": {
-        "n": 9,
-        "med": 20,
-        "p75": 35.0
+        "n": 10,
+        "med": 20.5,
+        "p75": 34.5
        }
       }
      }
@@ -76241,25 +76530,25 @@
     }
    },
    "2026": {
-    "tours": 301,
-    "estimates": 179,
+    "tours": 303,
+    "estimates": 182,
     "contracts": 36,
     "signed": 35,
-    "open_prospect": 31,
+    "open_prospect": 32,
     "open_tentative": 1,
-    "lost": 112,
-    "no_estimate": 122,
-    "with_lead": 214,
+    "lost": 114,
+    "no_estimate": 121,
+    "with_lead": 216,
     "time": {
      "lead_to_tour": {
-      "n": 214,
+      "n": 216,
       "med": 11.0,
       "p75": 18.0
      },
      "tour_to_est": {
-      "n": 164,
-      "med": 0.0,
-      "p75": 1.2
+      "n": 167,
+      "med": 0,
+      "p75": 2.0
      },
      "tour_to_contract": {
       "n": 31,
@@ -76308,13 +76597,13 @@
      },
      "courtney": {
       "tours": 132,
-      "estimates": 75,
+      "estimates": 77,
       "contracts": 16,
       "signed": 15,
       "open_prospect": 5,
       "open_tentative": 1,
-      "lost": 54,
-      "no_estimate": 57,
+      "lost": 56,
+      "no_estimate": 55,
       "with_lead": 89,
       "time": {
        "lead_to_tour": {
@@ -76323,7 +76612,7 @@
         "p75": 17.0
        },
        "tour_to_est": {
-        "n": 68,
+        "n": 70,
         "med": 0.0,
         "p75": 2.0
        },
@@ -76342,34 +76631,34 @@
     }
    },
    "t12": {
-    "tours": 303,
-    "estimates": 180,
-    "contracts": 37,
-    "signed": 36,
-    "open_prospect": 31,
+    "tours": 304,
+    "estimates": 182,
+    "contracts": 36,
+    "signed": 35,
+    "open_prospect": 32,
     "open_tentative": 1,
-    "lost": 112,
-    "no_estimate": 123,
-    "with_lead": 214,
+    "lost": 114,
+    "no_estimate": 122,
+    "with_lead": 216,
     "time": {
      "lead_to_tour": {
-      "n": 214,
+      "n": 216,
       "med": 11.0,
       "p75": 18.0
      },
      "tour_to_est": {
-      "n": 165,
+      "n": 167,
       "med": 0,
-      "p75": 1.0
+      "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 32,
-      "med": 10.5,
-      "p75": 19.2
+      "n": 31,
+      "med": 10,
+      "p75": 19.5
      },
      "tour_to_signed": {
-      "n": 34,
-      "med": 26.5,
+      "n": 33,
+      "med": 27,
       "p75": 40.0
      }
     },
@@ -76408,14 +76697,14 @@
       }
      },
      "courtney": {
-      "tours": 134,
-      "estimates": 76,
-      "contracts": 17,
-      "signed": 16,
+      "tours": 133,
+      "estimates": 77,
+      "contracts": 16,
+      "signed": 15,
       "open_prospect": 5,
       "open_tentative": 1,
-      "lost": 54,
-      "no_estimate": 58,
+      "lost": 56,
+      "no_estimate": 56,
       "with_lead": 89,
       "time": {
        "lead_to_tour": {
@@ -76424,19 +76713,19 @@
         "p75": 17.0
        },
        "tour_to_est": {
-        "n": 69,
-        "med": 0,
+        "n": 70,
+        "med": 0.0,
         "p75": 2.0
        },
        "tour_to_contract": {
-        "n": 15,
-        "med": 11,
-        "p75": 14.0
+        "n": 14,
+        "med": 10.5,
+        "p75": 13.8
        },
        "tour_to_signed": {
-        "n": 15,
-        "med": 29,
-        "p75": 42.0
+        "n": 14,
+        "med": 32.0,
+        "p75": 43.0
        }
       }
      }
@@ -76647,23 +76936,23 @@
     }
    },
    "2026": {
-    "tours": 623,
-    "estimates": 345,
+    "tours": 632,
+    "estimates": 353,
     "contracts": 64,
-    "signed": 55,
-    "open_prospect": 56,
-    "open_tentative": 7,
-    "lost": 227,
-    "no_estimate": 278,
-    "with_lead": 424,
+    "signed": 58,
+    "open_prospect": 61,
+    "open_tentative": 4,
+    "lost": 230,
+    "no_estimate": 279,
+    "with_lead": 433,
     "time": {
      "lead_to_tour": {
-      "n": 424,
-      "med": 10.0,
+      "n": 433,
+      "med": 10,
       "p75": 17.0
      },
      "tour_to_est": {
-      "n": 317,
+      "n": 325,
       "med": 0,
       "p75": 2.0
      },
@@ -76673,9 +76962,9 @@
       "p75": 21.5
      },
      "tour_to_signed": {
-      "n": 53,
-      "med": 27,
-      "p75": 44.0
+      "n": 56,
+      "med": 26.5,
+      "p75": 44.5
      }
     },
     "by_cal": {
@@ -76713,24 +77002,24 @@
       }
      },
      "courtney": {
-      "tours": 267,
-      "estimates": 140,
+      "tours": 271,
+      "estimates": 145,
       "contracts": 29,
-      "signed": 24,
-      "open_prospect": 12,
-      "open_tentative": 4,
-      "lost": 100,
-      "no_estimate": 127,
-      "with_lead": 175,
+      "signed": 25,
+      "open_prospect": 14,
+      "open_tentative": 3,
+      "lost": 103,
+      "no_estimate": 126,
+      "with_lead": 179,
       "time": {
        "lead_to_tour": {
-        "n": 175,
+        "n": 179,
         "med": 10,
         "p75": 15.0
        },
        "tour_to_est": {
-        "n": 127,
-        "med": 0,
+        "n": 132,
+        "med": 0.5,
         "p75": 2.0
        },
        "tour_to_contract": {
@@ -76739,44 +77028,44 @@
         "p75": 22.5
        },
        "tour_to_signed": {
-        "n": 23,
-        "med": 29,
-        "p75": 42.0
+        "n": 24,
+        "med": 28.0,
+        "p75": 41.0
        }
       }
      }
     }
    },
    "t12": {
-    "tours": 629,
-    "estimates": 349,
-    "contracts": 65,
-    "signed": 56,
-    "open_prospect": 56,
-    "open_tentative": 7,
-    "lost": 230,
-    "no_estimate": 280,
-    "with_lead": 427,
+    "tours": 637,
+    "estimates": 356,
+    "contracts": 64,
+    "signed": 58,
+    "open_prospect": 61,
+    "open_tentative": 4,
+    "lost": 233,
+    "no_estimate": 281,
+    "with_lead": 436,
     "time": {
      "lead_to_tour": {
-      "n": 427,
-      "med": 10,
-      "p75": 17.0
+      "n": 436,
+      "med": 10.0,
+      "p75": 17.2
      },
      "tour_to_est": {
-      "n": 321,
-      "med": 0,
+      "n": 328,
+      "med": 0.0,
       "p75": 2.0
      },
      "tour_to_contract": {
-      "n": 60,
-      "med": 11.5,
-      "p75": 21.2
+      "n": 59,
+      "med": 11,
+      "p75": 21.5
      },
      "tour_to_signed": {
-      "n": 54,
+      "n": 56,
       "med": 26.5,
-      "p75": 43.8
+      "p75": 44.5
      }
     },
     "by_cal": {
@@ -76814,30 +77103,30 @@
       }
      },
      "courtney": {
-      "tours": 271,
-      "estimates": 142,
-      "contracts": 30,
+      "tours": 274,
+      "estimates": 146,
+      "contracts": 29,
       "signed": 25,
-      "open_prospect": 12,
-      "open_tentative": 4,
-      "lost": 101,
-      "no_estimate": 129,
-      "with_lead": 177,
+      "open_prospect": 14,
+      "open_tentative": 3,
+      "lost": 104,
+      "no_estimate": 128,
+      "with_lead": 181,
       "time": {
        "lead_to_tour": {
-        "n": 177,
+        "n": 181,
         "med": 10,
-        "p75": 15.0
+        "p75": 16.0
        },
        "tour_to_est": {
-        "n": 129,
-        "med": 0,
+        "n": 133,
+        "med": 1,
         "p75": 2.0
        },
        "tour_to_contract": {
-        "n": 28,
-        "med": 12.0,
-        "p75": 21.2
+        "n": 27,
+        "med": 11,
+        "p75": 22.5
        },
        "tour_to_signed": {
         "n": 24,
@@ -76869,20 +77158,20 @@
     "not_open": 1
    },
    "2026": {
-    "toured": 172,
-    "toured_signed": 18,
-    "toured_open": 26,
+    "toured": 178,
+    "toured_signed": 21,
+    "toured_open": 31,
     "not": 203,
-    "not_signed": 45,
-    "not_open": 14
+    "not_signed": 46,
+    "not_open": 13
    },
    "t12": {
-    "toured": 176,
-    "toured_signed": 19,
-    "toured_open": 26,
-    "not": 205,
-    "not_signed": 46,
-    "not_open": 14
+    "toured": 181,
+    "toured_signed": 21,
+    "toured_open": 31,
+    "not": 204,
+    "not_signed": 47,
+    "not_open": 13
    }
   },
   "lt": {
@@ -76903,19 +77192,19 @@
     "not_open": 0
    },
    "2026": {
-    "toured": 173,
+    "toured": 175,
     "toured_signed": 36,
     "toured_open": 30,
-    "not": 248,
-    "not_signed": 71,
+    "not": 250,
+    "not_signed": 72,
     "not_open": 27
    },
    "t12": {
     "toured": 178,
-    "toured_signed": 40,
+    "toured_signed": 39,
     "toured_open": 30,
-    "not": 250,
-    "not_signed": 71,
+    "not": 252,
+    "not_signed": 72,
     "not_open": 27
    }
   },
@@ -76937,20 +77226,20 @@
     "not_open": 1
    },
    "2026": {
-    "toured": 345,
-    "toured_signed": 54,
-    "toured_open": 56,
-    "not": 451,
-    "not_signed": 116,
-    "not_open": 41
+    "toured": 353,
+    "toured_signed": 57,
+    "toured_open": 61,
+    "not": 453,
+    "not_signed": 118,
+    "not_open": 40
    },
    "t12": {
-    "toured": 354,
-    "toured_signed": 59,
-    "toured_open": 56,
-    "not": 455,
-    "not_signed": 117,
-    "not_open": 41
+    "toured": 359,
+    "toured_signed": 60,
+    "toured_open": 61,
+    "not": 456,
+    "not_signed": 119,
+    "not_open": 40
    }
   }
  },
@@ -76961,24 +77250,24 @@
    "Emily",
    "Mallory"
   ],
-  "total_tours": 1550,
-  "matched": 880,
-  "cross_venue": 43,
-  "venue_ai": 190,
+  "total_tours": 1559,
+  "matched": 888,
+  "cross_venue": 44,
+  "venue_ai": 199,
   "first_tour": "Dec 2021",
   "last30": {
-   "astorian": 40,
-   "lt": 30,
+   "astorian": 44,
+   "lt": 26,
    "both": 73
   }
  },
  "outlook": {
   "rates": [
-   0.5561,
-   0.0672,
-   0.041,
-   0.0211,
-   0.0127
+   0.5583,
+   0.0667,
+   0.0422,
+   0.0213,
+   0.0126
   ],
   "buckets": [
    "Tentative",
@@ -76988,95 +77277,89 @@
    "Prospect, past day 60"
   ],
   "fit_from": "2024-01-01",
-  "fit_weeks": 151,
+  "fit_weeks": 152,
   "horizon": 28,
-  "in_pipe_share": 0.721,
+  "in_pipe_share": 0.723,
   "by_person": {
    "Addie Ford": {
     "counts": [
      3,
-     15,
-     4,
+     6,
+     11,
      8,
-     16
+     18
     ],
-    "expected": 3.2,
+    "expected": 2.9,
     "new_biz": 1.5,
-    "total": 4.7
+    "total": 4.4
    },
    "Courtney McCormack": {
     "counts": [
      5,
-     5,
-     6,
+     8,
+     4,
      3,
-     5
+     4
     ],
-    "expected": 3.5,
+    "expected": 3.6,
     "new_biz": 0.7,
-    "total": 4.2
+    "total": 4.3
    },
    "Emily McDonald": {
     "counts": [
      0,
-     1,
-     2,
+     0,
+     3,
      0,
      9
     ],
-    "expected": 0.3,
+    "expected": 0.2,
     "new_biz": 1.7,
-    "total": 2.0
+    "total": 1.9
    },
    "Mallory McNeill": {
     "counts": [
-     4,
-     10,
-     5,
+     1,
+     8,
+     11,
      1,
      2
     ],
-    "expected": 3.1,
+    "expected": 1.6,
     "new_biz": 0.1,
-    "total": 3.2
+    "total": 1.7
    },
    "other": {
     "counts": [
      0,
-     2,
+     1,
      3,
-     0,
+     1,
      1
     ],
-    "expected": 0.3,
+    "expected": 0.2,
     "new_biz": 0.1,
-    "total": 0.4
+    "total": 0.3
    }
   },
   "team": {
    "counts": [
-    12,
-    33,
-    20,
-    12,
-    33
+    9,
+    23,
+    32,
+    13,
+    34
    ],
-   "expected": 10.4,
+   "expected": 8.6,
    "new_biz": 4.1,
-   "total": 14.5
+   "total": 12.7
   },
   "hist": [
-   {
-    "monday": "2026-06-22",
-    "tent": 8,
-    "next4": 12,
-    "expected": 12.1
-   },
    {
     "monday": "2026-06-29",
     "tent": 10,
     "next4": 10,
-    "expected": 13.0
+    "expected": 13.1
    },
    {
     "monday": "2026-07-06",
@@ -77088,13 +77371,13 @@
     "monday": "2026-07-13",
     "tent": 7,
     "next4": 12,
-    "expected": 10.9
+    "expected": 11.0
    },
    {
     "monday": "2026-07-20",
     "tent": 7,
     "next4": 10,
-    "expected": 10.3
+    "expected": 10.4
    },
    {
     "monday": "2026-07-27",
@@ -77124,7 +77407,7 @@
     "monday": "2026-08-24",
     "tent": 9,
     "next4": 14,
-    "expected": 12.6
+    "expected": 12.7
    },
    {
     "monday": "2026-08-31",
@@ -77160,7 +77443,7 @@
     "monday": "2026-10-05",
     "tent": 10,
     "next4": 19,
-    "expected": 13.8
+    "expected": 13.9
    },
    {
     "monday": "2026-10-12",
@@ -77184,7 +77467,7 @@
     "monday": "2026-11-02",
     "tent": 11,
     "next4": 21,
-    "expected": 14.1
+    "expected": 14.2
    },
    {
     "monday": "2026-11-09",
@@ -77196,12 +77479,12 @@
     "monday": "2026-11-16",
     "tent": 15,
     "next4": 21,
-    "expected": 16.0
+    "expected": 16.1
    },
    {
     "monday": "2026-11-23",
     "tent": 10,
-    "next4": null,
+    "next4": 16,
     "expected": 13.4
    },
    {
@@ -77220,15 +77503,21 @@
     "monday": "2026-12-14",
     "tent": 13,
     "next4": null,
-    "expected": 15.5
+    "expected": 15.6
+   },
+   {
+    "monday": "2026-12-21",
+    "tent": 11,
+    "next4": null,
+    "expected": 14.0
    }
   ],
   "rates_offsite": [
-   0.3368,
-   0.2339,
-   0.1876,
-   0.1533,
-   0.0717
+   0.3381,
+   0.2374,
+   0.1899,
+   0.1538,
+   0.0724
   ],
   "by_person_offsite": {
    "Rebekah Wesley": {
@@ -77236,12 +77525,12 @@
      0,
      3,
      0,
-     7,
-     11
+     4,
+     14
     ],
-    "expected": 2.6,
+    "expected": 2.3,
     "new_biz": 2.2,
-    "total": 4.8
+    "total": 4.5
    }
   }
  },
@@ -77277,26 +77566,26 @@
   "venues": {
    "astorian": {
     "goal": 4000000,
-    "booked": 1336150,
-    "events": 36,
-    "avg_event": 37115,
-    "share_now": 0.539,
-    "should_be": 2156477,
-    "need_per_week": 49593,
-    "rate_now": 56258,
+    "booked": 1489332,
+    "events": 40,
+    "avg_event": 37233,
+    "share_now": 0.559,
+    "should_be": 2234956,
+    "need_per_week": 47628,
+    "rate_now": 64298,
     "cutoff": "2027-07-31",
     "cutoff_share": 0.904,
-    "weeks_to_cutoff": 32,
-    "need_by_cutoff": 71582,
+    "weeks_to_cutoff": 31,
+    "need_by_cutoff": 68938,
     "prior_same_point": {
-     "2025": 1587995,
+     "2025": 1697795,
      "2026": 1344697
     },
     "prior_full": {
      "2025": 2798165,
      "2026": 2632916
     },
-    "events_needed": 108,
+    "events_needed": 107,
     "prior_events": 75,
     "on_track": [
      283439,
@@ -77334,9 +77623,9 @@
      604795,
      604795,
      700800,
-     957779,
-     1129289,
-     1336150,
+     956822,
+     1128332,
+     1489332,
      null,
      null,
      null,
@@ -77353,17 +77642,17 @@
    },
    "lt": {
     "goal": 4000000,
-    "booked": 1795822,
-    "events": 42,
-    "avg_event": 42758,
+    "booked": 1824292,
+    "events": 43,
+    "avg_event": 42425,
     "share_now": 0.529,
     "should_be": 2117172,
-    "need_per_week": 41035,
-    "rate_now": 33462,
+    "need_per_week": 41274,
+    "rate_now": 35652,
     "cutoff": "2027-07-31",
     "cutoff_share": 0.917,
-    "weeks_to_cutoff": 32,
-    "need_by_cutoff": 58721,
+    "weeks_to_cutoff": 31,
+    "need_by_cutoff": 59701,
     "prior_same_point": {
      "2025": 1383090,
      "2026": 1504742
@@ -77412,7 +77701,7 @@
      1360810,
      1484049,
      1757659,
-     1795822,
+     1824292,
      null,
      null,
      null,
@@ -77428,15 +77717,15 @@
     ]
    },
    "offsite": {
-    "goal": 2231000.0,
-    "base": 1859490,
+    "goal": 2208000.0,
+    "base": 1840072,
     "growth": 0.2,
     "booked": 0,
     "events": 0,
-    "live": 1352030,
-    "rate_now": 66779,
-    "rate_prior": 35690,
-    "rate_needed": 42904
+    "live": 1359620,
+    "rate_now": 64862,
+    "rate_prior": 35785,
+    "rate_needed": 42462
    },
    "aperitivo": {
     "goal": 500000,
@@ -77444,8 +77733,8 @@
     "growth": null,
     "booked": 34612,
     "events": 6,
-    "live": 699766,
-    "rate_now": 10564,
+    "live": 644469,
+    "rate_now": 9361,
     "rate_prior": 8075,
     "rate_needed": 9615
    }
@@ -77453,7 +77742,6 @@
  },
  "progress": {
   "weeks": [
-   "2026-09-21",
    "2026-09-28",
    "2026-10-05",
    "2026-10-12",
@@ -77465,11 +77753,11 @@
    "2026-11-23",
    "2026-11-30",
    "2026-12-07",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-21"
   ],
   "defs": {
    "Addie Ford": [
-    2,
     2,
     1,
     3,
@@ -77481,25 +77769,25 @@
     0,
     1,
     2,
-    3
-   ],
-   "Courtney McCormack": [
-    2,
     3,
-    0,
-    1,
-    1,
-    1,
-    0,
-    0,
-    3,
-    1,
-    2,
-    0,
     0
    ],
-   "Emily McDonald": [
+   "Courtney McCormack": [
+    3,
+    0,
     1,
+    1,
+    1,
+    0,
+    0,
+    3,
+    1,
+    2,
+    0,
+    0,
+    2
+   ],
+   "Emily McDonald": [
     3,
     1,
     1,
@@ -77510,6 +77798,7 @@
     2,
     2,
     1,
+    0,
     0,
     0
    ],
@@ -77520,18 +77809,17 @@
     0,
     0,
     0,
-    0,
     2,
     0,
     0,
     2,
     0,
-    1
+    2,
+    2
    ]
   },
   "defs_offsite": {
    "Rebekah Wesley": [
-    3,
     0,
     3,
     2,
@@ -77543,7 +77831,8 @@
     3,
     4,
     8,
-    2
+    2,
+    1
    ]
   },
   "not_on_goal": [
@@ -77691,7 +77980,6 @@
   },
   "conv_days": 30,
   "mondays": [
-   "2026-09-21",
    "2026-09-28",
    "2026-10-05",
    "2026-10-12",
@@ -77703,11 +77991,11 @@
    "2026-11-23",
    "2026-11-30",
    "2026-12-07",
-   "2026-12-14"
+   "2026-12-14",
+   "2026-12-21"
   ],
   "past": {
    "astorian": [
-    16,
     13,
     14,
     15,
@@ -77719,10 +78007,10 @@
     12,
     13,
     16,
-    18
+    18,
+    12
    ],
    "lt": [
-    15,
     17,
     18,
     15,
@@ -77734,7 +78022,8 @@
     18,
     20,
     21,
-    24
+    24,
+    22
    ]
   },
   "lost_day": 60
