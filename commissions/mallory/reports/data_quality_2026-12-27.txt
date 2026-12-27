@@ -1,5 +1,5 @@
 Mallory McNeill tracker, snapshot 2026-12-27, exports /home/claude/exports/2026-12-27
-files: {'astorian': 'astorian_events_2026-12-27.csv', 'jackson': 'jackson_events_2026-12-27.csv', 'lt': 'lt_events_2026-12-27.csv'}
+files: {'astorian': 'astorian_events.csv', 'jackson': 'jackson_events.csv', 'lt': 'lt_events.csv'}
 rows in page: 172  removed: {'lost': 248, 'cancelled': 4, 'zero': 217, 'early': 166}
 Jackson grand-total identity failures on her rows: 0
 closed events with no deposit recorded: 4 (not a blocker, shared rule 4)

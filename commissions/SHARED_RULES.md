@@ -21,3 +21,8 @@ Decided by Marwah on December 6, 2026, after comparing the separately built trac
 7. **Before any automated tracker goes live**, it must reproduce the person's last published tracker exactly, except for differences explained by these shared rules, each listed by event and dollar amount.
 
 8. **Service charge:** 18% in 2026 and 20% in 2027 for the venue team (Courtney's tracker, confirmed Nov 3, 2026). Mallory's data computing at exactly 20.00% in 2026 is consistent with the Jackson service charge being 20% while the venue charge was 18%; her 2026 plan excludes it either way.
+
+9. **What counts toward the team threshold** (decided by Marwah, Dec 27 2026; computed once in `commissions/company.py`).
+   - **2026: venue revenue only.** No Jackson & Company catering of any kind, "because Jackson just started selling it" (matches the 2026 letters: "company qualified venue revenue above $6,500,000"). Jackson portal catering is left out, and catering written on combined venue contracts is taken out of each venue record with the venue dashboard's pro-rata catering rule (quoted on or after Aug 1 2026, not Aperitivo-only). On the Dec 27 2026 exports this moved 2026 from 131.2% qualified / 147.7% projected to 75.6% / 85.8% of $6.5M ($117,375 of combined-contract catering removed, plus all portal catering), so the 2026 team commission is $0.
+   - **2027 onward: venue revenue plus Jackson catering at one of our venues**, whether it is billed on the venue invoice or on the Jackson invoice. Offsite Jackson events never count. (Unchanged from the Dec 6 build: 2027 stayed at 47.8% projected.)
+   - The trackers say "plus (from 2027) Jackson & Company catering held there". No separate note to the team (Marwah, Dec 27 2026).

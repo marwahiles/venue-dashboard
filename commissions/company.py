@@ -19,6 +19,15 @@ Company revenue =
       on one invoice, Jackson catering billed separately on another), so dropping those would remove real revenue.
       guard='any' drops every name + date match (the literal reading), for comparison.
 
+VENUE-ONLY YEARS (Marwah, Dec 27 2026): for 2026 the team threshold counts venue revenue only, "because Jackson just
+started selling it" (matches the 2026 letters: "company qualified venue revenue above $6,500,000").  So for every year
+in VENUE_ONLY_YEARS: (2) is left out entirely, and the Jackson catering share is taken out of each venue record using
+the venue dashboard's catering rule (pipeline/common.py): share = Catering / sum(revenue categories) when the record
+was quoted on or after CAT_FROM (2026-08-01, second Prospect Date, else Date Created) and the rooms are not
+Aperitivo-only, else 0; the record's revenue is scaled by (1 - share).  Holds use their held category values.
+2027 onward (Marwah, Dec 27 2026): catering counts when the event is at one of our venues, on the venue invoice or
+the Jackson invoice, which is (1) + (2) as above.
+
 q, c, t = qualified, contracted, tentative as % of the year's threshold; p = q + c + 0.9 t (the trackers' projection).
 One decimal.  teamQ / teamP = 0.5% above the threshold on qualified / projected, before any personal quota gate.
 Keys starting with "_" are dollars for build logs only.  NEVER write them into a page (shared rule 1).
@@ -43,6 +52,10 @@ V = _load('_addie_tracker', os.path.join(HERE, 'addie', 'tracker.py'))          
 J = _load('_jackson_build', os.path.join(HERE, '..', 'jackson', 'pipeline', 'build.py'))   # read(), location(), pdate()
 
 THRESHOLD = {2026: 6500000, 2027: 10500000, 2028: 10500000}
+VENUE_ONLY_YEARS = {2026}                     # Marwah, Dec 27 2026: no Jackson catering in the 2026 team figure
+CAT_FROM = date(2026, 8, 1)                   # same cutoff as pipeline/common.py
+REV_COLS = ['Beverage', 'Venue Rental', 'Staffing', 'Consulting Packages (Staffing)', 'Misc/Rentals/Third Party',
+            'Hpd Officers', 'Catering', 'Audio/Visual', 'Other', 'Beverage Forecast', 'Food']   # pipeline/common.py
 W_TENT, TEAM_RATE = 0.90, 0.005
 OUR_LOCS = ('astorian', 'lt', 'aperitivo')
 ALIRA = 'alirafoundation14thannualgala'
@@ -102,7 +115,40 @@ def jackson_rows(export_dir, snapshot, venue_keys, all_keys=frozenset()):
     return kept, dropped
 
 
-def company_progress(export_dir, snapshot, guard='catering'):
+_d = lambda x: x.date() if hasattr(x, 'hour') else x
+
+
+def catering_shares(export_dir):
+    """{(venue, name, iso date): Jackson catering share of the record} under the venue dashboard's catering rule."""
+    out = {}
+    for v, (_, h, rows) in V.identify(export_dir).items():
+        for x in rows:
+            d = {}
+            for i, k in enumerate(h):
+                val = x[i] if i < len(x) else ''
+                if k in d:
+                    d[k + '#2'] = val
+                else:
+                    d[k] = val
+            name, dstr = d['Name'].strip(), d['Date'].strip()
+            ed = V.pdate(dstr)
+            if not ed:
+                continue
+            held = V.hold_for(v, name, dstr)
+            if held:
+                for c_, val_ in held.get('set_cols', {}).items():
+                    d[c_] = val_
+            rooms = [r.strip() for r in d.get('Rooms', '').split(',') if r.strip()]
+            apo = v == 'lt' and bool(rooms) and all(r == 'Aperitivo' for r in rooms)
+            q = V.pdate(d.get('Prospect Date#2') or d.get('Prospect Date', '')) or V.pdate(d.get('Date Created', ''))
+            cats = {c: V.money(d[c]) for c in REV_COLS if c in d}
+            tot = sum(cats.values())
+            share = cats.get('Catering', 0) / tot if tot and q and _d(q) >= CAT_FROM and not apo else 0.0
+            out[(v, name, _d(ed).isoformat())] = min(max(share, 0.0), 1.0)
+    return out
+
+
+def company_progress(export_dir, snapshot, guard='catering', venue_only_years=VENUE_ONLY_YEARS):
     assert guard in ('catering', 'any')
     if isinstance(snapshot, str):
         snapshot = date.fromisoformat(snapshot)
@@ -111,13 +157,25 @@ def company_progress(export_dir, snapshot, guard='catering'):
     all_keys = {key(e) for e in venue}
     venue_keys = all_keys if guard == 'any' else {key(e) for e in venue if e['cat_export'] > 0}
     jk, jdrop = jackson_rows(export_dir, snapshot, venue_keys, all_keys)
+    shares = catering_shares(export_dir) if venue_only_years else {}
     out = {}
     for y, thr in THRESHOLD.items():
-        vs = V.split([e for e in venue if e['date'][:4] == str(y)])
+        ve = [e for e in venue if e['date'][:4] == str(y)]
         js = [0.0, 0.0, 0.0]
-        for r in jk:
-            if r['date'][:4] == str(y):
-                js[r['stage']] += r['rv']
+        cat_out = 0.0
+        if y in venue_only_years:
+            vb = [0.0, 0.0, 0.0]
+            for e in ve:
+                sh = shares.get(('astorian' if e['venue'] == 0 else 'lt', e['name'].strip(), e['date']), 0.0)
+                r_ = V.rv(e)
+                vb[V.st(e)] += r_ * (1 - sh)
+                cat_out += r_ * sh
+            vs = dict(tentative=vb[0], contracted=vb[1], qualified=vb[2])
+        else:
+            vs = V.split(ve)
+            for r in jk:
+                if r['date'][:4] == str(y):
+                    js[r['stage']] += r['rv']
         Q, C, T = vs['qualified'] + js[2], vs['contracted'] + js[1], vs['tentative'] + js[0]
         P = Q + C + T * W_TENT
         pct = lambda v: round(v / thr * 100, 1)
@@ -127,8 +185,9 @@ def company_progress(export_dir, snapshot, guard='catering'):
                                     venue=dict(q=vs['qualified'], c=vs['contracted'], t=vs['tentative'],
                                                p=V.project(vs)),
                                     jackson=dict(q=js[2], c=js[1], t=js[0], p=js[2] + js[1] + js[0] * W_TENT,
-                                                 n=sum(1 for r in jk if r['date'][:4] == str(y))),
-                                    total=dict(q=Q, c=C, t=T, p=P),
+                                                 n=0 if y in venue_only_years else sum(1 for r in jk if r['date'][:4] == str(y))),
+                                    total=dict(q=Q, c=C, t=T, p=P), venue_catering_removed=round(cat_out, 2),
+                                    venue_only_year=y in venue_only_years,
                                     venue_only_pct=dict(q=pct(vs['qualified']), p=pct(V.project(vs)))))
     out['_jackson_dropped'] = [r for r in jdrop]
     out['_jackson_kept'] = jk
