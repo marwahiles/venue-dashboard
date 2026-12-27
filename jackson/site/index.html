@@ -282,21 +282,22 @@ function catData(v,yr){
   if(v==='astorian'||v==='lt'){ const o=pick(v); return o?o.slice():z; }
   return z;
 }
+function catSum(v,yr,k){ if(typeof CATER==='undefined'||!CATER) return 0; const one=vv=>{const o=CATER[vv]&&CATER[vv][yr];return o&&o[k]?o[k].reduce((s,x)=>s+x,0):0;}; if(v==='all') return one('astorian')+one('lt'); if(v==='astorian'||v==='lt') return one(v); return 0; }
 function renderSales(){
   const cur=getSalesData(sVenue,sCur), prev=getSalesData(sVenue,sPrev), yr=sCur, prevYr=sPrev;
   const hasTheft=cur.some(r=>r.theft>0);
-  const cat=catData(sVenue,sCur), tCat=cat.reduce((s,x)=>s+x,0), hasCater=tCat>0.5;
+  const cat=catData(sVenue,sCur), tCat=cat.reduce((s,x)=>s+x,0), hasCater=tCat>0.5; const cS=catSum(sVenue,sCur,'signed'), pS=catSum(sVenue,sPrev,'signed'), pCat=catSum(sVenue,sPrev,'wtd');
   const tConf=cur.reduce((s,r)=>s+confRev(r),0), tPipe=cur.reduce((s,r)=>s+wtdPipe(r),0), tTotal=cur.reduce((s,r)=>s+totWtd(r),0), tTheft=cur.reduce((s,r)=>s+Math.round(r.theft_rev),0), tThCt=cur.reduce((s,r)=>s+r.theft,0);
   const tAct=cur.reduce((s,r)=>s+activeEv(r),0), tAll=cur.reduce((s,r)=>s+allEv(r),0);
   const pConf=prev.reduce((s,r)=>s+confRev(r),0), pTotal=prev.reduce((s,r)=>s+totWtd(r),0), pAct=prev.reduce((s,r)=>s+activeEv(r),0), pAll=prev.reduce((s,r)=>s+allEv(r),0);
   const kpis=[
     {label:'Total events',cur:`${tAct} <span style="font-size:13px;color:#b4b2a9;">(${tAll} incl. lost)</span>`,sub:`${pAct} (${pAll}) last yr`,pct:null},
-    {label:'Confirmed revenue',cur:fmt(tConf),sub:`${fmt(pConf)} last yr`,pct:deltaHtml(tConf,pConf)},
+    {label:'Confirmed revenue',cur:fmt(tConf+cS),sub:`${fmt(pConf+pS)} last yr${cS>0.5?' · incl. '+fmt(cS)+' catering on venue contracts':''}`,pct:deltaHtml(tConf+cS,pConf+pS)},
     {label:'Weighted pipeline',cur:fmt(tPipe),sub:'Tentative ×100% + Prospect ×12.5%',pct:null},
-    {label:'Total (confirmed + weighted)',cur:fmt(tTotal),sub:`${fmt(pTotal)} last yr`,pct:deltaHtml(tTotal,pTotal)},
+    {label:'Total (confirmed + weighted)',cur:fmt(tTotal+tCat),sub:`${fmt(pTotal+pCat)} last yr${tCat>0.5?' · incl. venue-contract catering':''}`,pct:deltaHtml(tTotal+tCat,pTotal+pCat)},
   ];
   if(hasTheft) kpis.splice(3,0,{label:'Uncollected (theft)',cur:fmt(tTheft),sub:`${tThCt} events earned, cash stolen`,pct:null});
-  if(hasCater) kpis.push({label:'Venue catering (wtd)',cur:`<span style="color:#0d9488;">${fmt(tCat)}</span>`,sub:`Combined-proposal catering · Tent ×90% · all-in ${fmt(tTotal+tCat)}`,pct:null});
+  if(hasCater) kpis.push({label:'Venue catering (wtd)',cur:`<span style="color:#0d9488;">${fmt(tCat)}</span>`,sub:`Catering on combined venue contracts, included in the totals · Tent ×90%`,pct:null});
   document.getElementById('s-kpis').innerHTML=kpis.map(({label,cur,sub,pct})=>`<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${cur}</div><div class="kpi-sub">${sub}${pct?' &nbsp;'+pct:''}</div></div>`).join('');
   document.getElementById('s-avg').innerHTML=avgCardsHtml(cur,sCur);
   document.getElementById('s-legend').innerHTML=`

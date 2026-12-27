@@ -253,3 +253,6 @@ Active:
   $20,198.15 with the full amount due. Counted at $0, which takes $20,198 out of 2026 confirmed (Jackson $6,091,297 ->
   $6,071,098; combined with venue-contract catering $6,194,199 -> $6,174,001). The venue-side Astorian record
   (Shayan & Devon Wedding Ceremony & Reception, $36,020.48) is separate and unaffected.
+
+## 16. Venue-contract catering in the Sales Summary totals (Marwah, Dec 27 2026)
+Catering on combined venue contracts (`CATER`) now counts in the Sales Summary **Confirmed revenue** (CATER `signed`) and **Total** (CATER `wtd`) KPIs, for the current and prior year alike, with a note under each. The teal Venue catering card stays as the breakdown. Applied every week by `JS_PATCHES` in `pipeline/update.py` (idempotent). Aperitivo food billed on the Le Tesserae venue invoice is not in `CATER` and is not added.

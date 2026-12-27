@@ -49,6 +49,7 @@ Base directory `sales_funnel` (salespipelineanalysis) and `jackson` (jacksonandc
    `sales_funnel/build/index.html` from this week's data inside last week's page and prints `weekdiff.txt` (what moved).
 4. Check: 2024 and 2025 cohorts should not move week to week; page loads with no errors.
 5. On approval: copy `build/index.html` to `site/index.html`, keep `pipeline/funnel_data.json` (next week's diff base).
+6. The 2027 goals table reads against the goal (Marwah, Dec 27 2026): column "On pace for goal by now" (goal x the share normally signed by this date), not "Historical pace". `pipeline/build_html.py` patches the wording every week and asserts "Historical pace" is gone.
 
 **Jackson & Company** (rules: `jackson/RULES.md`)
 1. `python3 jackson/pipeline/build.py <jackson export> jackson/build` (SALES, MIX, TEAM).
