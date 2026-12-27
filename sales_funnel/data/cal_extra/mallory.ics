@@ -166,4 +166,54 @@ STATUS:CONFIRMED
 ATTENDEE:mailto:jessej321@gmail.com
 ATTENDEE:mailto:mallory@astorianevents.com
 END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T113000
+SUMMARY:In-Person Tour at Le Tesserae with Theresa Bannis
+STATUS:CONFIRMED
+ATTENDEE:mailto:info@elegansevents.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T123000
+SUMMARY:In-Person Tour at Le Tesserae with Lexi Trauber
+STATUS:CONFIRMED
+ATTENDEE:mailto:mallory@astorianevents.com
+ATTENDEE:mailto:lexitrauber@icloud.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261221T143000
+SUMMARY:STB LT Tour 
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T100000
+SUMMARY:Mallory: In-Person Tour at Le Tesserae with Jade Estrada
+STATUS:CONFIRMED
+ATTENDEE:mailto:mallory@astorianevents.com
+ATTENDEE:mailto:jadeestrada13@yahoo.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T110000
+SUMMARY:Mallory: In-Person Tour at The Astorian with Jade Estrada
+STATUS:CONFIRMED
+ATTENDEE:mailto:jadeestrada13@yahoo.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T120000
+SUMMARY:Mallory: In-Person Tour at The Astorian with Tyler Donovan
+STATUS:CONFIRMED
+ATTENDEE:mailto:tylersdwedding@gmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T130000
+SUMMARY:In-Person Venue Tour at The Astorian with Amanda Jue
+STATUS:CONFIRMED
+ATTENDEE:mailto:amandabjue@hotmail.com
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261222T140000
+SUMMARY:In-Person Venue Tour at The Astorian with Christine Nguyen
+STATUS:CONFIRMED
+ATTENDEE:mailto:christinealexw@gmail.com
+ATTENDEE:mailto:mallory@astorianevents.com
+END:VEVENT
 END:VCALENDAR

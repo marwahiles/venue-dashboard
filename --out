@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Addie Ford &middot; Commission Tracker</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a18; min-height: 100vh; }
+.page { max-width: 1140px; margin: 0 auto; padding: 1.5rem; }
+
+header { margin-bottom: 1.5rem; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+header h1 { font-size: 21px; font-weight: 500; color: #1a1a18; }
+header p  { font-size: 12px; color: #73726c; margin-top: 3px; }
+
+.nav-row { display: flex; gap: 6px; margin-top: 1rem; border-bottom: 0.5px solid rgba(0,0,0,0.1); padding-bottom: 0; flex-wrap: wrap; }
+.nav-btn { padding: 8px 20px; font-size: 13px; border: none; background: transparent; color: #73726c; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -0.5px; transition: all 0.15s; }
+.nav-btn.active { color: #1a1a18; border-bottom-color: #1a1a18; font-weight: 500; }
+.nav-btn:hover:not(.active) { color: #1a1a18; }
+
+.section { display: none; padding-top: 1.25rem; }
+.section.active { display: block; }
+
+.top-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 1.25rem; }
+.btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn-group-label { font-size: 11px; color: #b4b2a9; text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+
+.venue-btn, .yr-btn {
+  padding: 6px 16px; font-size: 13px; border-radius: 8px;
+  border: 0.5px solid #bbb; background: #fff; color: #73726c;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.venue-btn.active { background: #dbeafe; color: #1e40af; border-color: transparent; font-weight: 500; }
+.yr-btn.active    { background: #f0efe9; color: #1a1a18; border-color: #888; font-weight: 500; }
+button:hover:not(.active) { background: #f0efe9; }
+
+.note-bar { background: #edecea; border-radius: 8px; padding: 9px 14px; margin-bottom: 1.25rem; font-size: 12px; color: #73726c; line-height: 1.6; }
+.note-bar strong { color: #1a1a18; font-weight: 500; }
+.note-bar.warn { background: #fef3c7; color: #78350f; }
+.note-bar.warn strong { color: #78350f; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2,1fr); } }
+.kpi-card { background: #edecea; border-radius: 8px; padding: 1rem; }
+.kpi-label { font-size: 12px; color: #73726c; margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: #1a1a18; line-height: 1.2; }
+.kpi-sub   { font-size: 12px; color: #b4b2a9; margin-top: 3px; line-height: 1.45; }
+
+.card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden; margin-bottom: 1.25rem; }
+.card-pad { padding: 14px 16px; }
+.two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; margin-bottom: 1.25rem; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+.card-sm { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem 1.25rem; }
+
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; font-size: 12px; color: #73726c; }
+.legend span { display: flex; align-items: center; gap: 4px; }
+.ldot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
+.ldash { width: 14px; height: 0; border-top: 2px dashed #1a1a18; display: inline-block; flex-shrink: 0; }
+.lmark { width: 2px; height: 12px; background: #1a1a18; display: inline-block; flex-shrink: 0; }
+.lline { width: 14px; height: 0; border-top: 2px solid #1a1a18; display: inline-block; flex-shrink: 0; }
+.chart-h { position: relative; width: 100%; height: 250px; }
+.chart-sm { position: relative; width: 100%; height: 195px; }
+
+.stage-lbl { font-size:11px;font-weight:500;color:#73726c;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px; }
+
+/* quota rail */
+.rail-wrap { margin-bottom: 4px; }
+.rail { position: relative; height: 26px; background: #edecea; border-radius: 6px; display: flex; overflow: hidden; }
+.rail-seg { height: 100%; transition: width .5s cubic-bezier(.22,1,.36,1); }
+.rail-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #1a1a18; }
+.rail-scale { display: flex; justify-content: space-between; font-size: 11px; color: #b4b2a9; margin-top: 6px; }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 500; color: #73726c; text-align: left; padding: 8px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.1); white-space: nowrap; }
+td { font-size: 13px; color: #1a1a18; padding: 9px 12px; border-bottom: 0.5px solid rgba(0,0,0,0.07); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr.dr:hover td { background: #f5f4f0; }
+tr.tot td { font-weight: 500; background: #f5f4f0; border-top: 0.5px solid rgba(0,0,0,0.12); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub { font-size: 11.5px; color: #b4b2a9; display: block; margin-top: 2px; line-height: 1.35; }
+
+.pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin: 1px; white-space: nowrap; }
+.pc { background:#dcfce7;color:#14532d; } .pd { background:#dbeafe;color:#1e3a5f; }
+.pp { background:#fef3c7;color:#78350f; } .pl { background:#f0efe9;color:#444441; }
+
+.up   { color:#0f6e56;font-size:12px;font-weight:500; }
+.down { color:#73726c;font-size:12px; }
+.muted { color:#b4b2a9; }
+
+footer { margin-top:2rem;font-size:12px;color:#b4b2a9;text-align:center;line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>Addie Ford</h1>
+      <p>Commission tracker &middot; The Astorian, Le Tesserae &amp; Aperitivo &middot; Triple Seat data as of December 20, 2026 &middot; <span id="hdr-terms">2026 plan terms</span></p>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn active" onclick="setSection('rep',this)">Commission</button>
+    <button class="nav-btn" onclick="setSection('company',this)">Company revenue</button>
+    <button class="nav-btn" onclick="setSection('events',this)">Events</button>
+  </div>
+</header>
+
+<!-- ===================== COMMISSION ===================== -->
+<div id="sec-rep" class="section active">
+  <div class="top-controls">
+    <div class="btn-group" id="r-yr-btns"></div>
+  </div>
+
+  <div class="note-bar">
+    <strong>How it's counted</strong><br>
+    &bull; Qualified revenue: the grand total, less sales tax, the card fee and 5.36% of beverage (the mixed beverage tax). Catering counts. Planner fees aren't in Triple Seat, so figures run slightly high.<br>
+    &bull; Projection: qualified plus contracted, plus 90% of tentative.<br>
+    &bull; Cancelled events count at what the client forfeited. Events with extra proposals count at the signed contract.
+  </div>
+
+  <div class="kpi-grid" id="r-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Progress to the $2,000,000 quota</div>
+      <div class="rail-wrap">
+        <div class="rail" id="r-rail"></div>
+        <div class="rail-scale"><span>$0</span><span>$1.0M</span><span>$2.0M quota</span></div>
+      </div>
+      <div class="legend" style="margin-top:12px;margin-bottom:0;">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lmark"></span>Today</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl">Revenue by event month</div>
+      <div class="legend">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Contracted</span>
+        <span><span class="ldot" style="background:#EF9F27;"></span>Tentative</span>
+        <span><span class="lline"></span>Cumulative qualified (right axis)</span>
+        <span><span class="ldash" style="border-top-color:#185FA5;"></span>Cumulative projected (right axis)</span>
+        <span><span class="ldot" style="background:#D3D1C7;"></span>Even pace to quota (right axis)</span>
+      </div>
+      <div class="chart-h"><canvas id="r-chart"></canvas></div>
+    </div>
+    <div class="table-scroll">
+      <table id="r-month-table"></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl" id="r-cat-lbl"></div>
+      <div class="kpi-grid" id="r-cat-kpis" style="margin-bottom:0;grid-template-columns:repeat(3,1fr);"></div>
+      <p class="sub" id="r-cat-note" style="margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card-sm">
+      <div class="stage-lbl">Earnings ledger</div>
+      <table id="r-ledger"></table>
+      <p class="sub" id="r-payout" style="margin-top:12px;"></p>
+    </div>
+    <div class="card-sm">
+      <div class="stage-lbl">Revenue by venue</div>
+      <div class="chart-sm"><canvas id="r-venue-chart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== COMPANY ===================== -->
+<div id="sec-company" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="c-yr-btns"></div>
+  </div>
+
+  <div class="note-bar">
+    <strong>Team commission:</strong>
+    &nbsp;<span id="c-team-note"></span><br>
+    <strong>Company revenue:</strong> every event at our three venues plus Jackson &amp; Company catering held there, counted the same way as yours.
+  </div>
+
+  <div class="kpi-grid" id="c-kpis"></div>
+
+  <div class="card">
+    <div class="card-pad">
+      <div class="stage-lbl" id="c-rail-lbl"></div>
+      <div class="rail-wrap">
+        <div class="rail" id="c-rail"></div>
+        <div class="rail-scale" id="c-rail-scale"></div>
+      </div>
+      <div class="legend" style="margin-top:12px;margin-bottom:0;">
+        <span><span class="ldot" style="background:#185FA5;"></span>Qualified</span>
+        <span><span class="ldot" style="background:#378ADD;"></span>Projected at year end</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== EVENTS ===================== -->
+<div id="sec-events" class="section">
+  <div class="top-controls">
+    <div class="btn-group" id="e-yr-btns"></div>
+  </div>
+  <div class="top-controls">
+    <div class="btn-group" id="e-venue-btns"></div>
+    <div class="btn-group" id="e-status-btns"></div>
+  </div>
+
+  <div class="card">
+    <div class="table-scroll"><table id="e-table"></table></div>
+  </div>
+</div>
+
+<footer>
+  Triple Seat data as of December 20, 2026. Estimates from event records, not a statement of amounts owed. Final commission is set by the Company after events close.
+</footer>
+
+</div>
+
+<script>
+const OWNERS=["Addie Ford"];
+const REPS=["Addie Ford"];
+const VENUES=["The Astorian", "Le Tesserae", "Aperitivo"];
+const EV=[["Grace Steakley + Dawson Wedding Reception|1/3/2026","Grace Steakley + Dawson Wedding Reception","Grace Steakley",0,1,"2026-01-03",42698.97,1820.65,0.0,16169.99,1537.5,15,"","",0.0],["Access DMC + Visit Houston Happy Hour|1/29/2026","Access DMC + Visit Houston Happy Hour","Jamie deFoor",0,2,"2026-01-29",2378.25,149.49,0.0,435.0,2000.0,15,"","",377.0],["Emily Garcia Wedding Reception|1/31/2026","Emily Garcia Wedding Reception","Emily  Garcia",0,1,"2026-01-31",44556.45,1763.85,939.2,15251.5,0.0,15,"","",0.0],["Victoria Dekerlegand Wedding Reception|2/14/2026","Victoria Dekerlegand Wedding Reception","Victoria Dekerlegand",0,1,"2026-02-14",47566.28,1830.76,1580.56,15268.0,0.0,15,"","",0.0],["52152161","West Houston Cotillion","Priscilla Dickson",0,0,"2026-02-15",20901.6,0.0,0.0,4392.0,1425.0,15,"","",0.0],["John and Catherine Wedding C+R|2/21/2026","John and Catherine Wedding C+R","Laura Cardiel",0,1,"2026-02-21",40315.71,1693.96,1328.76,12952.4,3158.6,15,"","",0.0],["54426378","Four Seasons Hotels Limited Reception","Lauren Randolph",0,0,"2026-02-23",17978.26,757.8,6.57,5063.5,1951.5,15,"","",0.0],["50882186","2026 Akin Rodeo Event","Joyce Caballero",0,0,"2026-03-04",42459.14,2278.77,0.0,19458.5,850.0,15,"","",0.0],["51826030","Savignano Rehearsal Dinner / Post Toast","Alyssa Meeks",0,0,"2026-03-06",42208.74,2507.59,0.0,19087.5,2477.45,15,"","",0.0],["45893692","Nghi and Michael Wedding Ceremony & Reception","Nghi Tran",0,0,"2026-03-21",32981.64,1273.06,0.0,10045.0,0.0,15,"","",0.0],["Amy Wolf Wedding Reception|3/28/2026","Amy Wolf Wedding Reception","Hedi Shankleton",0,1,"2026-03-28",29808.29,1184.13,0.0,9457.1,4564.4,15,"","",0.0],["49081398","Jordan & Jill Wedding C&R","Jillian Dodds",0,0,"2026-04-11",38897.91,1529.47,1242.42,12484.0,0.0,15,"","",0.0],["53293577","Aangi & Kanval Wedding Celebration","Kanval Shah",0,0,"2026-04-12",37146.99,1829.26,40.77,9726.98,3181.0,15,"","",0.0],["SABA Charity Gala|4/18/2026","SABA Charity Gala","Shruti Modi",0,1,"2026-04-18",39514.29,1719.55,0.0,7416.25,4108.75,15,"","",0.0],["53681228","Ashley Cosby Wedding Reception","Ashley Cosby",0,0,"2026-04-24",43268.44,2006.48,1463.18,17516.0,3074.0,15,"","",0.0],["51571324","Reagan Klein Wedding C+R","Reagan Klein",0,0,"2026-04-25",35383.28,1374.62,472.5,10550.5,0.0,15,"","",0.0],["Yasmeen & Joshua Wedding Reception|4/25/2026","Yasmeen & Joshua Wedding Reception","Yasmeen Said",0,1,"2026-04-25",42280.2,1717.32,0.0,12696.0,1288.0,15,"","",0.0],["51294553","Twanna Hardy Wedding Ceremony & Reception","Twanna Hardy",0,0,"2026-04-26",32009.68,1375.65,333.12,10227.0,0.0,15,"","",0.0],["55745446","Laurel Wheatley Wedding Ceremony & Reception","Laurel Wheatley",0,0,"2026-05-02",39188.63,1654.15,0.0,11812.9,1084.6,15,"","",0.0],["52236172","Crosby HS Prom","Katrina Newell",0,0,"2026-05-08",30043.82,0.0,0.0,4200.0,0.0,15,"","Credit balance of $1,052 on the account",0.0],["Norton Lilly International Event|5/13/2026","Norton Lilly International Event","Jenny Faile",0,1,"2026-05-13",27135.86,1152.44,0.0,8850.0,0.0,15,"","",0.0],["CANCELLED- Jennifer Viana + Alec Folk Wedding C+R|5/16/2026","CANCELLED- Jennifer Viana + Alec Folk Wedding C+R","Jennifer Viana",0,1,"2026-05-16",15000.0,0.0,0.0,0.0,0.0,15,"","Cancelled. Counts the $15,000 the client forfeited",0.0],["Chasity Singleton Baby Shower|5/16/2026","Chasity Singleton Baby Shower","Chasity Hines",0,2,"2026-05-16",6825.0,412.5,262.5,1281.0,0.0,15,"","",2219.0],["51295286","Kristine + Bennett Wedding Reception","Kristine Plath",0,0,"2026-05-16",44099.63,1974.43,9.85,16086.0,0.0,15,"","",0.0],["Shiv Gupta Wedding - Mosaic Hallway Long Table Dinner|5/22/2026","Shiv Gupta Wedding - Mosaic Hallway Long Table Dinner","Shiv Gupta",0,2,"2026-05-22",3888.0,198.0,0.0,0.0,0.0,15,"","",274.0],["50479494","David Yeu Wedding C+R","David Yeu",0,0,"2026-05-23",52923.82,2418.82,1789.68,17010.0,410.0,15,"","",0.0],["52531160","Alaina & Damien's Wedding C&R","Alisa Jacks",0,0,"2026-05-24",32445.15,1188.99,0.0,7940.0,0.0,15,"","Credit balance of $11,532 on the account",0.0],["40022512","Marcia Elo + Courtney Milburn Wedding C+R","Marcia Elo",0,0,"2026-06-06",38250.05,1617.33,0.0,12852.0,0.0,15,"","",0.0],["Lauren + Preston Wedding C+R|6/12/2026","Lauren + Preston Wedding C+R","Lauren Bilnoski",0,1,"2026-06-12",46201.54,1892.22,1525.26,12851.0,716.0,15,"","",0.0],["48138372","Ashley Barhorst + Brandon Prescott Wedding Reception","Haley Strickman",0,0,"2026-06-13",34519.44,1324.54,0.0,10000.0,100.0,15,"","",0.0],["Panerai Cocktail Party|6/19/2026","Panerai Cocktail Party","Erica Cipoletta",0,2,"2026-06-19",22114.37,1336.58,850.56,7286.0,0.0,15,"","",3214.0],["59321623","Isabella & Lane Wedding Ceremony & Reception","Nikki Stewart",0,0,"2026-06-20",27181.76,1026.38,0.0,2800.0,2025.0,15,"","",0.0],["Mason Schrade + Madeline Patino Wedding C+R|7/12/2026","Mason Schrade + Madeline Patino Wedding C+R","Mason Schrade",0,1,"2026-07-12",23602.19,911.24,0.0,6901.3,3172.2,15,"","",0.0],["Vanessa Kmeid Wedding Reception|7/25/2026","Vanessa Kmeid Wedding Reception","Vanessa Kmeid",0,1,"2026-07-25",38587.39,1721.06,0.0,11378.8,6419.2,15,"Tulen Agency","",0.0],["61537544","Engagement Party","Piper Hatfield",0,0,"2026-09-05",51983.21,2563.75,0.0,22277.81,5577.19,15,"","",0.0],["Marian and Christian Wedding Reception|9/6/2026","Marian and Christian Wedding Reception","Marian Ghebranious",0,1,"2026-09-06",46587.93,1949.81,0.0,11011.0,1544.0,15,"","",0.0],["Kate & Clark Wedding C & R|9/12/2026","Kate & Clark Wedding C & R","Kate Moses",0,1,"2026-09-12",46933.29,1597.49,4657.5,11092.5,1240.0,15,"","",0.0],["Alira Foundation 14th Annual Gala|9/18/2026","Alira Foundation 14th Annual Gala","Escarle Silva",0,1,"2026-09-18",30700.97,741.84,639.67,6270.0,20350.0,15,"","",16815.0],["62409766","Daniel Mayoral Proposal","Erin McGlasson",0,0,"2026-09-18",2600.0,0.0,100.0,0.0,0.0,15,"","",0.0],["Bahri Line Cocktail Party 2026|9/22/2026","Bahri Line Cocktail Party 2026","Roselyn Geofry",0,2,"2026-09-22",28119.0,1039.5,1081.5,11700.0,0.0,15,"","",0.0],["56141387","ASID Event","Kashay Mendes",0,0,"2026-09-26",42076.48,1864.67,41.45,15680.0,0.0,15,"","",0.0],["56376737","Kourtney and Brandon Wedding C&R","Jessica Montefusco",0,0,"2026-10-03",38464.08,1606.81,0.0,13310.0,0.0,15,"","",0.0],["62074074","Axios Live Event","Chioma Obaji",0,0,"2026-10-06",12534.41,312.26,482.1,720.0,3553.75,15,"","",0.0],["SLB Reception|10/7/2026","SLB Reception","Amy Benedict",0,1,"2026-10-07",29535.62,1235.03,1135.99,9851.0,4851.0,15,"","",0.0],["Victoria Stone + Gunnar Catlett Wedding C+R|10/10/2026","Victoria Stone + Gunnar Catlett Wedding C+R","Victoria Stone",0,1,"2026-10-10",37037.02,1297.64,240.0,10095.0,0.0,15,"","",0.0],["Adjua Goosby Wedding Reception|10/12/2026","Adjua Goosby Wedding Reception","Adjua Goosby",0,2,"2026-10-12",9991.79,541.15,91.14,4571.35,0.0,15,"Organic Website","",1988.0],["Gabby Nguyen Wedding Ceremony + Reception|10/17/2026","Gabby Nguyen Wedding Ceremony + Reception","Gabrielle Nguyen",0,1,"2026-10-17",53508.66,2286.58,1767.08,19601.1,1303.9,15,"","",0.0],["Ashley & Chase Wedding Ceremony & Reception|10/18/2026","Ashley & Chase Wedding Ceremony & Reception","Ashley Homan",0,1,"2026-10-18",16480.51,358.13,0.0,1730.0,500.0,15,"","",0.0],["63511375","Savvy Consultants","Alexia McWhinney",0,0,"2026-10-22",26838.49,789.44,88.45,5595.0,7605.0,15,"","",4897.5],["TSU Alumni Event|10/23/2026","TSU Alumni Event","Jason Palmer",0,1,"2026-10-23",65736.63,565.9,0.0,6859.4,6668.75,7,"","",25725.0],["51256397","Sarah Elliott Wedding Reception","Hedi Shankleton",0,0,"2026-10-24",48841.16,2309.42,0.0,20558.0,0.0,15,"","",0.0],["56079128","Katelyn and Roberto Wedding C+R","Katelyn Juren",0,0,"2026-10-30",36228.24,1453.53,1359.88,11507.0,0.0,15,"","",0.0],["RAL Anniversary Gala|10/30/2026","RAL Anniversary Gala","Tamisha Harris",0,1,"2026-10-30",94380.21,4022.41,0.0,13310.0,14290.0,15,"","",22452.5],["Ashley Plunk Wedding Ceremony & Reception|11/7/2026","Ashley Plunk Wedding Ceremony & Reception","Ashley Plunk",0,1,"2026-11-07",35106.68,1248.56,0.0,10016.0,0.0,15,"","",0.0],["Traci Russell - Houston Fitness Partners|11/12/2026","Traci Russell - Houston Fitness Partners","Traci Russell",0,1,"2026-11-12",32376.78,1315.22,0.0,9222.0,0.0,15,"","",0.0],["61892451","HTLA Gala","Rhonda High",0,0,"2026-11-13",63254.1,3432.29,0.0,29784.0,3741.0,15,"","",0.0],["Abigail & Jake's Wedding Reception|11/14/2026","Abigail & Jake's Wedding Reception","Abigail Clemans",0,1,"2026-11-14",45410.02,1889.44,495.87,15728.3,1197.7,15,"","",0.0],["56672031","Miranda Valdez Wedding Reception","Miranda Valdez",0,0,"2026-11-14",44552.6,1948.49,1234.88,15868.0,0.0,15,"","",0.0],["46594083","Anaah + Kumail Wedding Reception","Zehra Syed",0,0,"2026-11-15",28840.5,1314.06,0.0,3840.0,0.0,15,"","",0.0],["49380287","Foster Village Gala","Abigail Moore",0,0,"2026-11-19",17014.19,558.69,172.96,4032.0,0.0,15,"","Credit balance of $11,516 on the account",0.0],["Nicole Paule Wedding Ceremony & Reception|11/21/2026","Nicole Paule Wedding Ceremony & Reception","Nicole Paule",0,1,"2026-11-21",39115.06,1526.83,0.0,12243.98,0.0,15,"","",0.0],["51638530","Victoria Nguyen Wedding Reception","Rebekah",0,0,"2026-11-21",42736.13,1935.29,497.9,11555.0,0.0,15,"","",0.0],["56974257","Shayan & Devon Wedding Ceremony & Reception","Shayan Ibrahim",0,0,"2026-11-28",36020.48,1471.64,0.0,10350.0,0.0,15,"","",0.0],["57210330","City Kitchen/Tenaris","Steven Amedeo",0,0,"2026-12-01",30504.98,1078.54,0.0,8011.25,1978.75,15,"","",0.0],["59802868","WaterBridge Holiday Party 2026","Scout Morris",0,0,"2026-12-03",67178.85,3350.12,2036.88,32310.0,0.0,15,"","",0.0],["Jim Adler Holiday Party 2026|12/4/2026","Jim Adler Holiday Party 2026","Dineya Garcia",0,1,"2026-12-04",71102.35,3132.28,1919.01,22880.0,0.0,15,"","",0.0],["56275803","Simpson Thacher & Bartlett LLP 2026 Holiday Party","Ciara Rone",0,0,"2026-12-04",48146.9,2190.81,935.8,17512.0,796.0,15,"","",0.0],["Latham & Watkins LLP|12/5/2026","Latham & Watkins LLP","Elizabeth Krichmar",0,1,"2026-12-05",70585.85,2924.3,1685.17,26916.08,3586.0,15,"","",0.0],["Kirkland & Ellis Holiday Party|12/11/2026","Kirkland & Ellis Holiday Party","Wendy Valdez",0,1,"2026-12-11",78105.8,3800.28,0.0,35106.0,3875.0,7,"","",0.0],["Magnolia Oil Holiday Party|12/12/2026","Magnolia Oil Holiday Party","Kristin Plyant",0,1,"2026-12-12",48730.4,1756.59,1874.25,13498.0,5497.0,15,"","",0.0],["56314627","PCL Holiday Party","Robert  Bruce",0,0,"2026-12-12",110514.03,6029.13,0.0,24083.42,0.0,7,"","",42901.0],["56269377","Arena Energy Holiday Party","Meghan  Doyel",0,0,"2026-12-18",69221.85,3477.86,0.0,34223.92,1768.0,7,"","",0.0],["Bailey's Deb Ball|12/26/2026","Bailey's Deb Ball","Alexia McWhinney",0,1,"2026-12-26",8743.8,412.5,336.3,2162.0,1500.0,3,"","",2838.0],["Taylor Mckenzie Wedding C&R|12/31/2026","Taylor Mckenzie Wedding C&R","Taylor Mckenzie",0,1,"2026-12-31",82964.93,3679.01,0.0,29326.0,0.0,3,"","",0.0],["Bailie & Hunter Wedding C + R|1/9/2027","Bailie & Hunter Wedding C + R","Bailie Key",0,1,"2027-01-09",42651.36,1749.74,0.0,14715.5,1272.0,3,"","",0.0],["Jessica Henry Wedding Reception|1/15/2027","Jessica Henry Wedding Reception","Jessica Henry",0,2,"2027-01-15",1998.89,123.75,30.14,873.0,4500.0,3,"","",627.0],["64934716","MRE Consulting Holiday Party","Ella McMillan",0,0,"2027-01-15",40371.76,2091.56,0.0,9371.25,3491.25,3,"","",12775.0],["63101458","Essential Friends Foundation Casino Night","Ollie Reed",0,0,"2027-01-23",21866.76,83.16,0.0,0.0,10750.0,3,"","",9520.0],["Alexis Hester Wedding Ceremony & Reception|2/14/2027","Alexis Hester Wedding Ceremony & Reception","Alexis Hester",0,1,"2027-02-14",23307.03,689.87,0.0,4360.0,0.0,3,"","",0.0],["Kim Bach + Thanh Hoang Wedding Reception|2/27/2027","Kim Bach + Thanh Hoang Wedding Reception","Mili Ramos",0,1,"2027-02-27",47153.43,2052.11,0.0,17860.0,0.0,3,"","",0.0],["63498627","2027 Akin Rodeo Event","Joyce Caballero",0,0,"2027-03-03",93472.4,5520.74,0.0,8000.0,850.0,3,"","",51145.05],["CANCELLING Nicole & Alec Wedding Ceremony & Reception|3/5/2027","CANCELLING Nicole & Alec Wedding Ceremony & Reception","Nicole Ahmadi",0,1,"2027-03-05",15000.0,0.0,0.0,0.0,0.0,11,"","Cancelled. Counts the $15,000 the client forfeited",0.0],["Becca & Chad's Wedding C & R|3/13/2027","Becca & Chad's Wedding C & R","Chad Stevenson",0,1,"2027-03-13",33465.1,1388.67,0.0,10530.0,6750.0,3,"","Counted at the signed contract, $33,465",0.0],["62563512","Charlene & Jeffrey Wedding Reception","Keri Lugo",0,0,"2027-03-13",33924.09,1340.16,0.0,11100.0,0.0,3,"","Counted at the signed contract, $33,924",0.0],["Alex & Neil Wedding Ceremony & Reception|3/20/2027","Alex & Neil Wedding Ceremony & Reception","Kirstin Vaughn",0,1,"2027-03-20",37282.04,1341.7,0.0,10000.0,0.0,3,"","",0.0],["Sanji Suresh Wedding Reception|3/27/2027","Sanji Suresh Wedding Reception","Suresh Chari",0,1,"2027-03-27",98556.59,5102.35,722.56,20700.0,0.0,3,"","Counted at the signed contract, $98,557",32917.5],["Mariah Escobedo & Neel Patel Wedding Ceremony & Reception|3/29/2027","Mariah Escobedo & Neel Patel Wedding Ceremony & Reception","Mariah Escobedo",0,1,"2027-03-29",30670.5,1455.3,0.0,11440.0,2410.0,3,"Tulen Agency","",0.0],["Pam's Diamond Jubilee|4/2/2027","Pam's Diamond Jubilee","Shannon Patak",0,1,"2027-04-02",45434.89,1988.81,0.0,18217.84,0.0,3,"","",0.0],["Ashton Gilliard Wedding Ceremony & Reception|4/3/2027","Ashton Gilliard Wedding Ceremony & Reception","Ashton Gilliard",0,1,"2027-04-03",50143.49,2290.05,974.9,9130.3,3826.95,3,"Tulen Agency","",12722.36],["Katherine & Patrick Wedding Ceremony & Reception|4/16/2027","Katherine & Patrick Wedding Ceremony & Reception","Patrick Niehaus",0,1,"2027-04-16",39050.2,1645.38,120.9,14750.0,0.0,3,"","",0.0],["59724275","Nicole & Tomas Wedding Reception","Nicole Morales",0,0,"2027-04-17",46199.7,2176.02,0.0,19125.0,4725.0,3,"","",0.0],["Sarah Jeffries Wedding Reception|5/1/2027","Sarah Jeffries Wedding Reception","Sarah Jeffries",0,1,"2027-05-01",40065.64,1511.24,0.0,11700.0,0.0,3,"","",0.0],["61542771","Crosby HS Prom 2027","Katrina Newell",0,0,"2027-05-07",46121.4,0.0,0.0,4200.0,7000.0,3,"","",13435.5],["60714307","Lennox Trehern & Clayton Davis Wedding Reception","Lennox Trehern",0,0,"2027-05-13",21296.8,770.88,0.0,4900.0,0.0,3,"Tulen Agency","",0.0],["Emma Stavinoha Wedding Reception|5/15/2027","Emma Stavinoha Wedding Reception","Emma Stavinoha",0,1,"2027-05-15",64418.46,3275.46,0.0,12537.5,5492.5,3,"Tulen Agency","",19750.0],["Katy Ashby Wedding Reception|6/5/2027","Katy Ashby Wedding Reception","Katy Ashby",0,1,"2027-06-05",41487.25,1730.85,0.0,14040.0,0.0,3,"Organic Website","",0.0],["58801736","Gabby & Ryan Wedding Reception","Janet Byrd",0,0,"2027-06-12",47859.85,2210.01,540.0,18040.0,0.0,3,"","",0.0],["Lauren McPhail & Dylan Wedding Ceremony & Reception|6/12/2027","Lauren McPhail & Dylan Wedding Ceremony & Reception","Jamie McPhail",0,1,"2027-06-12",38245.1,1551.66,0.0,12600.0,2900.0,3,"Organic Website","",0.0],["64013391","Charese & D'Eriq Wedding Ceremony & Reception","Tiffany Jones",0,0,"2027-06-24",44857.0,2360.3,0.0,9178.75,1496.25,3,"","",14175.0],["55249108","Reecha Martis Wedding Ceremony + Reception","Reecha Martis",0,0,"2027-08-21",44018.18,1984.46,0.0,14420.0,2330.0,3,"","",0.0],["65422322","Anna Derzapf Wedding Reception","Anna Derzapf",0,0,"2027-09-04",59253.44,3131.04,0.0,14800.0,0.0,0,"","",14600.0],["64245058","Glenfarne Gastech Cocktail Party","Ella Reyes",0,0,"2027-09-15",78856.84,4510.44,340.0,14500.0,0.0,3,"","",30715.0],["Venture Global Gastech Afterparty - PO NUMBER 33857|9/15/2027","Venture Global Gastech Afterparty - PO NUMBER 33857","Phoebe Jewson",0,1,"2027-09-15",143231.99,8120.19,0.0,37100.0,0.0,3,"","",49447.5],["53882785","Kaelee & Gabriel Wedding Reception","Kaelee Albritton",0,0,"2027-09-18",63060.7,3238.62,0.0,30770.0,0.0,3,"","",0.0],["Mariah Carter Wedding Ceremony & Reception|9/18/2027","Mariah Carter Wedding Ceremony & Reception","Mariah Carter",0,1,"2027-09-18",44918.45,1957.89,0.0,17200.0,0.0,3,"Tulen Agency","",0.0],["Gracelyn Keener Wedding Ceremony & Reception|9/25/2027","Gracelyn Keener Wedding Ceremony & Reception","Gracelyn Keener",0,1,"2027-09-25",66313.65,2961.09,0.0,26000.0,0.0,3,"","",0.0],["63746299","Paul Bar Mitzvah","Dillon Swain",0,0,"2027-09-25",48159.56,2229.56,0.0,6900.0,5080.0,3,"","",13240.0],["Dione and Danika Wedding C&R|10/9/2027","Dione and Danika Wedding C&R","Monique Wisdom",0,1,"2027-10-09",37746.64,1283.37,607.19,9600.0,0.0,3,"","",0.0],["Anjali Kalra & Christian Alvarez Wedding C&R|10/16/2027","Anjali Kalra & Christian Alvarez Wedding C&R","Bindu Kalra",0,1,"2027-10-16",62699.29,2610.55,0.0,23400.0,2400.0,3,"Tulen Agency","",0.0],["63582018","Emery & Ethan's Wedding Ceremony & Reception","Robert Shipman",0,0,"2027-10-22",58592.75,2976.35,474.0,9435.0,2815.0,3,"","",19650.0],["Morgan Kloesel Wedding Ceremony &Reception|10/23/2027","Morgan Kloesel Wedding Ceremony &Reception","Morgan Kloesel",0,1,"2027-10-23",45143.55,1904.43,0.0,14750.0,0.0,3,"Organic Website","",0.0],["Gabby Meyer Wedding Ceremony & Reception|10/30/2027","Gabby Meyer Wedding Ceremony & Reception","Gabby Meyer",0,1,"2027-10-30",38341.63,1512.23,200.0,11800.0,0.0,3,"","",0.0],["64697855","50th Anniversary Awards Celebration","Laura Murillo",0,0,"2027-11-05",88867.42,545.82,0.0,0.0,0.0,3,"","",49500.0],["62973419","Weinberger/Brochstein B'nai Mitzvah","Sarah Taibel",0,0,"2027-11-06",50378.17,2114.97,4000.0,16500.0,0.0,3,"","",0.0],["Tessa & Max Wedding Ceremony & Reception|11/12/2027","Tessa & Max Wedding Ceremony & Reception","Tonya Tellepsen",0,1,"2027-11-12",85249.11,4551.11,0.0,19500.0,2500.0,3,"","",25150.0],["Elizabeth & Ethan Wedding Ceremony & Reception|11/13/2027","Elizabeth & Ethan Wedding Ceremony & Reception","Lauren Ehly",0,1,"2027-11-13",39974.88,1566.68,0.0,11800.0,0.0,3,"","",0.0],["62762509","Melissa Collins Wedding Ceremony & Reception","Melissa Collins",0,0,"2027-11-13",52391.88,2467.08,540.0,9750.0,0.0,3,"","",14850.0],["Jessica Figueredo Wedding Ceremony & Reception|11/20/2027","Jessica Figueredo Wedding Ceremony & Reception","Jessica Figueredo",0,1,"2027-11-20",49638.06,2330.46,600.0,9900.0,0.0,3,"","",10950.0],["64884614","Danitra Key Wedding Ceremony & Reception","Danitra Key",0,0,"2027-11-27",57943.76,2858.96,0.0,9750.0,0.0,3,"","",17850.0],["Summit Industrial Holiday Party|12/10/2027","Summit Industrial Holiday Party","Jessica Sanchez",0,1,"2027-12-10",62363.1,2974.7,620.0,13800.0,0.0,3,"","",15800.0],["65494130","Mary Martinez Wedding Reception","Mary Martinez",0,0,"2027-12-18",63642.32,3324.92,0.0,17600.0,2625.0,0,"Tulen Agency","",14600.0],["Aaminah Shamoon Wedding Reception|12/19/2027","Aaminah Shamoon Wedding Reception","Aaminah Shamoon",0,1,"2027-12-19",38068.85,1580.45,0.0,3000.0,0.0,3,"","",11850.0],["64166154","Daisy Funk Bat Mitzvah","Laura Funk",0,0,"2028-01-29",65527.18,3346.78,0.0,9025.0,3400.0,3,"","",22800.0],["Jenni Daum Wedding Ceremony & Reception|3/11/2028","Jenni Daum Wedding Ceremony & Reception","Jenni Daum",0,1,"2028-03-11",43625.93,1870.61,0.0,14750.0,0.0,3,"Tulen Agency","",0.0],["66189943","Connor Schafer Wedding Reception","Connor Schafer",0,0,"2028-11-11",64962.87,3545.27,0.0,14175.0,1575.0,0,"Tulen Agency","",18250.0]];
+/* Company progress to the team threshold in percent of the threshold, one decimal: q qualified, c contracted,
+   t tentative, p projected (tentative at 90%). From commissions/company.py, the same figure on every tracker
+   (venue exports plus Jackson & Company catering billed separately at our venues). No company dollars (rule 1). */
+const CO={"2026":{"q":128.1,"c":19.6,"t":0.0,"p":147.7},"2027":{"q":0.0,"c":34.9,"t":12.4,"p":46.1},"2028":{"q":0.0,"c":2.4,"t":0.7,"p":3.1}};
+
+
+/* ─── plan terms ────────────────────────────────────────────── */
+const QUOTA = 2000000, RATE = 0.02;
+const TEAM_RATE = 0.005, NEW_CLIENT_RATE = 0.02;
+/* Plan terms by year. 2026 per the June 26, 2026 letter; 2027 per the
+   October 30, 2026 letter. 2028 falls back to 2027 terms until a letter exists. */
+const PLAN = {
+  2026: { co: 6500000,  gate: false, label: '2026 plan terms',
+          payout: 'Paid in Q1 2027, to employees still active at payout.',
+          teamNote: '0.5% of company qualified revenue above $6,500,000, paid even if you miss your own quota.' },
+  2027: { co: 10500000, gate: true, label: '2027 plan terms',
+          payout: 'Paid twice a year: late July 2027 for revenue above quota qualified by June 30, and late January 2028 for the rest. Only to employees active on the payout date.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' },
+  2028: { co: 10500000, gate: true, label: '2027 plan terms (no 2028 letter yet)',
+          payout: 'No 2028 letter yet. Shown on 2027 terms.',
+          teamNote: '0.5% of company qualified revenue above $10,500,000, paid only once your own $2,000,000 quota is met.' }
+};
+const plan = y => PLAN[y] || PLAN[2027];
+const YEARS = [{label:'2026',v:2026},{label:'2027',v:2027},{label:'2028',v:2028}];
+const W_TENT = 0.90;   // tentative events weighted at 90%, matching the executive dashboard
+
+/* Liquor tax. Confirmed by S.L. August 2026: 80% of the beverage column is
+   treated as liquor and carries the 6.7% Texas mixed beverage gross receipts
+   tax. The company pays that tax, so it is removed from the beverage column
+   before qualified revenue is calculated. Net effect: 5.36% of beverage. */
+const LIQUOR_SHARE = 0.80;
+const LIQUOR_TAX   = 0.067;
+const BEV_TAX      = LIQUOR_SHARE * LIQUOR_TAX;   // 0.0536
+const SNAPSHOT = new Date('2026-12-20T00:00:00');
+const ML = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* Qualified revenue, matching the payout method: grand total, less sales tax,
+   less the credit card fee, less 5.36% of beverage. Discounts are already in
+   the grand total. Planner fees are not in the export and are not deducted.
+   Row layout: [id, name, contact, ownerIdx, venueIdx, date, grandTotal,
+   salesTax, cardFee, beverage, discounts, statusFlags, source, note, catering] */
+const CATERING_FROM = '2026-09-01';   // venue plus catering packages began showing up in September 2026
+
+const REP_IDX = 0;   // this build shows Addie Ford only
+let rRep = REP_IDX, rYr = 2026, cYr = 2026;
+let eWho = REP_IDX, eYr = 2026, eVenue = 'all', eStatus = 'all';
+let charts = {};
+
+/* ─── helpers ───────────────────────────────────────────────── */
+const fmt  = v => '$' + Math.round(v).toLocaleString();
+const fmtK = v => v >= 1000000 ? '$' + parseFloat((v/1000000).toFixed(2)) + 'M'
+               : v >= 1000 ? '$' + Math.round(v/1000) + 'K' : '$' + Math.round(v);
+
+function liqTax(e) { return e[9] * BEV_TAX; }   // e[9] is the beverage column
+function bev(e)    { return e[9]; }
+
+function rv(e) {
+  return Math.max(0, e[6] - e[7] - e[8] - liqTax(e));
+}
+function st(e) {                      // 2 qualified, 1 contracted, 0 tentative
+  const f = e[11];
+  if ((f & 15) === 15) return 2;
+  if ((f & 3) === 3)   return 1;
+  return 0;
+}
+function blockers(e) {
+  const f = e[11], o = [];
+  if ((f & 4) && !(f & 1)) o.push('held but contract not signed');
+  else if ((f & 4) && !(f & 8)) o.push('balance due or not closed out');
+  return o;
+}
+const yrOf   = e => +e[5].slice(0,4);
+const monOf  = e => +e[5].slice(5,7) - 1;
+const sum    = (a, f) => a.reduce((t,x) => t + f(x), 0);
+
+function pick(year, ownerIdx) {
+  return EV.filter(e => yrOf(e) === year && (ownerIdx === undefined || e[3] === ownerIdx));
+}
+function split(list) {
+  const b = [0,0,0];
+  list.forEach(e => { b[st(e)] += rv(e); });
+  return { tentative:b[0], contracted:b[1], qualified:b[2] };
+}
+function project(sp) {                       // qualified + contracted at 100%, tentative at 90%
+  return sp.qualified + sp.contracted + sp.tentative * W_TENT;
+}
+function commOn(v) { return Math.max(0, v - QUOTA) * RATE; }
+
+function yearFrac(year) {
+  if (year < SNAPSHOT.getFullYear()) return 1;
+  if (year > SNAPSHOT.getFullYear()) return 0;
+  const s = new Date(year,0,1), t = new Date(year+1,0,1);
+  return (SNAPSHOT - s) / (t - s);
+}
+const CO0 = { q:0, c:0, t:0, p:0 };
+const coOf = y => CO[y] || CO0;
+const pct  = v => (Math.round(v * 10) / 10).toFixed(1) + '%';
+
+/* ─── nav & controls ────────────────────────────────────────── */
+function setSection(id, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  ({ rep:renderRep, company:renderCompany, events:renderEvents }[id] || (()=>{}))();
+}
+
+function buildBtns(hostId, items, isOn, onPick, cls, label) {
+  const host = document.getElementById(hostId);
+  host.innerHTML = (label ? '<span class="btn-group-label">' + label + '</span>' : '') +
+    items.map((it,i) =>
+      '<button class="' + cls + (isOn(it,i) ? ' active' : '') + '" data-i="' + i + '">' + it.label + '</button>'
+    ).join('');
+  host.querySelectorAll('button').forEach(b => {
+    b.onclick = () => { onPick(items[+b.dataset.i], +b.dataset.i); renderAll(); };
+  });
+}
+
+/* ─── commission tab ────────────────────────────────────────── */
+function renderRep() {
+  buildBtns('r-yr-btns', YEARS, it => it.v === rYr, it => rYr = it.v, 'yr-btn');
+
+  const list = pick(rYr, rRep);
+  const s = split(list);
+  const over = Math.max(0, s.qualified - QUOTA);
+  const weighted = project(s);                       // qualified + contracted + tentative x90%
+  const projComm  = commOn(weighted);
+  const frac = yearFrac(rYr);
+  const pace = QUOTA * frac;
+  const delta = s.qualified - pace;
+
+  const bonusEvents = [];   // no origination data yet
+  const bonus = 0;
+  const P = plan(rYr);
+  document.getElementById('hdr-terms').textContent = P.label;
+  document.getElementById('r-payout').innerHTML = P.payout;
+  const C = coOf(rYr);
+  const teamOK = !P.gate || s.qualified >= QUOTA;
+  const team = 0;   // team commission is shown as a percentage only, never dollars (Marwah, Dec 6 2026)
+  const earned = over * RATE + bonus + team;
+
+  document.getElementById('r-kpis').innerHTML = [
+    { l:'Qualified revenue', v:fmt(s.qualified),
+      s: frac > 0 && frac < 1
+        ? (delta >= 0 ? '<span class="up">' + fmt(delta) + ' ahead of</span>' : '<span class="down">' + fmt(-delta) + ' under</span>') + ' an even pace for the date'
+        : (rYr > 2026 ? 'Nothing qualifies until events run' : 'Year complete') },
+    { l: s.qualified > QUOTA ? 'Above quota' : 'Gap to quota',
+      v: fmt(s.qualified > QUOTA ? over : QUOTA - s.qualified),
+      s: s.qualified > QUOTA ? 'Every dollar here pays 2%' : 'Commission starts once this reaches zero' },
+    { l:'Contracted, not qualified', v:fmt(s.contracted),
+      s:'' },
+    { l:'Projected commission', v:fmt(projComm),
+      s: fmt(earned) + ' earned so far. Team commission is on the Company tab' }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+
+  const pQ = Math.min(100, s.qualified / QUOTA * 100);
+  const pC = Math.min(100 - pQ, s.contracted / QUOTA * 100);
+  const pT = Math.min(100 - pQ - pC, s.tentative / QUOTA * 100);
+  document.getElementById('r-rail').innerHTML =
+    '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
+    '<div class="rail-seg" style="width:' + pC + '%;background:#378ADD;"></div>' +
+    '<div class="rail-seg" style="width:' + pT + '%;background:#EF9F27;"></div>' +
+    (frac > 0 && frac < 1 ? '<div class="rail-mark" style="left:' + (frac*100) + '%;"></div>' : '');
+
+
+  // monthly buckets
+  const mQ = Array(12).fill(0), mC = Array(12).fill(0), mT = Array(12).fill(0), mN = Array(12).fill(0);
+  list.forEach(e => {
+    const m = monOf(e), v = rv(e), s2 = st(e);
+    if (s2 === 2) mQ[m] += v; else if (s2 === 1) mC[m] += v; else mT[m] += v;
+    mN[m]++;
+  });
+  let run = 0; const cum = mQ.map(v => run += v);
+  let runP = 0; const cumP = ML.map((_,i) => runP += mQ[i] + mC[i] + mT[i] * W_TENT);
+  const paceLine = ML.map((_,i) => QUOTA * (i+1) / 12);
+
+  if (charts.r) charts.r.destroy();
+  charts.r = new Chart(document.getElementById('r-chart'), {
+    data: { labels: ML, datasets: [
+      { type:'bar', label:'Qualified',  data:mQ.map(Math.round), backgroundColor:'#185FA5', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Contracted', data:mC.map(Math.round), backgroundColor:'#378ADD', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'bar', label:'Tentative',  data:mT.map(Math.round), backgroundColor:'#EF9F27', borderRadius:3, stack:'a', barPercentage:0.55, order:3 },
+      { type:'line', label:'Cumulative qualified', data:cum.map(Math.round), yAxisID:'y1', borderColor:'#1a1a18', borderWidth:2, pointRadius:0, tension:.2, order:1 },
+      { type:'line', label:'Cumulative projected', data:cumP.map(Math.round), yAxisID:'y1', borderColor:'#185FA5', borderDash:[5,4], borderWidth:2, pointRadius:0, tension:.2, order:1 },
+      { type:'line', label:'Even pace to quota', data:paceLine.map(Math.round), yAxisID:'y1', borderColor:'#D3D1C7', borderWidth:1.8, pointRadius:0, order:2 }
+    ]},
+    options: { responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c => ' ' + c.dataset.label + ': ' + fmtK(c.raw)}} },
+      scales:{
+        x:{ stacked:true, grid:{display:false}, ticks:{font:{size:11},autoSkip:false,maxRotation:0} },
+        y:{ stacked:true, grid:{color:'rgba(0,0,0,0.06)'}, ticks:{font:{size:11},callback:v=>fmtK(v)} },
+        y1:{ position:'right', grid:{display:false}, min:0,
+             max:Math.max(QUOTA, Math.ceil(Math.max(run, runP)/500000)*500000),
+             ticks:{font:{size:11},callback:v=>fmtK(v)} }
+      } }
+  });
+
+  document.getElementById('r-month-table').innerHTML =
+    '<thead><tr><th>Month</th><th class="num">Events</th><th class="num">Qualified</th>' +
+    '<th class="num">Contracted</th><th class="num">Tentative</th>' +
+    '<th class="num">Cumulative qualified</th>' +
+    '<th class="num">Cumulative projected<span class="sub" style="font-weight:400;">tentative at 90%</span></th></tr></thead><tbody>' +
+    ML.map((m,i) => {
+      const crossed = cumP[i] >= QUOTA && (i === 0 || cumP[i-1] < QUOTA);
+      return '<tr class="dr"><td>' + m + '</td><td class="num">' + (mN[i] || '<span class="muted">0</span>') +
+      '</td><td class="num">' + (mQ[i] ? fmt(mQ[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + (mC[i] ? fmt(mC[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + (mT[i] ? fmt(mT[i]) : '<span class="muted">&ndash;</span>') +
+      '</td><td class="num">' + fmt(cum[i]) +
+      '</td><td class="num"' + (cumP[i] >= QUOTA ? ' style="color:#0f6e56;font-weight:500;"' : '') + '>' + fmt(cumP[i]) +
+      (crossed ? '<span class="sub" style="color:#0f6e56;">clears quota here</span>' : '') + '</td></tr>';
+    }).join('') +
+    '<tr class="tot"><td>Total</td><td class="num">' + list.length + '</td><td class="num">' + fmt(s.qualified) +
+    '</td><td class="num">' + fmt(s.contracted) + '</td><td class="num">' + fmt(s.tentative) +
+    '</td><td class="num">' + fmt(s.qualified) + '</td><td class="num">' + fmt(weighted) + '</td></tr></tbody>';
+
+  const teamProjOK = !P.gate || weighted >= QUOTA;
+  const coK = fmtK(P.co);
+  const money = (v, big) => '<td class="num" style="font-size:' + (big ? '17px;' : '15px;') +
+    (v > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' + fmt(v) + '</td>';
+
+  document.getElementById('r-ledger').innerHTML =
+    '<thead><tr><th></th><th class="num">Earned to date</th><th class="num">Projected at year end</th></tr></thead><tbody>' + [
+    { n:'Individual commission',
+      d: s.qualified > QUOTA ? fmt(over) + ' above quota &times; 2%' : fmt(QUOTA - s.qualified) + ' short of the $2M threshold',
+      v: over * RATE,
+      p: projComm,
+      pd: weighted > QUOTA ? fmt(weighted - QUOTA) + ' above quota &times; 2%' : fmt(QUOTA - weighted) + ' short' },
+    { n:'New client bonus', d:'None recorded yet', v: bonus, p: bonus, pd:'' },
+  ].map(l => '<tr><td>' + l.n + '<span class="sub">' + l.d + '</span></td>' + money(l.v) +
+    '<td class="num" style="font-size:15px;' + (l.p > 0 ? 'color:#0f6e56;font-weight:500;' : 'color:#b4b2a9;') + '">' +
+    fmt(l.p) + '<span class="sub">' + l.pd + '</span></td></tr>').join('') +
+    '<tr><td>Team commission<span class="sub">Company progress to the ' + coK + ' threshold' +
+      (P.gate ? (teamOK ? '. Your quota is met' : '. Needs your own quota met first') : '') + '</span></td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.q) + '</td>' +
+    '<td class="num" style="font-size:15px;color:#1a1a18;">' + pct(C.p) + '<span class="sub">' +
+      (P.gate && !teamProjOK ? '. Needs your own quota met first' : '') + '</span></td></tr>' +
+    '<tr class="tot"><td>Total<span class="sub">Excludes team commission</span></td>' +
+    money(earned, true) + money(projComm + bonus, true) + '</tr></tbody>';
+
+  // catering credit, September 2026 onward
+  document.getElementById('r-cat-lbl').textContent = rYr === 2026 ? 'Catering credit, September 2026 onward' : 'Catering credit';
+  const catList = list.filter(e => e[14] > 0 && e[5] >= CATERING_FROM);
+  const catQ = sum(catList.filter(e => st(e) === 2), e => e[14]);
+  const catC = sum(catList.filter(e => st(e) === 1), e => e[14]);
+  const catT = sum(catList.filter(e => st(e) === 0), e => e[14]);
+  const catProj = catQ + catC + catT * W_TENT;
+  const commNoCat = commOn(weighted - catProj);
+  const catLift = projComm - commNoCat;
+  document.getElementById('r-cat-kpis').innerHTML = [
+    { l:'Qualified revenue from catering', v:fmt(catQ), s: catList.filter(e => st(e) === 2).length + ' events' },
+    { l:'Contracted catering', v:fmt(catC + catT), s:'' },
+    { l:'Commission lift from catering', v:fmt(catLift), s: catLift > 0 ? 'Without catering the projection would be ' + fmt(commNoCat) : 'No lift yet' }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+  document.getElementById('r-cat-note').innerHTML =
+    rYr === 2026 ? '' : 'For events booked before January 1, 2027, catering counts where it was on your proposal or contract.';
+
+  const byVenue = VENUES.map((_,vi) => sum(list.filter(e => e[4] === vi), e => rv(e)));
+  if (charts.rv) charts.rv.destroy();
+  charts.rv = new Chart(document.getElementById('r-venue-chart'), {
+    type:'doughnut',
+    data:{ labels:VENUES, datasets:[{ data:byVenue.map(Math.round), backgroundColor:['#185FA5','#378ADD','#EF9F27'], borderWidth:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'58%',
+      plugins:{ legend:{position:'bottom',labels:{font:{size:11},boxWidth:10,boxHeight:10,padding:12}},
+        tooltip:{callbacks:{label:c => ' ' + c.label + ': ' + fmtK(c.raw)}} } }
+  });
+}
+
+/* ─── company tab ───────────────────────────────────────────── */
+function renderCompany() {
+  buildBtns('c-yr-btns', YEARS, it => it.v === cYr, it => cYr = it.v, 'yr-btn');
+
+  const P = plan(cYr), C = coOf(cYr);
+  const mine = split(pick(cYr, REP_IDX)), mineProj = project(mine);
+  const qMet = mine.qualified >= QUOTA, pMet = mineProj >= QUOTA;
+  document.getElementById('c-team-note').innerHTML = P.teamNote;
+  document.getElementById('c-rail-lbl').textContent = 'Company progress to the $' + P.co.toLocaleString() + ' team threshold';
+  document.getElementById('c-rail-scale').innerHTML = '<span>0%</span><span>50%</span><span>100% = ' + fmtK(P.co) + ' threshold</span>';
+
+  document.getElementById('c-kpis').innerHTML = [
+    { l:'Company qualified revenue', v:pct(C.q), s:'of the ' + fmtK(P.co) + ' threshold' },
+    { l:'Company projected at year end', v:pct(C.p), s:'of the threshold' },
+    { l:'Team threshold', v:'$' + P.co.toLocaleString(), s:'0.5% of qualified company revenue above it' },
+    { l:'Your quota gate', v: !P.gate ? 'Not required' : qMet ? 'Met' : 'Not yet met',
+      s: !P.gate ? 'Paid even if you miss your own quota'
+         : qMet ? 'Your qualified revenue has cleared $2,000,000'
+         : 'Team commission needs your own $2,000,000 qualified first' + (pMet ? '. Your projection clears it' : '') }
+  ].map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+    '</div><div class="kpi-sub">' + k.s + '</div></div>').join('');
+
+  const pQ = Math.min(100, C.q);
+  const pP = Math.max(0, Math.min(100 - pQ, C.p - C.q));
+  document.getElementById('c-rail').innerHTML =
+    '<div class="rail-seg" style="width:' + pQ + '%;background:#185FA5;"></div>' +
+    '<div class="rail-seg" style="width:' + pP + '%;background:#378ADD;"></div>';
+}
+
+/* ─── events tab ────────────────────────────────────────────── */
+function renderEvents() {
+  buildBtns('e-yr-btns', YEARS, it => it.v === eYr, it => eYr = it.v, 'yr-btn');
+  buildBtns('e-venue-btns', [{label:'All venues',v:'all'}].concat(VENUES.map((v,i) => ({label:v, v:i}))),
+    it => it.v === eVenue, it => eVenue = it.v, 'venue-btn');
+  buildBtns('e-status-btns', [{label:'All',v:'all'},{label:'Qualified',v:2},{label:'Contracted',v:1},{label:'Tentative',v:0}],
+    it => it.v === eStatus, it => eStatus = it.v, 'yr-btn');
+
+  const list = pick(eYr)
+    .filter(e => eWho === 'all' || e[3] === eWho)
+    .filter(e => eVenue === 'all' || e[4] === eVenue)
+    .filter(e => eStatus === 'all' || st(e) === eStatus)
+    .sort((a,b) => a[5] < b[5] ? -1 : 1);
+
+  const pills = ['<span class="pill pp">Tentative</span>','<span class="pill pd">Contracted</span>','<span class="pill pc">Qualified</span>'];
+  const total = sum(list, e => rv(e));
+
+  document.getElementById('e-table').innerHTML =
+    '<thead><tr><th>Date</th><th>Event</th><th>Booker</th><th>Venue</th><th>Source</th>' +
+    '<th class="num">Grand total</th><th class="num">Qualified revenue</th><th>Status</th></tr></thead><tbody>' +
+    (list.length ? list.map(e => {
+      const b = blockers(e);
+      return '<tr class="dr"><td class="num" style="text-align:left;">' + e[5] + '</td>' +
+        '<td>' + e[1] + '<span class="sub">' + (e[2] || '&ndash;') + '</span></td>' +
+        '<td>' + OWNERS[e[3]] + '</td><td>' + VENUES[e[4]] + '</td>' +
+        '<td>' + (e[12] || '<span class="muted">&ndash;</span>') + '</td>' +
+        '<td class="num">' + fmt(e[6]) + (e[7] ? '<span class="sub">incl. ' + fmt(e[7]) + ' sales tax</span>' : '') + '</td>' +
+        '<td class="num">' + fmt(rv(e)) +
+          (liqTax(e) ? '<span class="sub">less ' + fmt(liqTax(e)) + ' liquor tax</span>' : '') +
+          (e[8] ? '<span class="sub">less ' + fmt(e[8]) + ' card fee</span>' : '') +
+          '</td>' +
+        '<td>' + pills[st(e)] + (b.length ? '<span class="sub">' + b.join(', ') + '</span>' : '') +
+        (e[13] ? '<span class="sub">' + e[13] + '</span>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="8" style="text-align:center;padding:30px;color:#b4b2a9;">No events match these filters.</td></tr>') +
+    (list.length ? '<tr class="tot"><td colspan="5">' + list.length + ' events</td><td class="num">' + fmt(sum(list, e => e[6])) + '</td><td class="num">' + fmt(total) + '</td><td></td></tr>' : '') +
+    '</tbody>';
+}
+
+/* ─── go ────────────────────────────────────────────────────── */
+function renderAll() {
+  renderRep();
+  renderCompany();
+  renderEvents();
+}
+renderAll();
+</script>
+</body>
+</html>
