@@ -1,7 +1,7 @@
 # Commission Tracker — Rebekah Wesley, Jackson & Company
 ## Complete build and rules specification
 
-**Last updated:** December 6, 2026
+**Last updated:** January 1, 2027
 **Current snapshot:** December 1, 2026
 **Maintained by:** Marwah Iles, Director of Sales
 
@@ -60,7 +60,8 @@ This is a real exposure and is tracked in Open Items.
 ### 2027 — signed letter, several rulings still open
 
 From the compensation letter dated October 30, 2026, signed by the COO, effective
-January 1, 2027. Rebekah had not countersigned as of this writing.
+January 1, 2027. Rebekah countersigned on December 15, 2026, with a handwritten
+note on page 2 (below). Marwah confirmed on January 1, 2027 that Seb agreed to it.
 
 | Term | Value |
 |---|---|
@@ -101,29 +102,29 @@ date, and continued active employment through that date is a condition. The
 Company may recover commission already paid if an event later cancels, refunds or
 is discounted.
 
-### 2027 rulings not in the letter
+### 2027: the page 2 note and the remaining rulings
 
-Three things govern the 2027 build that the letter does not state. All three are
-flagged on the dashboard itself so nobody reads them as settled.
+**Page 2 note (countersigned December 15, 2026, agreed by Seb):** "additional items
+booked under the contract, including but not limited to décor, valet, entertainment,
+ice sculptures, and security officers, will be considered qualified revenue. However,
+only the markup charged to the client will be applied toward qualified revenue,
+rather than the full amount currently being counted." Because Section 9 requires
+written, signed changes, the note is what puts markup-only treatment on paper.
 
-**Staff services — OPEN.** Appear on neither the included nor the excluded list.
-Carried at gross, matching 2026, because the letter removed nothing and the status
-quo is the safer default. Worth $374,956 on the 2026 book, about 28% of qualified
-revenue. This is the largest unresolved question in the plan.
+**Rentals and add-ons at markup.** Both count at the markup only in 2027. Add-ons are
+the Tripleseat item columns `Additional Items`, `Security` and `Valet` (payload field
+17, `F.ADD`, also still inside field 8 so older pages read the same). `Venue Rental`
+and the item-level `Other` stay at full value: the letter includes venue rental on
+venue catering she books, and `Other` is not named in the note. 2026 counts rentals
+and add-ons at gross and is unchanged.
 
-**Rentals at margin — agreed verbally, absent from the letter.** Only the upcharge
-counts. The worked example given was a linen costing $10 and charged at $30, so
-$20 counts. Section 9 of the letter says it supersedes all prior compensation
-discussions and that modifications must be in writing and signed, which means this
-rule does not currently exist on paper. Anyone reading the letter cold would score
-rentals at gross or omit them.
+**Markup rate: placeholder.** 0.67 of the charge, from the worked example of a linen
+costing $10 and charged at $30. Tripleseat has no cost field. Rebekah keeps a
+spreadsheet backed by receipts; once it arrives, per-event costs replace the flat
+rate for both rentals and add-ons. The page says the figure is a placeholder.
 
-**Rental margin rate — placeholder.** Set to 0.67, derived from that worked
-example. It is not a measurement. Tripleseat carries what the client was charged
-and has no cost field anywhere in the export, so the margin cannot be computed
-from the system of record. Rebekah keeps a spreadsheet backed by receipts. Until
-per-event cost data arrives, the dashboard applies the flat 0.67 and says so in
-the open-items list and again under the category chart.
+**Staff services.** Not named on either list in the letter and not excluded, so
+they count at gross, matching 2026. No longer flagged as open on the page.
 
 ---
 
@@ -140,7 +141,7 @@ qualified = Menu
           + Beverages × (1 − liqShare × liqTax)
           + Rentals + "Rentals   Astorian"          [at gross, or × rentMargin]
           + Staff Services                           [if plan includes them]
-          + Additional Items + Security + Valet
+          + Additional Items + Security + Valet     [at gross, or × rentMargin: 2027]
           + Venue Rental + Other(item category)
           + Production Fee                           [2027 only]
 ```
@@ -149,7 +150,9 @@ qualified = Menu
 three spaces in `Rentals   Astorian` — match the header exactly.
 
 `Additional Items`, `Security`, `Valet`, `Venue Rental` and the item-level `Other`
-are summed into a single "other categories" bucket in the payload.
+are summed into a single "other categories" bucket in the payload (field 8). The
+add-on part of it (`Additional Items` + `Security` + `Valet`) is also carried on its
+own as field 17, so the 2027 plan can count it at the markup.
 
 ### Liquor tax adjustment
 
@@ -663,6 +666,18 @@ Every ruling and change, with its reason.
   so 2026 was most likely applied correctly and 2027 is a deliberate improvement,
   not a correction of an error.
 
+### January 2027
+- **Letter countersigned** by Rebekah on December 15, 2026, with the page 2 note
+  putting add-ons (décor, valet, entertainment, ice sculptures, security) at markup
+  only. Seb agreed (Marwah, Jan 1 2027).
+- **Add-ons at markup in 2027**, same placeholder rate as rentals. 2026 unchanged
+  (restore check against the Dec 27 page: 0 differences). On the Dec 31 data the
+  2027 projection falls $2,525, from $129,593 to $127,069.
+- **Staff services** at gross for 2027, no longer shown as open.
+- **Known gap to check:** a separately built tracker in the sales competition
+  project reads 2026 qualified $2,710,996 against this tracker's $2,704,967 at
+  Dec 31 ($181 of commission). Tie it out before the Q4 statement.
+
 ### December 2026
 - **Test-record filter added** after a 2029-dated "TS TEST" row appeared.
 - **Reconciliation reporting sliced** by year and status, after a raw count of 37
@@ -743,16 +758,9 @@ credits revenue to the year the event takes place, so January should pay out on
 2026 terms — but the asymmetry between a signed document and a remembered
 conversation is worth closing with a written confirmation.
 
-**Staff services ruling for 2027.** $374,956 on the current book, about 28% of
-qualified revenue. Not on either list in the letter. Currently carried at gross.
-
-**Rental cost data format.** Needed to replace the 0.67 placeholder with per-event
-actuals. Must exist from January 1 — reconstructing three months of rental costs
-in March is how this becomes an argument.
-
-**Rentals-at-margin not in the letter.** The agreed rule does not appear in the
-document that supersedes prior discussions. Needs a line in the letter, not an
-email.
+**Rental and add-on cost data.** Needed to replace the 0.67 placeholder with
+per-event actuals, for rentals and add-ons both. Rebekah keeps the spreadsheet;
+it must exist from January 1, and the build needs its format to read it.
 
 **No January 2027 payout date in the 2027 plan.** Her Q4 2026 commission is
 payable in January 2027 under the 2026 quarterly cadence. The 2027 letter replaces
