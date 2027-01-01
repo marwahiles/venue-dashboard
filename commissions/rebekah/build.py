@@ -176,13 +176,18 @@ def build(export_dir, snap, floor):
         venue = d['Offsite Venue'].strip() or 'Offsite / unassigned'
         if cancelled and code in (1, 2):
             # retained cancellation revenue: the Grand Total, no deductions (shared rule 3)
-            row = [name, dt, venue, d['Type'].strip(), 0.0, 0.0, 0.0, 0.0, gt, 0.0, 0.0, 0.0, code, due, 0, gt]
+            row = [name, dt, venue, d['Type'].strip(), 0.0, 0.0, 0.0, 0.0, gt, 0.0, 0.0, 0.0, code, due, 0, gt, 1, 0.0]
         else:
             rent = cats['Rentals'] + cats['Rentals   Astorian']
-            oth = cats['Additional Items'] + cats['Security'] + cats['Valet'] + cats['Venue Rental'] + cats['Other']
+            # add-ons (field 17) are the part of "other" that the 2027 letter's page 2 note counts at markup only:
+            # decor, valet, entertainment, ice sculptures, security officers (countersigned Dec 15 2026). They stay
+            # inside field 8 too, so 2026 and older pages read exactly as before.
+            addon = cats['Additional Items'] + cats['Security'] + cats['Valet']
+            oth = addon + cats['Venue Rental'] + cats['Other']
             hold = 1 if code in (0, 1) and dt < snap_iso and due <= 0 else 0
             row = [name, dt, venue, d['Type'].strip(), cats['Menu'], cats['Beverages'], rent, cats['Staff Services'],
-                   oth, money(d['Production Fee']), money(d['Convenience Fee']), money(d['Sales Tax']), code, due, hold, gt]
+                   oth, money(d['Production Fee']), money(d['Convenience Fee']), money(d['Sales Tax']), code, due, hold, gt,
+                   0, addon]
             if hold:
                 flags['past_open'].append((name, dt, st))
         recon = actual + money(d['Production Fee']) + money(d['Convenience Fee']) + money(d[gt_other]) + money(d['Sales Tax'])
@@ -203,7 +208,7 @@ def build(export_dir, snap, floor):
             venues.append(r[2])
     for r in ev:
         r[2] = venues.index(r[2])
-        for i in (4, 5, 6, 7, 8, 9, 10, 11, 13, 15):
+        for i in (4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17):
             r[i] = r2(r[i])
     facts = dict(export=f, snapshot=snap_iso, floor=floor, events=len(ev), dropped_tastings=dropped_tastings,
                  dropped_cancelled=dropped_cancelled, item_other=item_other)
@@ -253,6 +258,67 @@ def patch_template(h):
     if old in h:
         h = h.replace(old, new, 1)
     assert new in h, 'field-map patch missing'
+    return patch_addons(h)
+
+
+def ensure(h, old, new, label):
+    """Idempotent single replacement: done if `new` is already there, else `old` must appear exactly once."""
+    if new in h:
+        return h
+    assert h.count(old) == 1, f'{label}: anchor not found exactly once'
+    return h.replace(old, new, 1)
+
+
+def patch_addons(h):
+    """2027 letter, page 2 note, countersigned by Rebekah Dec 15 2026 and agreed by Seb: additional items
+    (decor, valet, entertainment, ice sculptures, security officers) count at the markup only, like rentals.
+    Field 17 carries the add-on dollars (Additional Items + Security + Valet), already inside field 8. 2026 is
+    unchanged: its plan keeps add-ons at gross. The markup uses the same placeholder as rentals (rentMargin)
+    until Rebekah's cost spreadsheet is loaded (Marwah, Jan 1 2027)."""
+    h = ensure(h, 'GT:15,CXL:16};', 'GT:15,CXL:16,ADD:17};', 'field map ADD')
+    h = ensure(h, "   single line. 2026 is settled. 2027 is taken from the signed letter of\n"
+                  "   October 30 2026; the properties marked OPEN are not resolved and are\n"
+                  "   listed on the page itself so nobody reads them as settled.",
+                  "   single line. 2026 is settled. 2027 is taken from the letter of October 30\n"
+                  "   2026, countersigned December 15 2026 with the page 2 note on add-ons.\n"
+                  "   Anything still open is listed on the page itself.", 'plan header comment')
+    h = ensure(h, "    rentMargin:   1.00,\n",
+                  "    rentMargin:   1.00,\n    addons:       'gross',                    // decor, valet, security etc. at full value\n",
+                  '2026 addons')
+    h = ensure(h, "    staff:        'gross',                    // OPEN: not on either list in the letter\n"
+                  "    rentals:      'margin',                   // agreed, but absent from the letter\n"
+                  "    rentMargin:   0.67,                       // OPEN: placeholder from the worked\n"
+                  "                                              // example ($10 cost on a $30 charge),\n"
+                  "                                              // not measured. Replace with actuals.\n",
+                  "    staff:        'gross',                    // not named in the letter and not excluded\n"
+                  "    rentals:      'margin',                   // markup only: page 2 note, countersigned 12.15.26\n"
+                  "    addons:       'margin',                   // same note: decor, valet, entertainment,\n"
+                  "                                              // ice sculptures, security officers\n"
+                  "    rentMargin:   0.67,                       // placeholder from the worked example ($10 cost\n"
+                  "                                              // on a $30 charge) until her cost records load\n",
+                  '2027 plan lines')
+    h = ensure(h, "    open:         ['Staff services appear on neither the included nor the excluded list. Carried here at gross, matching 2026.',\n"
+                  "                   'Rentals are counted at margin by agreement, but that rule does not appear in the letter.',\n"
+                  "                   'No rental cost data exists in Tripleseat. The margin is a placeholder from a worked example, not a measurement.']",
+                  "    open:         ['Rentals and add-ons count at the markup only. Until her cost records are loaded, the markup is a placeholder of 67% of the charge.']",
+                  '2027 open list')
+    h = ensure(h, "  else if (p.rentals==='margin') v += e[F.RENT]*p.rentMargin;\n",
+                  "  else if (p.rentals==='margin') v += e[F.RENT]*p.rentMargin;\n"
+                  "  if (p.addons==='margin')  v -= (e[F.ADD]||0)*(1-p.rentMargin);\n", 'qualP addons')
+    h = ensure(h, "  if (p.rentals==='margin')      v += e[F.RENT]*(1-p.rentMargin);\n",
+                  "  if (p.rentals==='margin')      v += e[F.RENT]*(1-p.rentMargin);\n"
+                  "  if (p.addons==='margin')       v += (e[F.ADD]||0)*(1-p.rentMargin);\n", 'exclP addons')
+    h = ensure(h, "['Other',sum(qlist,e=>e[F.OTH]),'#b4b2a9']",
+                  "['Other',sum(qlist,e=>e[F.OTH]-(P.addons==='margin'?(e[F.ADD]||0)*(1-P.rentMargin):0)),'#b4b2a9']",
+                  'chart other')
+    h = ensure(h, "rentExcl=(P.rentals==='margin')?sum(qlist,e=>e[F.RENT])*(1-P.rentMargin):0;\n",
+                  "rentExcl=(P.rentals==='margin')?sum(qlist,e=>e[F.RENT])*(1-P.rentMargin):0;\n"
+                  "  const addExcl=(P.addons==='margin')?sum(qlist,e=>(e[F.ADD]||0))*(1-P.rentMargin):0;\n", 'addExcl')
+    h = ensure(h, "Excluded. Only the upcharge counts.</td></tr>' : '')+\n",
+                  "Excluded. Only the upcharge counts.</td></tr>' : '')+\n"
+                  "    (P.addons==='margin' ? '<tr class=\"dr\"><td>Add-on pass-through cost</td><td class=\"num\">'+fmt(addExcl)+'</td><td class=\"sub\" style=\"display:table-cell\">Excluded. Only the markup counts.</td></tr>' : '')+\n",
+                  'exclusions row')
+    h = ensure(h, "fmt(pfExcl+rentExcl+cf+tx+liq)", "fmt(pfExcl+rentExcl+addExcl+cf+tx+liq)", 'exclusions total')
     return h
 
 
@@ -280,10 +346,12 @@ def assemble(template, data, snap):
 def headline(data, snap):
     """The page's own 2026/2027 arithmetic, replayed in Python for the build log."""
     out = {}
-    plans = {2026: dict(tiers=[(1000000, .03)], staff=1, rent=1.0, pf=0),
-             2027: dict(tiers=[(1000000, .03), (1300000, .04)], staff=1, rent=0.67, pf=1)}
+    plans = {2026: dict(tiers=[(1000000, .03)], staff=1, rent=1.0, addon=1.0, pf=0),
+             2027: dict(tiers=[(1000000, .03), (1300000, .04)], staff=1, rent=0.67, addon=0.67, pf=1)}
     def qual(e, p):
-        return e[4] + e[5] * (1 - .8 * .067) + e[8] + e[7] * p['staff'] + e[6] * p['rent'] + (e[9] if p['pf'] else 0)
+        add = e[17] if len(e) > 17 else 0
+        return (e[4] + e[5] * (1 - .8 * .067) + (e[8] - add) + add * p['addon'] + e[7] * p['staff'] + e[6] * p['rent']
+                + (e[9] if p['pf'] else 0))
     def comm(v, p):
         c = 0
         for i, (fr, rate) in enumerate(p['tiers']):

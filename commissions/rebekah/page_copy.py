@@ -37,7 +37,7 @@ def swap(h, old, new):
 
 HOW = r"""  document.getElementById('r-note').innerHTML =
     '<strong>How it&#39;s counted, '+rYr+'</strong><ul class="open-list">'+
-    '<li>Qualified revenue: menu, staff services, '+(P.rentals==='margin' ? 'the margin on rentals ('+Math.round(P.rentMargin*100)+'&#37; of the charge until cost data arrives)' : 'rentals')+
+    '<li>Qualified revenue: menu, staff services, '+(P.rentals==='margin' ? 'the markup on rentals and add-ons such as d&eacute;cor, valet and security ('+Math.round(P.rentMargin*100)+'&#37; of the charge until cost data arrives)' : 'rentals')+
       ' and other items, plus beverage less 5.36&#37; (the mixed beverage tax)'+(P.productionFee ? ', plus the production fee' : '')+
       '. '+(P.productionFee ? 'Sales tax and the card fee are' : 'Sales tax, the card fee and the production fee are')+' left out.</li>'+
     '<li>Commission: '+rateText(P)+', '+PAYOUT_TEXT[P.payout]+'.</li>'+
@@ -47,7 +47,7 @@ HOW = r"""  document.getElementById('r-note').innerHTML =
 
 ALERT = r"""  if (!P.settled){
     al.style.display='';
-    al.innerHTML='<strong>'+rYr+' terms are not fully settled.</strong> Staff services and the rental margin are still open, so these figures may move.';
+    al.innerHTML='<strong>'+rYr+' figures use a placeholder markup.</strong> Rentals and add-ons count at '+Math.round(P.rentMargin*100)+'&#37; of the charge until cost records are loaded, so these figures may move.';
   } else if (rYr===SNAPSHOT.getFullYear() && gap>0 && heldVal>gap){
     al.style.display='';
     al.innerHTML='<strong>'+held.length+(held.length===1?' paid event is':' paid events are')+' still open in Tripleseat.</strong> Closing them out adds '+fmt(heldVal)+', crosses the threshold and puts '+fmt(commOn(s.qualified+heldVal))+' into commission.';
@@ -97,7 +97,7 @@ def apply(h, snap_label):
              "    '<strong>'+list.length+' events.</strong> Lost business, prospects and zero-value tastings are not listed.';")
     # 8. Footer: snapshot, terms, disclaimer
     h, n = re.subn(r'<footer>.*?</footer>',
-                   '<footer>\n  Tripleseat snapshot ' + snap_label + '. 2026 terms as confirmed August 21, 2026. 2027 terms from the letter of October 30, 2026.<br>\n'
+                   '<footer>\n  Tripleseat snapshot ' + snap_label + '. 2026 terms as confirmed August 21, 2026. 2027 terms from the letter of October 30, 2026, countersigned December 15, 2026.<br>\n'
                    '  Working estimates from event records, not a statement of amounts owed.\n</footer>', h, flags=re.S)
     assert n == 1, 'footer not found'
     assert '—' not in h and '&mdash;' not in h, 'em dash on the page'

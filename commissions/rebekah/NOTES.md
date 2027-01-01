@@ -4,10 +4,10 @@ On Dec 6 2026 Marwah asked for less text on the page. The points below came off 
 are in RULES.md, and SHARED_RULES.md overrides it where they differ.
 
 - **2026 letter:** there is no countersigned 2026 letter. The terms rest on the verbal confirmation of Aug 21, 2026.
-- **2027 open rulings:**
-  - Staff services are on neither list in the letter and are carried at gross.
-  - Rentals at margin were agreed verbally but are not in the letter.
-  - The 67% margin is a placeholder from the letter's worked example ($10 cost on a $30 charge).
+- **2027 letter:** countersigned by Rebekah on 12.15.26 with a page 2 note: add-ons (décor, valet, entertainment, ice
+  sculptures, security) count at the markup only. Seb agreed (Marwah, Jan 1 2027).
+  - Rentals and add-ons both use the 67% placeholder until her cost spreadsheet is loaded.
+  - Staff services are not named in the letter and not excluded, so they count at gross.
 - **Projection:** it counts tentative at 100%, which is her established convention. The venue trackers use 90%. It is a
   ceiling, not a likely landing point.
 - **Sales dashboard mismatch:** her figures will not match the Jackson sales dashboard, which counts Event Grand Total.
